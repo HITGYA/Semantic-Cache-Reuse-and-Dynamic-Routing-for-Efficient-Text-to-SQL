@@ -1,0 +1,1002 @@
+[
+  {
+    "question": "Which label is associated with the bond whose ID is TR001_10_11?",
+    "evidence": "label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic",
+    "ground-truth SQL": "SELECT T2.label FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_id = 'TR001_10_11'"
+  },
+  {
+    "question": "For molecule TR006, what is the count of double bonds and its carcinogenicity label?",
+    "evidence": "label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; double bond refers to bond_type = ' = ';",
+    "ground-truth SQL": "SELECT COUNT(T1.bond_id), T2.label FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '=' AND T2.molecule_id = 'TR006' GROUP BY T2.label"
+  },
+  {
+    "question": "Calculate the total carcinogenic molecules for molecule id from TR000 to TR030.",
+    "evidence": "label = '+' mean molecules are carcinogenic",
+    "ground-truth SQL": "SELECT COUNT(T.molecule_id) FROM molecule AS T WHERE T.molecule_id BETWEEN 'TR000' AND 'TR030' AND T.label = '+'"
+  },
+  {
+    "question": "Calculate the total atoms consisting of the element carbon and hydrogen.",
+    "evidence": "consisting of element carbon and hydrogen refers to element in('c', 'h')",
+    "ground-truth SQL": "SELECT COUNT(T.atom_id) FROM atom AS T WHERE T.element = 'c' OR T.element = 'h'"
+  },
+  {
+    "question": "What label corresponds to the bond with ID TR001_10_11?",
+    "evidence": "label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic",
+    "ground-truth SQL": "SELECT T2.label FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_id = 'TR001_10_11'"
+  },
+  {
+    "question": "Write down the atom IDs of the first and second atoms of double bond type molecules.",
+    "evidence": "first atom refers to atom_id; second atom refers to atom_id2; double bond refers to bond_type = '=';",
+    "ground-truth SQL": "SELECT T2.atom_id, T2.atom_id2 FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id WHERE T1.bond_type = '='"
+  },
+  {
+    "question": "List all atoms that are linked to atoms in the TR003 molecule.",
+    "evidence": "TR003 molecule refers to molecule_id = 'TR003'",
+    "ground-truth SQL": "SELECT T2.atom_id, T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T2.atom_id = T1.atom_id WHERE T1.molecule_id = 'TR003'"
+  },
+  {
+    "question": "Calculate the total carcinogenic molecules for molecule id from TR000 to TR030.",
+    "evidence": "label = '+' mean molecules are carcinogenic",
+    "ground-truth SQL": "SELECT COUNT(T.molecule_id) FROM molecule AS T WHERE T.molecule_id BETWEEN 'TR000' AND 'TR030' AND T.label = '+'"
+  },
+  {
+    "question": "What proportion of triple bonds are carcinogenic? Please provide your answer as a percentage with five decimal places.",
+    "evidence": "triple bond refers to bond_type = '#'; label = '+' mean molecules are carcinogenic; proportion = DIVIDE(SUM(label = '+') * 100, COUNT(bond_id)) where bond_type = '#'",
+    "ground-truth SQL": "SELECT ROUND(CAST(COUNT(CASE WHEN T2.label = '+' THEN T1.bond_id ELSE NULL END) AS REAL) * 100 / COUNT(T1.bond_id), 5) FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '#'"
+  },
+  {
+    "question": "What is the number of distinct elements present in bond ID TR001_3_4?",
+    "evidence": "element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.element) FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id = 'TR001_3_4'"
+  },
+  {
+    "question": "What are the atom IDs of the bond TR000_2_5?",
+    "evidence": "TR000_2_5 is the bond id",
+    "ground-truth SQL": "SELECT T.atom_id FROM connected AS T WHERE T.bond_id = 'TR000_2_5'"
+  },
+  {
+    "question": "List down atom id2 for atoms with element lead.",
+    "evidence": "element lead refers to element = 'pb'",
+    "ground-truth SQL": "SELECT DISTINCT T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.element = 'pb'"
+  },
+  {
+    "question": "How many atoms belong to molecule id TR001?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT COUNT(T.atom_id) FROM atom AS T WHERE T.molecule_id = 'TR001'"
+  },
+  {
+    "question": "For molecule TR019, how many double bonds does it contain and what is its carcinogenicity label?",
+    "evidence": "label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; double bond refers to bond_type = ' = ';",
+    "ground-truth SQL": "SELECT COUNT(T1.bond_id), T2.label FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '=' AND T2.molecule_id = 'TR019' GROUP BY T2.label"
+  },
+  {
+    "question": "Among the molecules between TR004 to TR010, how many of them has single bonds?",
+    "evidence": "single bond refers to bond_type = '-'; molecules between TR004 to TR010 refers molecule_id BETWEEN 'TR004' and 'TR010';",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T.molecule_id) FROM bond AS T WHERE T.molecule_id BETWEEN 'TR004' AND 'TR010' AND T.bond_type = '-'"
+  },
+  {
+    "question": "List the toxicology elements associated with molecule TR001.",
+    "evidence": "TR001 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR001'"
+  },
+  {
+    "question": "Which toxic element can be found in the molecule TR010?",
+    "evidence": "element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR010'"
+  },
+  {
+    "question": "Which elements are found in the atoms of bond TR000_1_2?",
+    "evidence": "TR000_1_2 bond atoms refers to bond_id = 'TR000_1_2';",
+    "ground-truth SQL": "SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id = 'TR000_1_2'"
+  },
+  {
+    "question": "Which molecules have triple bonds and list all the elements they contain.",
+    "evidence": "triple bond refers to bond_type = '#'; element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT DISTINCT T1.molecule_id, T2.element FROM bond AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '#'"
+  },
+  {
+    "question": "How many distinct molecules from TR004 through TR010 contain single bonds?",
+    "evidence": "single bond refers to bond_type = '-'; molecules between TR004 to TR010 refers molecule_id BETWEEN 'TR004' and 'TR010';",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T.molecule_id) FROM bond AS T WHERE T.molecule_id BETWEEN 'TR004' AND 'TR010' AND T.bond_type = '-'"
+  },
+  {
+    "question": "Show the atom id2 values for atoms whose element is sulfur.",
+    "evidence": "element sulfur refers to element = 's'",
+    "ground-truth SQL": "SELECT DISTINCT T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.element = 's'"
+  },
+  {
+    "question": "For molecules containing Calcium, which label appears with the lowest frequency: carcinogenic or non-carcinogenic?",
+    "evidence": "calcium refers to element = 'ca'; label = '+' means molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; MIN(label) by count",
+    "ground-truth SQL": "SELECT T2.label FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.element = 'ca' GROUP BY T2.label ORDER BY COUNT(T2.label) ASC LIMIT 1"
+  },
+  {
+    "question": "What is the number of carcinogenic molecules that have triple bonds?",
+    "evidence": "triple bond refers to bond_type = '#'; label = '+' means molecules are carcinogenic",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.molecule_id) FROM molecule AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.bond_type = '#' AND T1.label = '+'"
+  },
+  {
+    "question": "List down atom id2 for atoms with element sulfur.",
+    "evidence": "element sulfur refers to element = 's'",
+    "ground-truth SQL": "SELECT DISTINCT T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.element = 's'"
+  },
+  {
+    "question": "Among the molecules with element Calcium, which label appears the least often: carcinogenic or non-carcinogenic?",
+    "evidence": "calcium refers to element = 'ca'; label = '+' means molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; MIN(label) by count",
+    "ground-truth SQL": "SELECT T2.label FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.element = 'ca' GROUP BY T2.label ORDER BY COUNT(T2.label) ASC LIMIT 1"
+  },
+  {
+    "question": "Calculate the total atoms consisting of the element carbon and hydrogen.",
+    "evidence": "consisting of element carbon and hydrogen refers to element in('c', 'h')",
+    "ground-truth SQL": "SELECT COUNT(T.atom_id) FROM atom AS T WHERE T.element = 'c' OR T.element = 'h'"
+  },
+  {
+    "question": "List the first two bonds associated with molecule TR006 in alphabetical order.",
+    "evidence": "TR006 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T2.bond_id FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.molecule_id = 'TR006' ORDER BY T2.bond_id LIMIT 2"
+  },
+  {
+    "question": "For molecules with double bonds, list each molecule and all elements it contains.",
+    "evidence": "double bond refers to bond_type = '='; element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT DISTINCT T1.molecule_id, T2.element FROM bond AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '='"
+  },
+  {
+    "question": "How many carcinogenic molecules contain chlorine atoms?",
+    "evidence": "carcinogenic molecules refers to label = '+'; chlorine atoms refers to element = 'cl'",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.molecule_id) FROM molecule AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.element = 'cl' AND T1.label = '+'"
+  },
+  {
+    "question": "Which toxic element can be found in the molecule TR151?",
+    "evidence": "element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR151'"
+  },
+  {
+    "question": "How many molecules with IDs from TR004 through TR010 have single bonds?",
+    "evidence": "single bond refers to bond_type = '-'; molecules between TR004 to TR010 refers molecule_id BETWEEN 'TR004' and 'TR010';",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T.molecule_id) FROM bond AS T WHERE T.molecule_id BETWEEN 'TR004' AND 'TR010' AND T.bond_type = '-'"
+  },
+  {
+    "question": "In the non-carcinogenic molecules, how many contain chlorine atoms?",
+    "evidence": "non-carcinogenic molecules refers to label = '-'; chlorine atoms refers to element = 'cl'",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.molecule_id) FROM molecule AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.element = 'cl' AND T1.label = '-'"
+  },
+  {
+    "question": "What is the total count of single bonds in the list?",
+    "evidence": "single bond refers to bond_type = '-';",
+    "ground-truth SQL": "SELECT COUNT(T.bond_id) FROM bond AS T WHERE T.bond_type = '-'"
+  },
+  {
+    "question": "For molecule \"TR041\", which atom pairs are connected by a triple bond?",
+    "evidence": "TR041 is the molecule id; triple bond refers to bond_type = '#';",
+    "ground-truth SQL": "SELECT T2.atom_id, T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T2.bond_id = T3.bond_id WHERE T3.bond_type = '#' AND T3.molecule_id = 'TR041'"
+  },
+  {
+    "question": "Show the atoms that are connected in molecules labeled as non-carcinogenic.",
+    "evidence": "label = '-' means molecules are non-carcinogenic",
+    "ground-truth SQL": "SELECT DISTINCT T1.atom_id FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN connected AS T3 ON T1.atom_id = T3.atom_id WHERE T2.label = '-'"
+  },
+  {
+    "question": "How many distinct elements are present in the atoms associated with bond_id TR001_1_8?",
+    "evidence": "element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.element) FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id = 'TR001_1_8'"
+  },
+  {
+    "question": "List down atom id2 for atoms with element sulfur.",
+    "evidence": "element sulfur refers to element = 's'",
+    "ground-truth SQL": "SELECT DISTINCT T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.element = 's'"
+  },
+  {
+    "question": "How many single bonds are there in the list?",
+    "evidence": "single bond refers to bond_type = '-';",
+    "ground-truth SQL": "SELECT COUNT(T.bond_id) FROM bond AS T WHERE T.bond_type = '-'"
+  },
+  {
+    "question": "Find the triple-bonded molecules which are carcinogenic.",
+    "evidence": "triple-bonded molecules refers to bond_type = '#'; carcinogenic refers to label = '+'",
+    "ground-truth SQL": "SELECT DISTINCT T2.molecule_id FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '#' AND T2.label = '+'"
+  },
+  {
+    "question": "Which carbon atoms belong to molecules that are not carcinogenic?",
+    "evidence": "label = '-' means molecules are non-carcinogenic; carbon refers to element = 'c'",
+    "ground-truth SQL": "SELECT T1.atom_id FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.element = 'c' AND T2.label = '-'"
+  },
+  {
+    "question": "What atoms comprise TR001?",
+    "evidence": "TR001 is a molecule id",
+    "ground-truth SQL": "SELECT T.atom_id FROM atom AS T WHERE T.molecule_id = 'TR001'"
+  },
+  {
+    "question": "For molecule TR009, what percentage of its bonds are double bonds? Round the result to five decimal places.",
+    "evidence": "double bond refers to bond_type = '='; TR009 is the molecule id; percentage = DIVIDE(SUM(bond_type = '='), COUNT(bond_id)) as percent where molecule_id = 'TR009'",
+    "ground-truth SQL": "SELECT ROUND(CAST(COUNT(CASE WHEN T.bond_type = '=' THEN T.bond_id ELSE NULL END) AS REAL) * 100 / COUNT(T.bond_id), 5) FROM bond AS T WHERE T.molecule_id = 'TR009'"
+  },
+  {
+    "question": "List the elements of all the double bonds.",
+    "evidence": "double bond refers to bond_type = '=';",
+    "ground-truth SQL": "SELECT DISTINCT T3.element FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id INNER JOIN atom AS T3 ON T2.atom_id = T3.atom_id WHERE T1.bond_type = '='"
+  },
+  {
+    "question": "Which bond types are present in molecule TR005?",
+    "evidence": "type of bond refers to bond_type; TR005 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.bond_type FROM bond AS T WHERE T.molecule_id = 'TR005'"
+  },
+  {
+    "question": "Which molecule does the atom TR000_3 belong to? Please state whether this molecule is carcinogenic or not.",
+    "evidence": "TR000_3 is the atom id; label = '+' mean molecules are carcinogenic",
+    "ground-truth SQL": "SELECT T2.molecule_id, IIF(T2.label = '+', 'YES', 'NO') AS flag_carcinogenic FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.atom_id = 'TR000_3'"
+  },
+  {
+    "question": "In molecule TR008, what share of all bonds are double bonds? Express the answer as a percentage with five decimal places.",
+    "evidence": "double bond refers to bond_type = '='; TR008 is the molecule id; percentage = DIVIDE(SUM(bond_type = '='), COUNT(bond_id)) as percent where molecule_id = 'TR008'",
+    "ground-truth SQL": "SELECT ROUND(CAST(COUNT(CASE WHEN T.bond_type = '=' THEN T.bond_id ELSE NULL END) AS REAL) * 100 / COUNT(T.bond_id),5) FROM bond AS T WHERE T.molecule_id = 'TR008'"
+  },
+  {
+    "question": "What is the percentage of carbon in double-bond molecules?",
+    "evidence": "carbon refers to element = 'c'; double-bond molecules refers to bond_type = '='; percentage = DIVIDE(SUM(element = 'c'), COUNT(atom_id))",
+    "ground-truth SQL": "SELECT CAST(COUNT(DISTINCT CASE WHEN T1.element = 'c' THEN T1.atom_id ELSE NULL END) AS REAL) * 100 / COUNT(DISTINCT T1.atom_id) FROM atom AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.bond_type = '='"
+  },
+  {
+    "question": "For molecule ID TR006, what is the proportion of hydrogen atoms? Return the ratio together with its label.",
+    "evidence": "hydrogen refers to element = 'h'; ratio = DIVIDE(SUM(element = 'h'), count(element)) where molecule_id = 'TR006' ; label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic",
+    "ground-truth SQL": "WITH SubQuery AS (SELECT DISTINCT T1.atom_id, T1.element, T1.molecule_id, T2.label FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.molecule_id = 'TR006') SELECT CAST(COUNT(CASE WHEN element = 'h' THEN atom_id ELSE NULL END) AS REAL) / (CASE WHEN COUNT(atom_id) = 0 THEN NULL ELSE COUNT(atom_id) END) AS ratio, label FROM SubQuery GROUP BY label"
+  },
+  {
+    "question": "For molecules containing the element Calcium, which label appears least often: carcinogenic or non-carcinogenic?",
+    "evidence": "calcium refers to element = 'ca'; label = '+' means molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; MIN(label) by count",
+    "ground-truth SQL": "SELECT T2.label FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.element = 'ca' GROUP BY T2.label ORDER BY COUNT(T2.label) ASC LIMIT 1"
+  },
+  {
+    "question": "What elements make up the atoms involved in bond TR001_2_4?",
+    "evidence": "element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id = 'TR001_2_4'"
+  },
+  {
+    "question": "What is the element of toxicology for the atom with the ID of TR000_1?",
+    "evidence": "atom with ID refers to atom_id; element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT T.element FROM atom AS T WHERE T.atom_id = 'TR000_1'"
+  },
+  {
+    "question": "What is the number of bonds whose bond_type is '#'?",
+    "evidence": "The required filter is bond_type = '#'; its domain meaning is not specified.",
+    "ground-truth SQL": "SELECT COUNT(T.bond_id) FROM bond AS T WHERE T.bond_type = '#'"
+  },
+  {
+    "question": "Write down bond id for molecules that are not carcinogenic.",
+    "evidence": "label = '-' mean molecules are not carcinogenic",
+    "ground-truth SQL": "SELECT DISTINCT T1.bond_id FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '-'"
+  },
+  {
+    "question": "Show the atom id2 values for atoms whose element is sulfur.",
+    "evidence": "element sulfur refers to element = 's'",
+    "ground-truth SQL": "SELECT DISTINCT T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.element = 's'"
+  },
+  {
+    "question": "Return the atom id2 values for atoms with element sulfur.",
+    "evidence": "element sulfur refers to element = 's'",
+    "ground-truth SQL": "SELECT DISTINCT T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.element = 's'"
+  },
+  {
+    "question": "What is the percentage of carbon in single-bond molecules?",
+    "evidence": "carbon refers to element = 'c'; single-bond molecules refers to bond_type = '-'; percentage = DIVIDE(SUM(element = 'c'), COUNT(atom_id))",
+    "ground-truth SQL": "SELECT CAST(COUNT(DISTINCT CASE WHEN T1.element = 'c' THEN T1.atom_id ELSE NULL END) AS REAL) * 100 / COUNT(DISTINCT T1.atom_id) FROM atom AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.bond_type = '-'"
+  },
+  {
+    "question": "Which molecule does the atom TR000_2 belong to? Please state whether this molecule is carcinogenic or not.",
+    "evidence": "TR000_2 is the atom id; label = '+' mean molecules are carcinogenic",
+    "ground-truth SQL": "SELECT T2.molecule_id, IIF(T2.label = '+', 'YES', 'NO') AS flag_carcinogenic FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.atom_id = 'TR000_2'"
+  },
+  {
+    "question": "Which toxicology elements are associated with molecule TR009?",
+    "evidence": "TR009 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR009'"
+  },
+  {
+    "question": "What toxicology elements are linked to molecule TR014?",
+    "evidence": "TR014 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR014'"
+  },
+  {
+    "question": "What is the type of the bond which is presenting the connection between two atoms TR000_1 and TR000_2?",
+    "evidence": "type of bond refers to bond_type; double bond refers to bond_type = ' = '; single bond refers to bond_type = '-'; triple bond refers to bond_type = '#';",
+    "ground-truth SQL": "SELECT T1.bond_type FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id WHERE T2.atom_id = 'TR000_1' AND T2.atom_id2 = 'TR000_2'"
+  },
+  {
+    "question": "Identify all the atoms that are connected to the atoms of the TR181 molecule.",
+    "evidence": "TR181 molecule refers to molecule_id = 'TR181'",
+    "ground-truth SQL": "SELECT T2.atom_id, T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T2.atom_id = T1.atom_id WHERE T1.molecule_id = 'TR181'"
+  },
+  {
+    "question": "In alphabetical order, list the first three molecules that have single bonds between two atoms and are not carcinogenic.",
+    "evidence": "label = '-' means molecules are not carcinogenic; single type bond refers to bond_type = '-'; list top three molecules refers to return molecule_id and order by molecule_id;",
+    "ground-truth SQL": "SELECT DISTINCT T2.molecule_id FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '-' AND T2.label = '-' ORDER BY T2.molecule_id LIMIT 3"
+  },
+  {
+    "question": "Show the distinct elements involved in all triple bonds.",
+    "evidence": "triple bond refers to bond_type = '#';",
+    "ground-truth SQL": "SELECT DISTINCT T3.element FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id INNER JOIN atom AS T3 ON T2.atom_id = T3.atom_id WHERE T1.bond_type = '#'"
+  },
+  {
+    "question": "What is the type of bond that molecule TR000 has when involved in any bonds?",
+    "evidence": "type of bond refers to bond_type; TR000 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.bond_type FROM bond AS T WHERE T.molecule_id = 'TR000'"
+  },
+  {
+    "question": "Calculate the total atoms consisting of the element carbon and hydrogen.",
+    "evidence": "consisting of element carbon and hydrogen refers to element in('c', 'h')",
+    "ground-truth SQL": "SELECT COUNT(T.atom_id) FROM atom AS T WHERE T.element = 'c' OR T.element = 'h'"
+  },
+  {
+    "question": "What are the elements of the atoms of TR144_8_19?",
+    "evidence": "TR144_8_19 is the bond id; ",
+    "ground-truth SQL": "SELECT T2.element FROM connected AS T1 INNER JOIN atom AS T2 ON T1.atom_id = T2.atom_id WHERE T1.bond_id = 'TR144_8_19'"
+  },
+  {
+    "question": "What is the type of bond that molecule TR000 has when involved in any bonds?",
+    "evidence": "type of bond refers to bond_type; TR000 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.bond_type FROM bond AS T WHERE T.molecule_id = 'TR000'"
+  },
+  {
+    "question": "For molecule TR012, what is the count of double bonds and its carcinogenicity label?",
+    "evidence": "label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; double bond refers to bond_type = ' = ';",
+    "ground-truth SQL": "SELECT COUNT(T1.bond_id), T2.label FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '=' AND T2.molecule_id = 'TR012' GROUP BY T2.label"
+  },
+  {
+    "question": "Which element is recorded for the atom whose ID is TR000_1?",
+    "evidence": "atom with ID refers to atom_id; element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT T.element FROM atom AS T WHERE T.atom_id = 'TR000_1'"
+  },
+  {
+    "question": "Count the hydrogen atoms in molecules that are labeled as carcinogenic.",
+    "evidence": "label = '+' mean molecules are carcinogenic; hydrogen refers to element = h'",
+    "ground-truth SQL": "SELECT COUNT(T1.atom_id) AS atomnums_h FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '+' AND T1.element = 'h'"
+  },
+  {
+    "question": "Indicate the molecule id is belonging to the TR000_1_2 bond that has the first atom named TR000_1.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T2.molecule_id, T2.bond_id, T1.atom_id FROM connected AS T1 INNER JOIN bond AS T2 ON T1.bond_id = T2.bond_id WHERE T1.atom_id = 'TR000_1' AND T2.bond_id = 'TR000_1_2'"
+  },
+  {
+    "question": "What is the type of bond that molecule TR001 has when involved in any bonds?",
+    "evidence": "type of bond refers to bond_type; TR001 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.bond_type FROM bond AS T WHERE T.molecule_id = 'TR001'"
+  },
+  {
+    "question": "Find the total number of atoms that are either carbon or hydrogen.",
+    "evidence": "consisting of element carbon and hydrogen refers to element in('c', 'h')",
+    "ground-truth SQL": "SELECT COUNT(T.atom_id) FROM atom AS T WHERE T.element = 'c' OR T.element = 'h'"
+  },
+  {
+    "question": "Identify whether the molecule that contains atom TR000_4 is carcinogenic.",
+    "evidence": "label = '+' mean molecules are carcinogenic;",
+    "ground-truth SQL": "SELECT T2.label AS flag_carcinogenic FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.atom_id = 'TR000_4'"
+  },
+  {
+    "question": "How many elements are there for single bond molecules?",
+    "evidence": "single bond refers to bond_type = '-';",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T.element) FROM ( SELECT DISTINCT T2.molecule_id, T1.element FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T3.bond_type = '-' ) AS T"
+  },
+  {
+    "question": "What are the atom IDs of the bond TR001_2_14?",
+    "evidence": "TR001_2_14 is the bond id",
+    "ground-truth SQL": "SELECT T.atom_id FROM connected AS T WHERE T.bond_id = 'TR001_2_14'"
+  },
+  {
+    "question": "List the toxicology elements associated with molecule TR012.",
+    "evidence": "TR012 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR012'"
+  },
+  {
+    "question": "List all atoms connected to atoms belonging to molecule TR007.",
+    "evidence": "TR007 molecule refers to molecule_id = 'TR007'",
+    "ground-truth SQL": "SELECT T2.atom_id, T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T2.atom_id = T1.atom_id WHERE T1.molecule_id = 'TR007'"
+  },
+  {
+    "question": "Return the first six distinct elements for molecule TR000 when sorted alphabetically.",
+    "evidence": "TR000 is the molecule id;",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR000' ORDER BY T.element LIMIT 6"
+  },
+  {
+    "question": "Among the molecules with element Calcium, is the least common label carcinogenic or non-carcinogenic?",
+    "evidence": "calcium refers to element = 'ca'; label = '+' means molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; MIN(label) by count",
+    "ground-truth SQL": "SELECT T2.label FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.element = 'ca' GROUP BY T2.label ORDER BY COUNT(T2.label) ASC LIMIT 1"
+  },
+  {
+    "question": "How many carcinogenic molecules that consisted of Nitrogen?",
+    "evidence": "nitrogen refers to element = 'n'; label = '+' mean molecules are carcinogenic;",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.molecule_id) FROM molecule AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.element = 'n' AND T1.label = '+'"
+  },
+  {
+    "question": "What are the toxicology elements associated with bond ID TR000_1_2?",
+    "evidence": "TR000_1_2 is the bond id;",
+    "ground-truth SQL": "SELECT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id = 'TR000_1_2'"
+  },
+  {
+    "question": "What are the bond type for atoms with element Tin?",
+    "evidence": "element Tin refers to element = 'sn'; double bond refers to bond_type = ' = '; single bond refers to bond_type = '-'; triple bond refers to bond_type = '#'",
+    "ground-truth SQL": "SELECT DISTINCT T3.bond_type FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T3.bond_id = T2.bond_id WHERE T1.element = 'sn'"
+  },
+  {
+    "question": "Determine whether the molecule containing atom TR001_14 is carcinogenic.",
+    "evidence": "label = '+' mean molecules are carcinogenic;",
+    "ground-truth SQL": "SELECT T2.label AS flag_carcinogenic FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.atom_id = 'TR001_14'"
+  },
+  {
+    "question": "Which elements belong to the atoms connected by bond TR000_1_2?",
+    "evidence": "TR000_1_2 is the bond id; ",
+    "ground-truth SQL": "SELECT T2.element FROM connected AS T1 INNER JOIN atom AS T2 ON T1.atom_id = T2.atom_id WHERE T1.bond_id = 'TR000_1_2'"
+  },
+  {
+    "question": "How many elements are contained in bond_id TR001_1_7?",
+    "evidence": "element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.element) FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id = 'TR001_1_7'"
+  },
+  {
+    "question": "Indicate the molecule id is belonging to the TR000_1_2 bond that has the first atom named TR000_1.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T2.molecule_id, T2.bond_id, T1.atom_id FROM connected AS T1 INNER JOIN bond AS T2 ON T1.bond_id = T2.bond_id WHERE T1.atom_id = 'TR000_1' AND T2.bond_id = 'TR000_1_2'"
+  },
+  {
+    "question": "What are the bond ids for double bonds in carcinogenic compounds?",
+    "evidence": "label = '+' mean molecules are carcinogenic; double bond refers to bond_type = ' = ';",
+    "ground-truth SQL": "SELECT T1.bond_id FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '+' AND T1.bond_type = '='"
+  },
+  {
+    "question": "Which toxic element can be found in the molecule TR000?",
+    "evidence": "element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR000'"
+  },
+  {
+    "question": "Which toxic element can be found in the molecule TR000?",
+    "evidence": "element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR000'"
+  },
+  {
+    "question": "For molecule TR006, what is the count of double bonds and its carcinogenicity label?",
+    "evidence": "label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; double bond refers to bond_type = ' = ';",
+    "ground-truth SQL": "SELECT COUNT(T1.bond_id), T2.label FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '=' AND T2.molecule_id = 'TR006' GROUP BY T2.label"
+  },
+  {
+    "question": "What are the atom IDs of the bond TR000_2_4?",
+    "evidence": "TR000_2_4 is the bond id",
+    "ground-truth SQL": "SELECT T.atom_id FROM connected AS T WHERE T.bond_id = 'TR000_2_4'"
+  },
+  {
+    "question": "What is the number of bonds involving atoms whose element is phosphorus?",
+    "evidence": "phosphorus refers to element = 'p'",
+    "ground-truth SQL": "SELECT COUNT(T1.bond_id) FROM connected AS T1 INNER JOIN atom AS T2 ON T1.atom_id = T2.atom_id WHERE T2.element = 'p'"
+  },
+  {
+    "question": "How many atoms belong to molecule id TR008?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT COUNT(T.atom_id) FROM atom AS T WHERE T.molecule_id = 'TR008'"
+  },
+  {
+    "question": "Which elements are present in the atoms of molecule TR004?",
+    "evidence": "TR004 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR004'"
+  },
+  {
+    "question": "Return the distinct atom_id2 values for atoms with element chlorine.",
+    "evidence": "element chlorine refers to element = 'cl'",
+    "ground-truth SQL": "SELECT DISTINCT T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.element = 'cl'"
+  },
+  {
+    "question": "What are the atom IDs of the bond TR000_2_3?",
+    "evidence": "TR000_2_3 is the bond id",
+    "ground-truth SQL": "SELECT T.atom_id FROM connected AS T WHERE T.bond_id = 'TR000_2_3'"
+  },
+  {
+    "question": "Indicate which atoms are connected in non-carcinogenic type molecules.",
+    "evidence": "label = '-' means molecules are non-carcinogenic",
+    "ground-truth SQL": "SELECT DISTINCT T1.atom_id FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN connected AS T3 ON T1.atom_id = T3.atom_id WHERE T2.label = '-'"
+  },
+  {
+    "question": "What elements are associated with the atoms in molecule TR013?",
+    "evidence": "TR013 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR013'"
+  },
+  {
+    "question": "Calculate the total non-carcinogenic molecules for molecule id from TR000 to TR030.",
+    "evidence": "label = '-' mean molecules are non-carcinogenic",
+    "ground-truth SQL": "SELECT COUNT(T.molecule_id) FROM molecule AS T WHERE T.molecule_id BETWEEN 'TR000' AND 'TR030' AND T.label = '-'"
+  },
+  {
+    "question": "For molecule TR015, how many double bonds are there and what is its carcinogenicity label?",
+    "evidence": "label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; double bond refers to bond_type = ' = ';",
+    "ground-truth SQL": "SELECT COUNT(T1.bond_id), T2.label FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '=' AND T2.molecule_id = 'TR015' GROUP BY T2.label"
+  },
+  {
+    "question": "Among the molecules between TR004 and TR010, how many of them have double bonds?",
+    "evidence": "double bond refers to bond_type = '='; molecules between TR004 to TR010 refers molecule_id BETWEEN 'TR004' and 'TR010';",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T.molecule_id) FROM bond AS T WHERE T.molecule_id BETWEEN 'TR004' AND 'TR010' AND T.bond_type = '='"
+  },
+  {
+    "question": "List the toxicology elements associated with molecule TR001.",
+    "evidence": "TR001 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR001'"
+  },
+  {
+    "question": "What are the bonds that have phosphorus and carbon as their atom elements?",
+    "evidence": "have phosphorus as atom elements refers to element = 'p'; have carbon as atom elements refers to element = 'c'",
+    "ground-truth SQL": "SELECT T2.bond_id FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id IN (SELECT T3.bond_id FROM connected AS T3 INNER JOIN atom AS T4 ON T3.atom_id = T4.atom_id WHERE T4.element = 'p') AND T1.element = 'c'"
+  },
+  {
+    "question": "How many carcinogenic molecules have molecule IDs from TR000 through TR030?",
+    "evidence": "label = '+' mean molecules are carcinogenic",
+    "ground-truth SQL": "SELECT COUNT(T.molecule_id) FROM molecule AS T WHERE T.molecule_id BETWEEN 'TR000' AND 'TR030' AND T.label = '+'"
+  },
+  {
+    "question": "Which molecules have triple bonds and list all the elements they contain.",
+    "evidence": "triple bond refers to bond_type = '#'; element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT DISTINCT T1.molecule_id, T2.element FROM bond AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '#'"
+  },
+  {
+    "question": "Calculate the total atoms consisting of the element carbon and hydrogen.",
+    "evidence": "consisting of element carbon and hydrogen refers to element in('c', 'h')",
+    "ground-truth SQL": "SELECT COUNT(T.atom_id) FROM atom AS T WHERE T.element = 'c' OR T.element = 'h'"
+  },
+  {
+    "question": "How many non-carcinogenic molecules consist of Nitrogen?",
+    "evidence": "nitrogen refers to element = 'n'; label = '-' means molecules are non-carcinogenic;",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.molecule_id) FROM molecule AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.element = 'n' AND T1.label = '-'"
+  },
+  {
+    "question": "What is the percentage of double bonds in the molecule TR008? Please provide your answer as a percentage with five decimal places.",
+    "evidence": "double bond refers to bond_type = '='; TR008 is the molecule id; percentage = DIVIDE(SUM(bond_type = '='), COUNT(bond_id)) as percent where molecule_id = 'TR008'",
+    "ground-truth SQL": "SELECT ROUND(CAST(COUNT(CASE WHEN T.bond_type = '=' THEN T.bond_id ELSE NULL END) AS REAL) * 100 / COUNT(T.bond_id),5) FROM bond AS T WHERE T.molecule_id = 'TR008'"
+  },
+  {
+    "question": "For molecules containing calcium, which label is more common: carcinogenic or non-carcinogenic?",
+    "evidence": "calcium refers to element = 'ca'; label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; MAX(label)",
+    "ground-truth SQL": "SELECT T2.label FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.element = 'ca' GROUP BY T2.label ORDER BY COUNT(T2.label) DESC LIMIT 1"
+  },
+  {
+    "question": "Show the distinct atom_id2 values for atoms whose element is chlorine.",
+    "evidence": "element chlorine refers to element = 'cl'",
+    "ground-truth SQL": "SELECT DISTINCT T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.element = 'cl'"
+  },
+  {
+    "question": "Please list top three elements of the toxicology of the molecule TR000 in alphabetical order.",
+    "evidence": "TR000 is the molecule id;",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR000' ORDER BY T.element LIMIT 3"
+  },
+  {
+    "question": "Which molecules have double bonds and list all the elements they contain.",
+    "evidence": "double bond refers to bond_type = '='; element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT DISTINCT T1.molecule_id, T2.element FROM bond AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '='"
+  },
+  {
+    "question": "What is the number of atoms in molecule TR001?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT COUNT(T.atom_id) FROM atom AS T WHERE T.molecule_id = 'TR001'"
+  },
+  {
+    "question": "In the carcinogenic molecules, how many contain chlorine atoms?",
+    "evidence": "carcinogenic molecules refers to label = '+'; chlorine atoms refers to element = 'cl'",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.molecule_id) FROM molecule AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.element = 'cl' AND T1.label = '+'"
+  },
+  {
+    "question": "List the elements of all the triple bonds.",
+    "evidence": "triple bond refers to bond_type = '#';",
+    "ground-truth SQL": "SELECT DISTINCT T3.element FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id INNER JOIN atom AS T3 ON T2.atom_id = T3.atom_id WHERE T1.bond_type = '#'"
+  },
+  {
+    "question": "Return the atom IDs of the first and second atoms for bonds of type double bond.",
+    "evidence": "first atom refers to atom_id; second atom refers to atom_id2; double bond refers to bond_type = '=';",
+    "ground-truth SQL": "SELECT T2.atom_id, T2.atom_id2 FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id WHERE T1.bond_type = '='"
+  },
+  {
+    "question": "Which atom IDs are associated with bond TR001_10_11?",
+    "evidence": "TR001_10_11 is the bond id",
+    "ground-truth SQL": "SELECT T.atom_id FROM connected AS T WHERE T.bond_id = 'TR001_10_11'"
+  },
+  {
+    "question": "Among carcinogenic molecules, how many distinct molecules contain chlorine atoms?",
+    "evidence": "carcinogenic molecules refers to label = '+'; chlorine atoms refers to element = 'cl'",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.molecule_id) FROM molecule AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.element = 'cl' AND T1.label = '+'"
+  },
+  {
+    "question": "Count the total atoms whose element is either carbon or hydrogen.",
+    "evidence": "consisting of element carbon and hydrogen refers to element in('c', 'h')",
+    "ground-truth SQL": "SELECT COUNT(T.atom_id) FROM atom AS T WHERE T.element = 'c' OR T.element = 'h'"
+  },
+  {
+    "question": "How many double bonds does TR008 have and is it carcinogenic?",
+    "evidence": "label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; double bond refers to bond_type = ' = ';",
+    "ground-truth SQL": "SELECT COUNT(T1.bond_id), T2.label FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '=' AND T2.molecule_id = 'TR008' GROUP BY T2.label"
+  },
+  {
+    "question": "Show which atoms are connected in molecules labeled as carcinogenic.",
+    "evidence": "label = '+' means molecules are carcinogenic",
+    "ground-truth SQL": "SELECT DISTINCT T1.atom_id FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN connected AS T3 ON T1.atom_id = T3.atom_id WHERE T2.label = '+'"
+  },
+  {
+    "question": "What is the number of atoms in the molecule with ID TR001?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT COUNT(T.atom_id) FROM atom AS T WHERE T.molecule_id = 'TR001'"
+  },
+  {
+    "question": "Identify whether the molecule that contains atom TR000_4 is carcinogenic.",
+    "evidence": "label = '+' mean molecules are carcinogenic;",
+    "ground-truth SQL": "SELECT T2.label AS flag_carcinogenic FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.atom_id = 'TR000_4'"
+  },
+  {
+    "question": "List the elements of the atoms involved in bond TR001_1_2.",
+    "evidence": "TR001_1_2 is the bond id; ",
+    "ground-truth SQL": "SELECT T2.element FROM connected AS T1 INNER JOIN atom AS T2 ON T1.atom_id = T2.atom_id WHERE T1.bond_id = 'TR001_1_2'"
+  },
+  {
+    "question": "Count the distinct molecules that are carcinogenic and contain fluorine.",
+    "evidence": "label = '+' mean molecules are carcinogenic; have fluorine element refers to element = 'f'",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T2.molecule_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '+' AND T1.element = 'f'"
+  },
+  {
+    "question": "Find all atoms connected to atoms in molecule TR008.",
+    "evidence": "TR008 molecule refers to molecule_id = 'TR008'",
+    "ground-truth SQL": "SELECT T2.atom_id, T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T2.atom_id = T1.atom_id WHERE T1.molecule_id = 'TR008'"
+  },
+  {
+    "question": "What toxicology elements are present in molecule TR012?",
+    "evidence": "TR012 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR012'"
+  },
+  {
+    "question": "Provide the bond IDs for non-carcinogenic molecules.",
+    "evidence": "label = '-' mean molecules are not carcinogenic",
+    "ground-truth SQL": "SELECT DISTINCT T1.bond_id FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '-'"
+  },
+  {
+    "question": "Which atom IDs are associated with bond TR001_10_11?",
+    "evidence": "TR001_10_11 is the bond id",
+    "ground-truth SQL": "SELECT T.atom_id FROM connected AS T WHERE T.bond_id = 'TR001_10_11'"
+  },
+  {
+    "question": "List the toxicology elements associated with molecule TR001.",
+    "evidence": "TR001 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR001'"
+  },
+  {
+    "question": "Show the first six molecule IDs, sorted alphabetically, that have a single bond and are non-carcinogenic.",
+    "evidence": "label = '-' means molecules are not carcinogenic; single type bond refers to bond_type = '-'; list the first six molecules refers to return molecule_id and order by molecule_id;",
+    "ground-truth SQL": "SELECT DISTINCT T2.molecule_id FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '-' AND T2.label = '-' ORDER BY T2.molecule_id LIMIT 6"
+  },
+  {
+    "question": "Among the molecules between TR004 to TR010, how many of them has single bonds?",
+    "evidence": "single bond refers to bond_type = '-'; molecules between TR004 to TR010 refers molecule_id BETWEEN 'TR004' and 'TR010';",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T.molecule_id) FROM bond AS T WHERE T.molecule_id BETWEEN 'TR004' AND 'TR010' AND T.bond_type = '-'"
+  },
+  {
+    "question": "How many non-carcinogenic molecules have molecule IDs from TR000 through TR030?",
+    "evidence": "label = '-' mean molecules are non-carcinogenic",
+    "ground-truth SQL": "SELECT COUNT(T.molecule_id) FROM molecule AS T WHERE T.molecule_id BETWEEN 'TR000' AND 'TR030' AND T.label = '-'"
+  },
+  {
+    "question": "What proportion of bonds with bond_type equal to '#' are carcinogenic? Please provide your answer as a percentage with five decimal places.",
+    "evidence": "bond_type = '#'; label = '+' means molecules are carcinogenic; proportion = DIVIDE(SUM(label = '+') * 100, COUNT(bond_id)) where bond_type = '#'",
+    "ground-truth SQL": "SELECT ROUND(CAST(COUNT(CASE WHEN T2.label = '+' THEN T1.bond_id ELSE NULL END) AS REAL) * 100 / COUNT(T1.bond_id), 5) FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '#'"
+  },
+  {
+    "question": "How many atoms belong to molecule id TR011?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT COUNT(T.atom_id) FROM atom AS T WHERE T.molecule_id = 'TR011'"
+  },
+  {
+    "question": "Find the atom IDs for molecules with IDs between TR010 and TR050 whose element is carbon.",
+    "evidence": "carbon refers to element = 'c'; between TR010 to TR050 refers to substr(molecule_id, 3, 3)>=10 AND substr(molecule_id, 3, 3) <= 50",
+    "ground-truth SQL": "SELECT T.atom_id FROM atom AS T WHERE T.molecule_id BETWEEN 'TR010' AND 'TR050' AND T.element = 'c'"
+  },
+  {
+    "question": "What are the toxicology elements associated with bond ID TR000_2_5?",
+    "evidence": "TR000_2_5 is the bond id;",
+    "ground-truth SQL": "SELECT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id = 'TR000_2_5'"
+  },
+  {
+    "question": "For molecules with double bonds, what percentage of their atoms are carbon?",
+    "evidence": "carbon refers to element = 'c'; double-bond molecules refers to bond_type = '='; percentage = DIVIDE(SUM(element = 'c'), COUNT(atom_id))",
+    "ground-truth SQL": "SELECT CAST(COUNT(DISTINCT CASE WHEN T1.element = 'c' THEN T1.atom_id ELSE NULL END) AS REAL) * 100 / COUNT(DISTINCT T1.atom_id) FROM atom AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.bond_type = '='"
+  },
+  {
+    "question": "What is the percentage of double bonds in the molecule TR008? Please provide your answer as a percentage with five decimal places.",
+    "evidence": "double bond refers to bond_type = '='; TR008 is the molecule id; percentage = DIVIDE(SUM(bond_type = '='), COUNT(bond_id)) as percent where molecule_id = 'TR008'",
+    "ground-truth SQL": "SELECT ROUND(CAST(COUNT(CASE WHEN T.bond_type = '=' THEN T.bond_id ELSE NULL END) AS REAL) * 100 / COUNT(T.bond_id),5) FROM bond AS T WHERE T.molecule_id = 'TR008'"
+  },
+  {
+    "question": "List all atoms connected to atoms in molecule TR181.",
+    "evidence": "TR181 molecule refers to molecule_id = 'TR181'",
+    "ground-truth SQL": "SELECT T2.atom_id, T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T2.atom_id = T1.atom_id WHERE T1.molecule_id = 'TR181'"
+  },
+  {
+    "question": "Which atoms are involved in triple bonds for molecule \"TR041\"?",
+    "evidence": "TR041 is the molecule id; triple bond refers to bond_type = '#';",
+    "ground-truth SQL": "SELECT T2.atom_id, T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T2.bond_id = T3.bond_id WHERE T3.bond_type = '#' AND T3.molecule_id = 'TR041'"
+  },
+  {
+    "question": "Count the total number of atoms whose element is carbon or hydrogen.",
+    "evidence": "consisting of element carbon and hydrogen refers to element in('c', 'h')",
+    "ground-truth SQL": "SELECT COUNT(T.atom_id) FROM atom AS T WHERE T.element = 'c' OR T.element = 'h'"
+  },
+  {
+    "question": "For atom ID TR004_7 in a non-carcinogenic molecule, what is its element?",
+    "evidence": "label = '-' means molecules are non-carcinogenic; element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT T1.element FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.atom_id = 'TR004_7' AND T2.label = '-'"
+  },
+  {
+    "question": "List the elements of all the single bonds.",
+    "evidence": "single bond refers to bond_type = '-';",
+    "ground-truth SQL": "SELECT DISTINCT T3.element FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id INNER JOIN atom AS T3 ON T2.atom_id = T3.atom_id WHERE T1.bond_type = '-'"
+  },
+  {
+    "question": "Among molecules labeled as non-carcinogenic, what is the count of those containing chlorine atoms?",
+    "evidence": "non-carcinogenic molecules refers to label = '-'; chlorine atoms refers to element = 'cl'",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.molecule_id) FROM molecule AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.element = 'cl' AND T1.label = '-'"
+  },
+  {
+    "question": "How many non-carcinogenic molecules include at least one chlorine atom?",
+    "evidence": "non-carcinogenic molecules refers to label = '-'; chlorine atoms refers to element = 'cl'",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.molecule_id) FROM molecule AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.element = 'cl' AND T1.label = '-'"
+  },
+  {
+    "question": "Please list the first four bonds that happened with the molecule TR006 in alphabetical order.",
+    "evidence": "TR006 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T2.bond_id FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.molecule_id = 'TR006' ORDER BY T2.bond_id LIMIT 4"
+  },
+  {
+    "question": "How many double bonds does TR006 have and is it carcinogenic?",
+    "evidence": "label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; double bond refers to bond_type = ' = ';",
+    "ground-truth SQL": "SELECT COUNT(T1.bond_id), T2.label FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '=' AND T2.molecule_id = 'TR006' GROUP BY T2.label"
+  },
+  {
+    "question": "How many double bonds does TR006 have and is it carcinogenic?",
+    "evidence": "label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; double bond refers to bond_type = ' = ';",
+    "ground-truth SQL": "SELECT COUNT(T1.bond_id), T2.label FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '=' AND T2.molecule_id = 'TR006' GROUP BY T2.label"
+  },
+  {
+    "question": "What is the type of bond that molecule TR013 has when involved in any bonds?",
+    "evidence": "type of bond refers to bond_type; TR013 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.bond_type FROM bond AS T WHERE T.molecule_id = 'TR013'"
+  },
+  {
+    "question": "For the atom whose ID is TR000_1, which element is recorded?",
+    "evidence": "atom with ID refers to atom_id; element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT T.element FROM atom AS T WHERE T.atom_id = 'TR000_1'"
+  },
+  {
+    "question": "List the bond IDs associated with carcinogenic molecules.",
+    "evidence": "label = '+' mean molecules are carcinogenic",
+    "ground-truth SQL": "SELECT DISTINCT T1.bond_id FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '+'"
+  },
+  {
+    "question": "Identify whether the molecule that contains atom TR000_2 is carcinogenic.",
+    "evidence": "label = '+' mean molecules are carcinogenic;",
+    "ground-truth SQL": "SELECT T2.label AS flag_carcinogenic FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.atom_id = 'TR000_2'"
+  },
+  {
+    "question": "Which label applies to the molecule associated with bond ID TR001_10_11?",
+    "evidence": "label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic",
+    "ground-truth SQL": "SELECT T2.label FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_id = 'TR001_10_11'"
+  },
+  {
+    "question": "What is the type of the bond which is presenting the connection between two atoms TR000_1 and TR000_2?",
+    "evidence": "type of bond refers to bond_type; double bond refers to bond_type = ' = '; single bond refers to bond_type = '-'; triple bond refers to bond_type = '#';",
+    "ground-truth SQL": "SELECT T1.bond_type FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id WHERE T2.atom_id = 'TR000_1' AND T2.atom_id2 = 'TR000_2'"
+  },
+  {
+    "question": "For molecule TR012, what bond types are present among its bonds?",
+    "evidence": "type of bond refers to bond_type; TR012 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.bond_type FROM bond AS T WHERE T.molecule_id = 'TR012'"
+  },
+  {
+    "question": "Return the atom_id2 values for atoms whose element is carbon.",
+    "evidence": "element carbon refers to element = 'c'",
+    "ground-truth SQL": "SELECT DISTINCT T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.element = 'c'"
+  },
+  {
+    "question": "What is the number of bonds whose bond_type is '#'?",
+    "evidence": "The required filter is bond_type = '#'; its domain meaning is not specified.",
+    "ground-truth SQL": "SELECT COUNT(T.bond_id) FROM bond AS T WHERE T.bond_type = '#'"
+  },
+  {
+    "question": "Among the molecules with element Calcium, are they mostly carcinogenic or non carcinogenic?",
+    "evidence": "calcium refers to element = 'ca'; label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; MAX(label)",
+    "ground-truth SQL": "SELECT T2.label FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.element = 'ca' GROUP BY T2.label ORDER BY COUNT(T2.label) DESC LIMIT 1"
+  },
+  {
+    "question": "Indicate which atoms are connected in carcinogenic type molecules.",
+    "evidence": "label = '+' means molecules are carcinogenic",
+    "ground-truth SQL": "SELECT DISTINCT T1.atom_id FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN connected AS T3 ON T1.atom_id = T3.atom_id WHERE T2.label = '+'"
+  },
+  {
+    "question": "For molecule IDs from TR004 through TR010, what is the count of molecules that contain a single bond?",
+    "evidence": "single bond refers to bond_type = '-'; molecules between TR004 to TR010 refers molecule_id BETWEEN 'TR004' and 'TR010';",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T.molecule_id) FROM bond AS T WHERE T.molecule_id BETWEEN 'TR004' AND 'TR010' AND T.bond_type = '-'"
+  },
+  {
+    "question": "Indicate which atoms are connected in non-carcinogenic type molecules.",
+    "evidence": "label = '-' means molecules are non-carcinogenic",
+    "ground-truth SQL": "SELECT DISTINCT T1.atom_id FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN connected AS T3 ON T1.atom_id = T3.atom_id WHERE T2.label = '-'"
+  },
+  {
+    "question": "Which toxic element is present in molecule TR151?",
+    "evidence": "element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR151'"
+  },
+  {
+    "question": "Show which atoms are connected in molecules labeled as carcinogenic.",
+    "evidence": "label = '+' means molecules are carcinogenic",
+    "ground-truth SQL": "SELECT DISTINCT T1.atom_id FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN connected AS T3 ON T1.atom_id = T3.atom_id WHERE T2.label = '+'"
+  },
+  {
+    "question": "How many elements are contained in bond_id TR001_10_11?",
+    "evidence": "element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.element) FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id = 'TR001_10_11'"
+  },
+  {
+    "question": "What are the elements of the atoms of TR144_8_19?",
+    "evidence": "TR144_8_19 is the bond id; ",
+    "ground-truth SQL": "SELECT T2.element FROM connected AS T1 INNER JOIN atom AS T2 ON T1.atom_id = T2.atom_id WHERE T1.bond_id = 'TR144_8_19'"
+  },
+  {
+    "question": "How many atoms belong to molecule id TR001?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT COUNT(T.atom_id) FROM atom AS T WHERE T.molecule_id = 'TR001'"
+  },
+  {
+    "question": "What is the number of distinct elements associated with bond_id TR000_2_5?",
+    "evidence": "element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.element) FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id = 'TR000_2_5'"
+  },
+  {
+    "question": "What are the elements for bond id TR001_10_11?",
+    "evidence": "TR001_10_11 is the bond id;",
+    "ground-truth SQL": "SELECT T2.element FROM connected AS T1 INNER JOIN atom AS T2 ON T1.atom_id = T2.atom_id WHERE T1.bond_id = 'TR001_10_11'"
+  },
+  {
+    "question": "In the carcinogenic molecules, how many contain chlorine atoms?",
+    "evidence": "carcinogenic molecules refers to label = '+'; chlorine atoms refers to element = 'cl'",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.molecule_id) FROM molecule AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.element = 'cl' AND T1.label = '+'"
+  },
+  {
+    "question": "For molecule TR010, what bond types are involved in its bonds?",
+    "evidence": "type of bond refers to bond_type; TR010 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.bond_type FROM bond AS T WHERE T.molecule_id = 'TR010'"
+  },
+  {
+    "question": "List the toxicology elements associated with molecule TR002.",
+    "evidence": "TR002 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR002'"
+  },
+  {
+    "question": "List the first two bonds involving molecule TR006 when sorted alphabetically.",
+    "evidence": "TR006 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T2.bond_id FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.molecule_id = 'TR006' ORDER BY T2.bond_id LIMIT 2"
+  },
+  {
+    "question": "What are the toxicology elements associated with bond ID TR000_2_5?",
+    "evidence": "TR000_2_5 is the bond id;",
+    "ground-truth SQL": "SELECT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id = 'TR000_2_5'"
+  },
+  {
+    "question": "Which molecule does the atom TR001_10 belong to? Please state whether this molecule is carcinogenic or not.",
+    "evidence": "TR001_10 is the atom id; label = '+' mean molecules are carcinogenic",
+    "ground-truth SQL": "SELECT T2.molecule_id , IIF(T2.label = '+', 'YES', 'NO') AS flag_carcinogenic FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.atom_id = 'TR001_10'"
+  },
+  {
+    "question": "How many carcinogenic molecules contain Nitrogen?",
+    "evidence": "nitrogen refers to element = 'n'; label = '+' mean molecules are carcinogenic;",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.molecule_id) FROM molecule AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.element = 'n' AND T1.label = '+'"
+  },
+  {
+    "question": "Which molecules have triple bonds and list all the elements they contain.",
+    "evidence": "triple bond refers to bond_type = '#'; element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT DISTINCT T1.molecule_id, T2.element FROM bond AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '#'"
+  },
+  {
+    "question": "For TR006, how many double bonds does it have, and what is its carcinogenic label?",
+    "evidence": "label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; double bond refers to bond_type = ' = ';",
+    "ground-truth SQL": "SELECT COUNT(T1.bond_id), T2.label FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '=' AND T2.molecule_id = 'TR006' GROUP BY T2.label"
+  },
+  {
+    "question": "Which label is assigned to bond ID TR001_10_11?",
+    "evidence": "label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic",
+    "ground-truth SQL": "SELECT T2.label FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_id = 'TR001_10_11'"
+  },
+  {
+    "question": "Show the toxicology elements linked to molecule TR001.",
+    "evidence": "TR001 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR001'"
+  },
+  {
+    "question": "What is the element of toxicology for the atom with the ID of TR001_15?",
+    "evidence": "atom with ID refers to atom_id; element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "ground-truth SQL": "SELECT T.element FROM atom AS T WHERE T.atom_id = 'TR001_15'"
+  },
+  {
+    "question": "List down atom id2 for atoms with element carbon.",
+    "evidence": "element carbon refers to element = 'c'",
+    "ground-truth SQL": "SELECT DISTINCT T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.element = 'c'"
+  },
+  {
+    "question": "For molecules containing the element Calcium, which label has the lowest count: carcinogenic or non-carcinogenic?",
+    "evidence": "calcium refers to element = 'ca'; label = '+' means molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; MIN(label) by count",
+    "ground-truth SQL": "SELECT T2.label FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.element = 'ca' GROUP BY T2.label ORDER BY COUNT(T2.label) ASC LIMIT 1"
+  },
+  {
+    "question": "Return the atom id2 values for atoms whose element is sulfur.",
+    "evidence": "element sulfur refers to element = 's'",
+    "ground-truth SQL": "SELECT DISTINCT T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.element = 's'"
+  },
+  {
+    "question": "How many atoms in total have the element carbon or hydrogen?",
+    "evidence": "consisting of element carbon and hydrogen refers to element in('c', 'h')",
+    "ground-truth SQL": "SELECT COUNT(T.atom_id) FROM atom AS T WHERE T.element = 'c' OR T.element = 'h'"
+  },
+  {
+    "question": "Among carcinogenic molecules, what is the number that contain chlorine atoms?",
+    "evidence": "carcinogenic molecules refers to label = '+'; chlorine atoms refers to element = 'cl'",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.molecule_id) FROM molecule AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.element = 'cl' AND T1.label = '+'"
+  },
+  {
+    "question": "Which bond types are associated with molecule TR010 when it participates in bonds?",
+    "evidence": "type of bond refers to bond_type; TR010 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T.bond_type FROM bond AS T WHERE T.molecule_id = 'TR010'"
+  },
+  {
+    "question": "What are the toxicology elements associated with bond ID TR001_3_5?",
+    "evidence": "TR001_3_5 is the bond id;",
+    "ground-truth SQL": "SELECT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id = 'TR001_3_5'"
+  },
+  {
+    "question": "Please list top five molecules that have single bonds between two atoms and are not carcinogenic in alphabetical order.",
+    "evidence": "label = '-' means molecules are not carcinogenic; single type bond refers to bond_type = '-'; list top five molecules refers to return molecule_id and order by molecule_id;",
+    "ground-truth SQL": "SELECT DISTINCT T2.molecule_id FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '-' AND T2.label = '-' ORDER BY T2.molecule_id LIMIT 5"
+  },
+  {
+    "question": "List the elements of all the double bonds.",
+    "evidence": "double bond refers to bond_type = '=';",
+    "ground-truth SQL": "SELECT DISTINCT T3.element FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id INNER JOIN atom AS T3 ON T2.atom_id = T3.atom_id WHERE T1.bond_type = '='"
+  },
+  {
+    "question": "How many elements are there for single bond molecules?",
+    "evidence": "single bond refers to bond_type = '-';",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T.element) FROM ( SELECT DISTINCT T2.molecule_id, T1.element FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T3.bond_type = '-' ) AS T"
+  },
+  {
+    "question": "Among the molecules between TR004 to TR010, how many of them has single bonds?",
+    "evidence": "single bond refers to bond_type = '-'; molecules between TR004 to TR010 refers molecule_id BETWEEN 'TR004' and 'TR010';",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T.molecule_id) FROM bond AS T WHERE T.molecule_id BETWEEN 'TR004' AND 'TR010' AND T.bond_type = '-'"
+  },
+  {
+    "question": "in molecules with triple bonds, how many of them are not carcinogenic?",
+    "evidence": "triple bond refers to bond_type = '#'; label = '-' means molecules are non-carcinogenic",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T1.molecule_id) FROM molecule AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.bond_type = '#' AND T1.label = '-'"
+  },
+  {
+    "question": "Write down bond id for molecules that are carcinogenic.",
+    "evidence": "label = '+' mean molecules are carcinogenic",
+    "ground-truth SQL": "SELECT DISTINCT T1.bond_id FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '+'"
+  },
+  {
+    "question": "Which toxicology elements are associated with bond ID TR000_1_2?",
+    "evidence": "TR000_1_2 is the bond id;",
+    "ground-truth SQL": "SELECT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id = 'TR000_1_2'"
+  },
+  {
+    "question": "Show which atoms are linked in molecules labeled as carcinogenic.",
+    "evidence": "label = '+' means molecules are carcinogenic",
+    "ground-truth SQL": "SELECT DISTINCT T1.atom_id FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN connected AS T3 ON T1.atom_id = T3.atom_id WHERE T2.label = '+'"
+  },
+  {
+    "question": "How many double bonds does TR008 have and is it carcinogenic?",
+    "evidence": "label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; double bond refers to bond_type = ' = ';",
+    "ground-truth SQL": "SELECT COUNT(T1.bond_id), T2.label FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '=' AND T2.molecule_id = 'TR008' GROUP BY T2.label"
+  },
+  {
+    "question": "Please list top two bonds that happened with the molecule TR006 in alphabetical order.",
+    "evidence": "TR006 is the molecule id",
+    "ground-truth SQL": "SELECT DISTINCT T2.bond_id FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.molecule_id = 'TR006' ORDER BY T2.bond_id LIMIT 2"
+  },
+  {
+    "question": "How many molecules are carcinogenic and have the hydrogen element?",
+    "evidence": "label = '+' mean molecules are carcinogenic; have hydrogen element refers to element = 'h'",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T2.molecule_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '+' AND T1.element = 'h'"
+  }
+]

@@ -1,0 +1,1002 @@
+[
+  {
+    "question": "Among Alexis, Ariel Borysiuk, and Arouna Kone, which player has the best crossing ability?",
+    "evidence": "player who perform best in crossing actions refers to MAX(crossing);",
+    "ground-truth SQL": "SELECT t1.player_name, t2.crossing FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name IN ('Alexis', 'Ariel Borysiuk', 'Arouna Kone') ORDER BY t2.crossing DESC LIMIT 1"
+  },
+  {
+    "question": "Please list the names of the players whose volley score is over 70 and dribbling score is below 70.",
+    "evidence": "volley score are over 70 refers to volleys > 70; dribbling score refers to dribbling are below 70 refers to dribbling < 70;",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.volleys > 70 AND t2.dribbling < 70"
+  },
+  {
+    "question": "What was the highest score of the home team in the Netherlands Eredivisie league?",
+    "evidence": "highest score of the home team refers to MAX(home_team_goal)",
+    "ground-truth SQL": "SELECT MAX(t2.home_team_goal) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Netherlands Eredivisie'"
+  },
+  {
+    "question": "Please provide the names of top four football players who are over 180 cm tall in alphabetical order.",
+    "evidence": "over 180 cm tall refers to height > 180; name of football player refers to player_name",
+    "ground-truth SQL": "SELECT player_name FROM Player WHERE height > 180 ORDER BY player_name LIMIT 4"
+  },
+  {
+    "question": "What is the player API ID of the player with the highest overall rating in 2010?",
+    "evidence": "highest above average overall ratings refers to MAX(overall_rating); in 2010 refers to substr(date,1,4) = '2010';",
+    "ground-truth SQL": "SELECT player_api_id FROM Player_Attributes WHERE SUBSTR(`date`, 1, 4) = '2010' ORDER BY overall_rating DESC LIMIT 1"
+  },
+  {
+    "question": "Who are the players that tend to be attacking when their mates were doing attack moves? List down their name.",
+    "evidence": "tend to be attacking when their mates were doing attack moves refers to attacking_work_rate = 'high';",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.attacking_work_rate = 'high'"
+  },
+  {
+    "question": "Which country hosted the Poland Ekstraklasa league?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT name FROM Country WHERE id IN ( SELECT country_id FROM League WHERE name = 'Poland Ekstraklasa' )"
+  },
+  {
+    "question": "Return the player API ID for the player who had the maximum overall rating during 2010.",
+    "evidence": "highest above average overall ratings refers to MAX(overall_rating); in 2010 refers to substr(date,1,4) = '2010';",
+    "ground-truth SQL": "SELECT player_api_id FROM Player_Attributes WHERE SUBSTR(`date`, 1, 4) = '2010' ORDER BY overall_rating DESC LIMIT 1"
+  },
+  {
+    "question": "What are the names of the tallest players?",
+    "evidence": "tallest refers to rank based on the height in descending order; Most tallest players refers to rank = 1 ",
+    "ground-truth SQL": "SELECT player_name FROM (SELECT player_name, height, DENSE_RANK() OVER (ORDER BY height DESC) as rank FROM Player) WHERE rank = 1"
+  },
+  {
+    "question": "Who is the player with the greatest height?",
+    "evidence": "tallest player refers to MAX(height);",
+    "ground-truth SQL": "SELECT player_name FROM Player ORDER BY height DESC LIMIT 1"
+  },
+  {
+    "question": "By what percentage is Ariel Borysiuk's overall rating greater than Paulin Puel's overall rating?",
+    "evidence": "how much higher in percentage = MULTIPLY(DIVIDE(SUBTRACT(overall_rating WHERE player_name = 'Ariel Borysiuk', overall_rating WHERE player_name = 'Paulin Puel'), overall_rating WHERE player_name = 'Paulin Puel'), 100);",
+    "ground-truth SQL": "SELECT (SUM(CASE WHEN t1.player_name = 'Ariel Borysiuk' THEN t2.overall_rating ELSE 0 END) * 1.0 - SUM(CASE WHEN t1.player_name = 'Paulin Puel' THEN t2.overall_rating ELSE 0 END)) * 100 / SUM(CASE WHEN t1.player_name = 'Paulin Puel' THEN t2.overall_rating ELSE 0 END) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id"
+  },
+  {
+    "question": "Which player is the tallest?",
+    "evidence": "tallest player refers to MAX(height);",
+    "ground-truth SQL": "SELECT player_name FROM Player ORDER BY height DESC LIMIT 1"
+  },
+  {
+    "question": "How many matches took place in the Germany 1. Bundesliga league between August and October 2008?",
+    "evidence": "Germany 1. Bundesliga refers to League.name = 'Germany 1. Bundesliga'; from August to October 2008 refers to strftime('%Y-%m', date) BETWEEN '2008-08' AND '2008-10';",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Germany 1. Bundesliga' AND SUBSTR(t2.`date`, 1, 7) BETWEEN '2008-08' AND '2008-10'"
+  },
+  {
+    "question": "Tell the defensive work rate for Kevin Berigaud on 2013/2/22.",
+    "evidence": "Kevin Berigaud refers to player_name = 'Kevin Berigaud'; on 2013/2/22 refers to date = '2013-02-22 00:00:00'",
+    "ground-truth SQL": "SELECT t2.defensive_work_rate FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE SUBSTR(t2.`date`, 1, 10) = '2013-02-22' AND t1.player_name = 'Kevin Berigaud'"
+  },
+  {
+    "question": "Please list the names of the players whose volley score is over 70 and dribbling score is below 70.",
+    "evidence": "volley score are over 70 refers to volleys > 70; dribbling score refers to dribbling below 70 refers to dribbling < 70;",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.volleys > 70 AND t2.dribbling < 70"
+  },
+  {
+    "question": "Which country is the league Scotland Premier League from?",
+    "evidence": "Scotland Premier League from refers to League.name = 'Scotland Premier League';",
+    "ground-truth SQL": "SELECT t1.name FROM Country AS t1 INNER JOIN League AS t2 ON t1.id = t2.country_id WHERE t2.name = 'Scotland Premier League'"
+  },
+  {
+    "question": "Between 2010 and 2015, what was the mean overall rating for players taller than 170?",
+    "evidence": "from 2010 to 2015 refers to strftime('%Y', date) >= '2010' AND <= '2015'; average overall rating = SUM(t2.overall_rating)/ COUNT(t2.id); higher than 170 refers to Player.height > 170;",
+    "ground-truth SQL": "SELECT CAST(SUM(t2.overall_rating) AS REAL) / COUNT(t2.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.height > 170 AND STRFTIME('%Y',t2.`date`) >= '2010' AND STRFTIME('%Y',t2.`date`) <= '2015'"
+  },
+  {
+    "question": "List down most tallest players' name.",
+    "evidence": "tallest refers to rank based on the height in descending order; Most tallest players refers to rank = 1 ",
+    "ground-truth SQL": "SELECT player_name FROM (SELECT player_name, height, DENSE_RANK() OVER (ORDER BY height DESC) as rank FROM Player) WHERE rank = 1"
+  },
+  {
+    "question": "What potential did Aaron Lennon have on August 30, 2010?",
+    "evidence": "Aaron Lennon refers to player_name = 'Aaron Lennon'; on 2010/8/30 refers to date = '2010-08-30 00:00:00'",
+    "ground-truth SQL": "SELECT t2.potential FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE SUBSTR(t2.\"date\", 1, 10) = '2010-08-30' AND t1.player_name = 'Aaron Lennon'"
+  },
+  {
+    "question": "What was Kevin Berigaud's defensive work rate on February 22, 2013?",
+    "evidence": "Kevin Berigaud refers to player_name = 'Kevin Berigaud'; on 2013/2/22 refers to date = '2013-02-22 00:00:00'",
+    "ground-truth SQL": "SELECT t2.defensive_work_rate FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE SUBSTR(t2.`date`, 1, 10) = '2013-02-22' AND t1.player_name = 'Kevin Berigaud'"
+  },
+  {
+    "question": "For Alexis Blin, what are the sprint speed, agility, and acceleration values?",
+    "evidence": "Alexis Blin's refers to player_name = 'Alexis Blin'",
+    "ground-truth SQL": "SELECT sprint_speed, agility, acceleration FROM Player_Attributes WHERE player_api_id IN ( SELECT player_api_id FROM Player WHERE player_name = 'Alexis Blin' )"
+  },
+  {
+    "question": "What is Ajax's highest chance creation passing score and what is it classified as?",
+    "evidence": "Ajax's refers to team_long_name = 'Ajax'; chance creation passing score refers to MAX(chanceCreationPassing); classified refer to chanceCreationPassingClass",
+    "ground-truth SQL": "SELECT t2.chanceCreationPassing, t2.chanceCreationPassingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'Ajax' ORDER BY t2.chanceCreationPassing DESC LIMIT 1"
+  },
+  {
+    "question": "What is the short name of the football team AC Ajaccio?",
+    "evidence": "short name of the football team refers to team_short_name; AC Ajaccio refers to team_long_name = 'AC Ajaccio';",
+    "ground-truth SQL": "SELECT team_short_name FROM Team WHERE team_long_name = 'AC Ajaccio'"
+  },
+  {
+    "question": "Which teams have a Normal chance creation passing class? Give their short names.",
+    "evidence": "chance creation passing class is Normal refers to chanceCreationPassingClass = 'Normal'; short name of team refers to team_short_name",
+    "ground-truth SQL": "SELECT DISTINCT t1.team_short_name FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t2.chanceCreationPassingClass = 'Normal'"
+  },
+  {
+    "question": "In the Netherlands Eredivisie league, what was the maximum number of home team goals?",
+    "evidence": "highest score of the home team refers to MAX(home_team_goal)",
+    "ground-truth SQL": "SELECT MAX(t2.home_team_goal) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Netherlands Eredivisie'"
+  },
+  {
+    "question": "Among all the players whose weight is under 130, how many of them preferred foot in attacking is right?",
+    "evidence": "weight < 130; preferred foot in attacking refers to preferred_foot; preferred_foot = 'right';",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT t1.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.weight < 130 AND t2.preferred_foot = 'right'"
+  },
+  {
+    "question": "For the 2009/2010 season, list the leagues where the home team's average goals exceeded the away team's average goals.",
+    "evidence": "name of league refers to League.name; average goals by the home team is higher than the away team = AVG(home_team_goal) > AVG(away_team_goal); AVG(xx_goal) = SUM(xx_goal) / COUNT(DISTINCT Match.id); 2009/2010 season refers to season = '2009/2010'",
+    "ground-truth SQL": "SELECT t1.name FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t2.season = '2009/2010' GROUP BY t1.name HAVING (CAST(SUM(t2.home_team_goal) AS REAL) / COUNT(DISTINCT t2.id)) - (CAST(SUM(t2.away_team_goal) AS REAL) / COUNT(DISTINCT t2.id)) > 0"
+  },
+  {
+    "question": "How many matches took place in Belgium during the 2012/2013 season?",
+    "evidence": "Belgium refers to Country.name = 'Belgium';",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM Country AS t1 INNER JOIN Match AS t2 ON t1.id = t2.country_id WHERE t1.name = 'Belgium' AND t2.season = '2012/2013'"
+  },
+  {
+    "question": "List the football players with a birthyear of 1970 and a birthmonth of October.",
+    "evidence": "players with a birthyear of 1970 and a birthmonth of October refers to substr(birthday,1,7) AS 'year-month',WHERE year = '1970' AND month = '10';",
+    "ground-truth SQL": "SELECT player_name FROM Player WHERE SUBSTR(birthday, 1, 7) = '1970-10'"
+  },
+  {
+    "question": "Show the long names of teams whose build-up play passing in 2012 was above the average.",
+    "evidence": "long name of teams refers to team_long_name; build-up play passing refers to buildUpPlayPassing; above-average build-up play passing = buildUpPlayPassing > DIVIDE(SUM(buildUpPlayPassing), COUNT(team_long_name) WHERE buildUpPlayPassing IS NOT NULL); in 2012 refers to strftime('%Y', date) = '2012'; ",
+    "ground-truth SQL": "SELECT DISTINCT t4.team_long_name FROM Team_Attributes AS t3 INNER JOIN Team AS t4 ON t3.team_api_id = t4.team_api_id WHERE SUBSTR(t3.`date`, 1, 4) = '2012' AND t3.buildUpPlayPassing > ( SELECT CAST(SUM(t2.buildUpPlayPassing) AS REAL) / COUNT(t1.id) FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE STRFTIME('%Y',t2.`date`) = '2012')"
+  },
+  {
+    "question": "Give the name of one player with the maximum overall rating.",
+    "evidence": "overall strength is the greatest refers to MAX(overall_rating)",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.overall_rating = ( SELECT MAX(overall_rating) FROM Player_Attributes)"
+  },
+  {
+    "question": "Identify a single player who has the highest overall strength.",
+    "evidence": "overall strength is the greatest refers to MAX(overall_rating)",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.overall_rating = ( SELECT MAX(overall_rating) FROM Player_Attributes)"
+  },
+  {
+    "question": "For Ajax, what is the top chance creation passing score and its classification?",
+    "evidence": "Ajax's refers to team_long_name = 'Ajax'; chance creation passing score refers to MAX(chanceCreationPassing); classified refer to chanceCreationPassingClass",
+    "ground-truth SQL": "SELECT t2.chanceCreationPassing, t2.chanceCreationPassingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'Ajax' ORDER BY t2.chanceCreationPassing DESC LIMIT 1"
+  },
+  {
+    "question": "What potential did Francesco Parravicini have on 2010/8/30?",
+    "evidence": "Francesco Parravicini refers to player_name = 'Francesco Parravicini'; on 2010/8/30 refers to date = '2010-08-30 00:00:00'",
+    "ground-truth SQL": "SELECT t2.potential FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE SUBSTR(t2.`date`, 1, 10) = '2010-08-30' AND t1.player_name = 'Francesco Parravicini'"
+  },
+  {
+    "question": "What is the short name of the football team AS Monaco?",
+    "evidence": "short name of the football team refers to team_short_name; AS Monaco refers to team_long_name = 'AS Monaco';",
+    "ground-truth SQL": "SELECT team_short_name FROM Team WHERE team_long_name = 'AS Monaco'"
+  },
+  {
+    "question": "In what country did the Poland Ekstraklasa take place?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT name FROM Country WHERE id IN ( SELECT country_id FROM League WHERE name = 'Poland Ekstraklasa' )"
+  },
+  {
+    "question": "Calculate the average overall rating of Pietro Marino.",
+    "evidence": "Pietro Marino refers to player_name = 'Pietro Marino'; average overall rating AVG(T1.overall_rating)",
+    "ground-truth SQL": "SELECT CAST(SUM(t2.overall_rating) AS REAL) / COUNT(t2.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name = 'Pietro Marino'"
+  },
+  {
+    "question": "Calculate the average overall rating of Pietro Marino.",
+    "evidence": "Pietro Marino refers to player_name = 'Pietro Marino'; average overall rating AVG(T1.overall_rating)",
+    "ground-truth SQL": "SELECT CAST(SUM(t2.overall_rating) AS REAL) / COUNT(t2.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name = 'Pietro Marino'"
+  },
+  {
+    "question": "How many matches were held in the Belgium Jupiler League in April, 2009?",
+    "evidence": "Belgium Jupiler League refers to League.name = 'Belgium Jupiler League'; in April, 2009 refers to SUBSTR(`date`, 1, 7);",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Belgium Jupiler League' AND SUBSTR(t2.`date`, 1, 7) = '2009-04'"
+  },
+  {
+    "question": "List the names of the players with the greatest height.",
+    "evidence": "tallest refers to rank based on the height in descending order; Most tallest players refers to rank = 1 ",
+    "ground-truth SQL": "SELECT player_name FROM (SELECT player_name, height, DENSE_RANK() OVER (ORDER BY height DESC) as rank FROM Player) WHERE rank = 1"
+  },
+  {
+    "question": "Tell the defensive work rate for Aaron Ramsey on 2013/2/22.",
+    "evidence": "Aaron Ramsey refers to player_name = 'Aaron Ramsey'; on 2013/2/22 refers to date = '2013-02-22 00:00:00'",
+    "ground-truth SQL": "SELECT t2.defensive_work_rate FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE SUBSTR(t2.\"date\", 1, 10) = '2013-02-22' AND t1.player_name = 'Aaron Ramsey'"
+  },
+  {
+    "question": "Give the name of the league had the most matches in the 2014/2015 season?",
+    "evidence": "league that had the most matches in the 2014/2015 season refers to MAX(league_name WHERE season = '2014/2015');",
+    "ground-truth SQL": "SELECT t1.name FROM League AS t1 JOIN Match AS t2 ON t1.id = t2.league_id WHERE t2.season = '2014/2015' GROUP BY t1.name HAVING COUNT(t2.id) = (SELECT MAX(match_count) FROM (SELECT COUNT(t2.id) AS match_count FROM Match AS t2 WHERE t2.season = '2008/2009' GROUP BY t2.league_id))"
+  },
+  {
+    "question": "Between 2007/2/22 and 2016/4/21, what was Marko Arnautovic's average overall rating?",
+    "evidence": "average overall rating refers to avg(overall_rating); Marko Arnautovic refers to player_name = 'Marko Arnautovic'; from 2007/2/22 to 2016/4/21 refers to the first 10 characters of date BETWEEN '2007-02-22' and '2016-04-21'",
+    "ground-truth SQL": "SELECT CAST(SUM(t2.overall_rating) AS REAL) / COUNT(t2.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE t1.player_name = 'Marko Arnautovic' AND SUBSTR(t2.`date`, 1, 10) BETWEEN '2007-02-22' AND '2016-04-21'"
+  },
+  {
+    "question": "What defensive work rate does the football player David Wilson have?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT DISTINCT t2.defensive_work_rate FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name = 'David Wilson'"
+  },
+  {
+    "question": "For Ajax, what is the minimum chance creation passing score and its corresponding classification?",
+    "evidence": "Ajax's refers to team_long_name = 'Ajax'; chance creation passing score refers to MIN(chanceCreationPassing); classified refer to chanceCreationPassingClass",
+    "ground-truth SQL": "SELECT t2.chanceCreationPassing, t2.chanceCreationPassingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'Ajax' ORDER BY t2.chanceCreationPassing ASC LIMIT 1"
+  },
+  {
+    "question": "What is the short name for the team whose long name is '1. FC Nürnberg'?",
+    "evidence": "short name of the football team refers to team_short_name; 1. FC Nürnberg refers to team_long_name = '1. FC Nürnberg';",
+    "ground-truth SQL": "SELECT team_short_name FROM Team WHERE team_long_name = '1. FC Nürnberg'"
+  },
+  {
+    "question": "What was the average overall rating for Marko Arnautovic from 2007/2/22 to 2016/4/21?",
+    "evidence": "average overall rating refers to avg(overall_rating); Marko Arnautovic refers to player_name = 'Marko Arnautovic'; from 2007/2/22 to 2016/4/21 refers to the first 10 characters of date BETWEEN '2007-02-22' and '2016-04-21'",
+    "ground-truth SQL": "SELECT CAST(SUM(t2.overall_rating) AS REAL) / COUNT(t2.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE t1.player_name = 'Marko Arnautovic' AND SUBSTR(t2.`date`, 1, 10) BETWEEN '2007-02-22' AND '2016-04-21'"
+  },
+  {
+    "question": "What is the short name of the football team Queens Park Rangers?",
+    "evidence": "short name of the football team refers to team_short_name; Queens Park Rangers refers to team_long_name = 'Queens Park Rangers';",
+    "ground-truth SQL": "SELECT team_short_name FROM Team WHERE team_long_name = 'Queens Park Rangers'"
+  },
+  {
+    "question": "How many players were born after 1990?",
+    "evidence": "born after 1990 refers to strftime('%Y', birthday) = '1990';",
+    "ground-truth SQL": "SELECT COUNT(id) FROM Player WHERE STRFTIME('%Y', birthday) > '1990'"
+  },
+  {
+    "question": "List down the long name for fast speed class team.",
+    "evidence": "fast speed class refers to buildUpPlaySpeedClass = 'Fast'; long name refers to team_long_name",
+    "ground-truth SQL": "SELECT DISTINCT t1.team_long_name FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t2.buildUpPlaySpeedClass = 'Fast'"
+  },
+  {
+    "question": "How was the build up play dribbling class for \"LEI\" on 2015/9/10?",
+    "evidence": "\"LEI\" refers to team_short_name = 'LEI'; on 2015/9/10 refers to  date = '2015-09-10 00:00:00'",
+    "ground-truth SQL": "SELECT t2.buildUpPlayDribblingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_short_name = 'LEI' AND SUBSTR(t2.`date`, 1, 10) = '2015-09-10'"
+  },
+  {
+    "question": "Which preferred foot for attacking belongs to the player with the greatest potential?",
+    "evidence": "preferred foot when attacking refers to preferred_foot; highest potential refers to MAX(potential);",
+    "ground-truth SQL": "SELECT preferred_foot FROM Player_Attributes WHERE NOT potential IS NULL ORDER BY potential DESC LIMIT 1"
+  },
+  {
+    "question": "Please list the names of the players whose volley score is over 70 and dribbling score is below 70.",
+    "evidence": "volley score are over 70 refers to volleys > 70; dribbling score refers to dribbling are below 70 refers to dribbling < 70;",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.volleys > 70 AND t2.dribbling < 70"
+  },
+  {
+    "question": "What are the sprint speed, agility, and acceleration values for Alexis Blin?",
+    "evidence": "Alexis Blin's refers to player_name = 'Alexis Blin'",
+    "ground-truth SQL": "SELECT sprint_speed, agility, acceleration FROM Player_Attributes WHERE player_api_id IN ( SELECT player_api_id FROM Player WHERE player_name = 'Alexis Blin' )"
+  },
+  {
+    "question": "Which league names had a higher average home-team goal count than away-team goal count in the 2014/2015 season?",
+    "evidence": "name of league refers to League.name; average goals by the home team is higher than the away team = AVG(home_team_goal) > AVG(away_team_goal); AVG(xx_goal) = SUM(xx_goal) / COUNT(DISTINCT Match.id); 2014/2015 season refers to season = '2014/2015'",
+    "ground-truth SQL": "SELECT t1.name FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t2.season = '2014/2015' GROUP BY t1.name HAVING (CAST(SUM(t2.home_team_goal) AS REAL) / COUNT(DISTINCT t2.id)) - (CAST(SUM(t2.away_team_goal) AS REAL) / COUNT(DISTINCT t2.id)) > 0"
+  },
+  {
+    "question": "What attacking work rate is recorded for the football player Franco Zennaro?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT DISTINCT t2.attacking_work_rate FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name = 'Franco Zennaro'"
+  },
+  {
+    "question": "What is the highest overall rating received by Aaron Lennox?",
+    "evidence": "Aaron Lennox refers to T2.player_name = 'Aaron Lennox'; highest overall rating refers to MAX(overall_rating)",
+    "ground-truth SQL": "SELECT MAX(t2.overall_rating) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name = 'Aaron Lennox'"
+  },
+  {
+    "question": "What was the average overall rating for Marko Arnautovic from 2007/2/22 to 2016/4/21?",
+    "evidence": "average overall rating refers to avg(overall_rating); Marko Arnautovic refers to player_name = 'Marko Arnautovic'; from 2007/2/22 to 2016/4/21 refers to the first 10 characters of date BETWEEN '2007-02-22' and '2016-04-21'",
+    "ground-truth SQL": "SELECT CAST(SUM(t2.overall_rating) AS REAL) / COUNT(t2.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE t1.player_name = 'Marko Arnautovic' AND SUBSTR(t2.`date`, 1, 10) BETWEEN '2007-02-22' AND '2016-04-21'"
+  },
+  {
+    "question": "What is the average build up play speed of the AC Bellinzona team?",
+    "evidence": "AC Bellinzona refers to team_long_name = 'AC Bellinzona'; average build up play speed refers to AVG(buildUpPlaySpeed)",
+    "ground-truth SQL": "SELECT CAST(SUM(t2.buildUpPlaySpeed) AS REAL) / COUNT(t2.id) FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'AC Bellinzona'"
+  },
+  {
+    "question": "What is Aaron Kuhl's mean overall rating?",
+    "evidence": "Aaron Kuhl refers to player_name = 'Aaron Kuhl'; average overall rating AVG(T1.overall_rating)",
+    "ground-truth SQL": "SELECT CAST(SUM(t2.overall_rating) AS REAL) / COUNT(t2.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name = 'Aaron Kuhl'"
+  },
+  {
+    "question": "Show the five leagues with the fewest total goals across all seasons, in ascending order.",
+    "evidence": "number of goals made in all seasons combine = SUM(home_team_goal, away_team_goal);",
+    "ground-truth SQL": "SELECT t1.name, SUM(t2.home_team_goal) + SUM(t2.away_team_goal) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id GROUP BY t1.name ORDER BY SUM(t2.home_team_goal) + SUM(t2.away_team_goal) ASC LIMIT 5"
+  },
+  {
+    "question": "What was the build up play dribbling class for team \"LEI\" on September 10, 2015?",
+    "evidence": "\"LEI\" refers to team_short_name = 'LEI'; on 2015/9/10 refers to  date = '2015-09-10 00:00:00'",
+    "ground-truth SQL": "SELECT t2.buildUpPlayDribblingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_short_name = 'LEI' AND SUBSTR(t2.`date`, 1, 10) = '2015-09-10'"
+  },
+  {
+    "question": "What attacking work rate does the footballer Aaron Muirhead have?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT DISTINCT t2.attacking_work_rate FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name = 'Aaron Muirhead'"
+  },
+  {
+    "question": "What are Alexis Blin's sprint speed, agility, and acceleration scores?",
+    "evidence": "Alexis Blin's refers to player_name = 'Alexis Blin'",
+    "ground-truth SQL": "SELECT sprint_speed, agility, acceleration FROM Player_Attributes WHERE player_api_id IN ( SELECT player_api_id FROM Player WHERE player_name = 'Alexis Blin' )"
+  },
+  {
+    "question": "How many matches took place in Belgium during the 2008/2009 season?",
+    "evidence": "Belgium refers to Country.name = 'Belgium';",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM Country AS t1 INNER JOIN Match AS t2 ON t1.id = t2.country_id WHERE t1.name = 'Belgium' AND t2.season = '2008/2009'"
+  },
+  {
+    "question": "Which player has the lowest height?",
+    "evidence": "shortest player refers to MIN(height);",
+    "ground-truth SQL": "SELECT player_name FROM Player ORDER BY height ASC LIMIT 1"
+  },
+  {
+    "question": "Which player has the greatest height?",
+    "evidence": "tallest player refers to MAX(height);",
+    "ground-truth SQL": "SELECT player_name FROM Player ORDER BY height DESC LIMIT 1"
+  },
+  {
+    "question": "What build up play dribbling class did \"LEI\" have on 2015/9/10?",
+    "evidence": "\"LEI\" refers to team_short_name = 'LEI'; on 2015/9/10 refers to  date = '2015-09-10 00:00:00'",
+    "ground-truth SQL": "SELECT t2.buildUpPlayDribblingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_short_name = 'LEI' AND SUBSTR(t2.`date`, 1, 10) = '2015-09-10'"
+  },
+  {
+    "question": "What is the build up play speed class for AC Bellinzona: slow, balanced, or fast?",
+    "evidence": "AC Bellinzona refers to team_long_name = 'AC Bellinzona'; speed class refers to buildUpPlaySpeedClass",
+    "ground-truth SQL": "SELECT DISTINCT t1.buildUpPlaySpeedClass FROM Team_Attributes AS t1 INNER JOIN Team AS t2 ON t1.team_api_id = t2.team_api_id WHERE t2.team_long_name = 'AC Bellinzona'"
+  },
+  {
+    "question": "Which player is the tallest?",
+    "evidence": "tallest player refers to MAX(height);",
+    "ground-truth SQL": "SELECT player_name FROM Player ORDER BY height DESC LIMIT 1"
+  },
+  {
+    "question": "How many matches were played in the Germany 1. Bundesliga league from August through October 2008?",
+    "evidence": "Germany 1. Bundesliga refers to League.name = 'Germany 1. Bundesliga'; from August to October 2008 refers to strftime('%Y-%m', date) BETWEEN '2008-08' AND '2008-10';",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Germany 1. Bundesliga' AND SUBSTR(t2.`date`, 1, 7) BETWEEN '2008-08' AND '2008-10'"
+  },
+  {
+    "question": "In what country did the Poland Ekstraklasa take place?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT name FROM Country WHERE id IN ( SELECT country_id FROM League WHERE name = 'Poland Ekstraklasa' )"
+  },
+  {
+    "question": "What was the final score for the match on September 24, 2008, in the Belgian Jupiler League between the home team and the away team?",
+    "evidence": "September 24, 2008 refers to date like '2008-09-24%'; in the Belgian Jupiler League refers to League.name = 'Belgium Jupiler League'; final score for home team refers to home_team_goal; final score for away team refers to away_team_goal",
+    "ground-truth SQL": "SELECT t2.home_team_goal, t2.away_team_goal FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Belgium Jupiler League' AND t2.`date` LIKE '2008-09-24%'"
+  },
+  {
+    "question": "How was the build up play dribbling class for \"LEI\" on 2015/9/10?",
+    "evidence": "\"LEI\" refers to team_short_name = 'LEI'; on 2015/9/10 refers to  date = '2015-09-10 00:00:00'",
+    "ground-truth SQL": "SELECT t2.buildUpPlayDribblingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_short_name = 'LEI' AND SUBSTR(t2.`date`, 1, 10) = '2015-09-10'"
+  },
+  {
+    "question": "What is the total number of matches played in the Germany 1. Bundesliga league between August and October 2008?",
+    "evidence": "Germany 1. Bundesliga refers to League.name = 'Germany 1. Bundesliga'; from August to October 2008 refers to strftime('%Y-%m', date) BETWEEN '2008-08' AND '2008-10';",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Germany 1. Bundesliga' AND SUBSTR(t2.`date`, 1, 7) BETWEEN '2008-08' AND '2008-10'"
+  },
+  {
+    "question": "List the players' api id who had the highest above average overall ratings in 2010.",
+    "evidence": "highest above average overall ratings refers to MAX(overall_rating); in 2010 refers to substr(date,1,4) = '2010';",
+    "ground-truth SQL": "SELECT player_api_id FROM Player_Attributes WHERE SUBSTR(`date`, 1, 4) = '2010' ORDER BY overall_rating DESC LIMIT 1"
+  },
+  {
+    "question": "What is the defensive work rate of the football player David Wilson\n?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT DISTINCT t2.defensive_work_rate FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name = 'David Wilson'"
+  },
+  {
+    "question": "What defensive work rate is listed for Kevin Berigaud on February 22, 2013?",
+    "evidence": "Kevin Berigaud refers to player_name = 'Kevin Berigaud'; on 2013/2/22 refers to date = '2013-02-22 00:00:00'",
+    "ground-truth SQL": "SELECT t2.defensive_work_rate FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE SUBSTR(t2.`date`, 1, 10) = '2013-02-22' AND t1.player_name = 'Kevin Berigaud'"
+  },
+  {
+    "question": "List the name of leagues in which the average goals by the home team is higher than the away team in the 2008/2009 season.",
+    "evidence": "name of league refers to League.name; average goals by the home team is higher than the away team = AVG(home_team_goal) > AVG(away_team_goal); AVG(xx_goal) = SUM(xx_goal) / COUNT(DISTINCT Match.id); 2008/2009 season refers to season = '2008/2009'",
+    "ground-truth SQL": "SELECT t1.name FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t2.season = '2008/2009' GROUP BY t1.name HAVING (CAST(SUM(t2.home_team_goal) AS REAL) / COUNT(DISTINCT t2.id)) - (CAST(SUM(t2.away_team_goal) AS REAL) / COUNT(DISTINCT t2.id)) > 0"
+  },
+  {
+    "question": "For the football club whose long name is Queens Park Rangers, what is its short name?",
+    "evidence": "short name of the football team refers to team_short_name; Queens Park Rangers refers to team_long_name = 'Queens Park Rangers';",
+    "ground-truth SQL": "SELECT team_short_name FROM Team WHERE team_long_name = 'Queens Park Rangers'"
+  },
+  {
+    "question": "What is the average height of players born between 1990 and 1995?",
+    "evidence": "average height = DIVIDE(SUM(height), COUNT(id)); players born between 1990 and 1995 refers to birthday > = '1990-01-01 00:00:00' AND birthday < '1996-01-01 00:00:00';",
+    "ground-truth SQL": "SELECT SUM(height) / COUNT(id) FROM Player WHERE SUBSTR(birthday, 1, 4) BETWEEN '1990' AND '1995'"
+  },
+  {
+    "question": "How much higher in percentage is Ariel Borysiuk's overall rating than that of Paulin Puel?",
+    "evidence": "how much higher in percentage = MULTIPLY(DIVIDE(SUBTRACT(overall_rating WHERE player_name = 'Ariel Borysiuk', overall_rating WHERE player_name = 'Paulin Puel'), overall_rating WHERE player_name = 'Paulin Puel'), 100);",
+    "ground-truth SQL": "SELECT (SUM(CASE WHEN t1.player_name = 'Ariel Borysiuk' THEN t2.overall_rating ELSE 0 END) * 1.0 - SUM(CASE WHEN t1.player_name = 'Paulin Puel' THEN t2.overall_rating ELSE 0 END)) * 100 / SUM(CASE WHEN t1.player_name = 'Paulin Puel' THEN t2.overall_rating ELSE 0 END) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id"
+  },
+  {
+    "question": "What is the defensive work rate recorded for Aaron Cresswell on February 22, 2013?",
+    "evidence": "Aaron Cresswell refers to player_name = 'Aaron Cresswell'; on 2013/2/22 refers to date = '2013-02-22 00:00:00'",
+    "ground-truth SQL": "SELECT t2.defensive_work_rate FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE SUBSTR(t2.\"date\", 1, 10) = '2013-02-22' AND t1.player_name = 'Aaron Cresswell'"
+  },
+  {
+    "question": "State the name of the most strongest player.",
+    "evidence": "strongest players refers to player has MAX(overall_rating)",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.overall_rating = (SELECT MAX(overall_rating) FROM Player_Attributes)"
+  },
+  {
+    "question": "What average overall rating did Marko Arnautovic have from February 22, 2007 through April 21, 2016?",
+    "evidence": "average overall rating refers to avg(overall_rating); Marko Arnautovic refers to player_name = 'Marko Arnautovic'; from 2007/2/22 to 2016/4/21 refers to the first 10 characters of date BETWEEN '2007-02-22' and '2016-04-21'",
+    "ground-truth SQL": "SELECT CAST(SUM(t2.overall_rating) AS REAL) / COUNT(t2.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE t1.player_name = 'Marko Arnautovic' AND SUBSTR(t2.`date`, 1, 10) BETWEEN '2007-02-22' AND '2016-04-21'"
+  },
+  {
+    "question": "Which football team has a build-up play speed of 31, a build-up play dribbling value of 53, and a build-up play passing value of 32? Show only the team's short name.",
+    "evidence": "build up play speed refers to buildUpPlaySpeed; buildUpPlaySpeed = 31; build up play dribbling refers to buildUpPlayDribbling; buildUpPlayDribbling = 53; build up play passing refers to buildUpPlayPassing; buildUpPlayPassing = 32; short name of the team refers to team_short_name;",
+    "ground-truth SQL": "SELECT DISTINCT t1.team_short_name FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t2.buildUpPlaySpeed = 31 AND t2.buildUpPlayDribbling = 53 AND t2.buildUpPlayPassing = 32"
+  },
+  {
+    "question": "Among all the players whose weight is under 130, how many of them preferred foot in attacking is right?",
+    "evidence": "weight < 130; preferred foot in attacking refers to preferred_foot; preferred_foot = 'right';",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT t1.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.weight < 130 AND t2.preferred_foot = 'right'"
+  },
+  {
+    "question": "Among all the players whose weight is under 130, how many of them preferred foot in attacking is left?",
+    "evidence": "weight < 130; preferred foot in attacking refers to preferred_foot; preferred_foot = 'left';",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT t1.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.weight < 130 AND t2.preferred_foot = 'left'"
+  },
+  {
+    "question": "What defensive work rate is associated with Kevin Berigaud on 2013-02-22?",
+    "evidence": "Kevin Berigaud refers to player_name = 'Kevin Berigaud'; on 2013/2/22 refers to date = '2013-02-22 00:00:00'",
+    "ground-truth SQL": "SELECT t2.defensive_work_rate FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE SUBSTR(t2.`date`, 1, 10) = '2013-02-22' AND t1.player_name = 'Kevin Berigaud'"
+  },
+  {
+    "question": "In what country did the Poland Ekstraklasa take place?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT name FROM Country WHERE id IN ( SELECT country_id FROM League WHERE name = 'Poland Ekstraklasa' )"
+  },
+  {
+    "question": "Which league name had the greatest number of matches during the 2010/2011 season?",
+    "evidence": "league that had the most matches in the 2010/2011 season refers to MAX(league_name WHERE season = '2010/2011');",
+    "ground-truth SQL": "SELECT t1.name FROM League AS t1 JOIN Match AS t2 ON t1.id = t2.league_id WHERE t2.season = '2010/2011' GROUP BY t1.name HAVING COUNT(t2.id) = (SELECT MAX(match_count) FROM (SELECT COUNT(t2.id) AS match_count FROM Match AS t2 WHERE t2.season = '2008/2009' GROUP BY t2.league_id))"
+  },
+  {
+    "question": "Among Alexis, Ariel Borysiuk, and Arouna Kone, which player has the highest crossing rating?",
+    "evidence": "player who perform best in crossing actions refers to MAX(crossing);",
+    "ground-truth SQL": "SELECT t1.player_name, t2.crossing FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name IN ('Alexis', 'Ariel Borysiuk', 'Arouna Kone') ORDER BY t2.crossing DESC LIMIT 1"
+  },
+  {
+    "question": "How many matches were held in the Belgium Jupiler League in April, 2009?",
+    "evidence": "Belgium Jupiler League refers to League.name = 'Belgium Jupiler League'; in April, 2009 refers to SUBSTR(`date`, 1, 7);",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Belgium Jupiler League' AND SUBSTR(t2.`date`, 1, 7) = '2009-04'"
+  },
+  {
+    "question": "List down the long name for fast speed class team.",
+    "evidence": "fast speed class refers to buildUpPlaySpeedClass = 'Fast'; long name refers to team_long_name",
+    "ground-truth SQL": "SELECT DISTINCT t1.team_long_name FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t2.buildUpPlaySpeedClass = 'Fast'"
+  },
+  {
+    "question": "What is the name of the player with the highest overall rating?",
+    "evidence": "strongest players refers to player has MAX(overall_rating)",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.overall_rating = (SELECT MAX(overall_rating) FROM Player_Attributes)"
+  },
+  {
+    "question": "What is the number of players whose birth year is after 1990?",
+    "evidence": "born after 1990 refers to strftime('%Y', birthday) = '1990';",
+    "ground-truth SQL": "SELECT COUNT(id) FROM Player WHERE STRFTIME('%Y', birthday) > '1990'"
+  },
+  {
+    "question": "List the long names of teams with a slow build-up play speed class.",
+    "evidence": "slow speed class refers to buildUpPlaySpeedClass = 'Slow'; long name refers to team_long_name",
+    "ground-truth SQL": "SELECT DISTINCT t1.team_long_name FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t2.buildUpPlaySpeedClass = 'Slow'"
+  },
+  {
+    "question": "Give the team_fifa_api_id of teams with more than 50 and more than 60 build-up play speed.",
+    "evidence": "teams with more than 50 and more than 60 build-up play speed refers to buildUpPlaySpeed >50 AND buildUpPlaySpeed >60; ",
+    "ground-truth SQL": "SELECT DISTINCT team_fifa_api_id FROM Team_Attributes WHERE buildUpPlaySpeed > 50 AND buildUpPlaySpeed > 60"
+  },
+  {
+    "question": "Return the team_fifa_api_id for teams whose build-up play speed is greater than 60.",
+    "evidence": "teams with build-up play speed greater than 60 refers to buildUpPlaySpeed >60; ",
+    "ground-truth SQL": "SELECT DISTINCT team_fifa_api_id FROM Team_Attributes WHERE buildUpPlaySpeed > 50 AND buildUpPlaySpeed > 60"
+  },
+  {
+    "question": "Please provide the names of players who have a volley score above 70 and a dribbling score below 70.",
+    "evidence": "volley score are over 70 refers to volleys > 70; dribbling score refers to dribbling are below 70 refers to dribbling < 70;",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.volleys > 70 AND t2.dribbling < 70"
+  },
+  {
+    "question": "What is the name of the player with the maximum overall rating?",
+    "evidence": "strongest players refers to player has MAX(overall_rating)",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.overall_rating = (SELECT MAX(overall_rating) FROM Player_Attributes)"
+  },
+  {
+    "question": "By what percentage is Ariel Borysiuk's overall rating higher than Paulin Puel's overall rating?",
+    "evidence": "how much higher in percentage = MULTIPLY(DIVIDE(SUBTRACT(overall_rating WHERE player_name = 'Ariel Borysiuk', overall_rating WHERE player_name = 'Paulin Puel'), overall_rating WHERE player_name = 'Paulin Puel'), 100);",
+    "ground-truth SQL": "SELECT (SUM(CASE WHEN t1.player_name = 'Ariel Borysiuk' THEN t2.overall_rating ELSE 0 END) * 1.0 - SUM(CASE WHEN t1.player_name = 'Paulin Puel' THEN t2.overall_rating ELSE 0 END)) * 100 / SUM(CASE WHEN t1.player_name = 'Paulin Puel' THEN t2.overall_rating ELSE 0 END) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id"
+  },
+  {
+    "question": "What is the short name of the football team Queens Park Rangers?",
+    "evidence": "short name of the football team refers to team_short_name; Queens Park Rangers refers to team_long_name = 'Queens Park Rangers';",
+    "ground-truth SQL": "SELECT team_short_name FROM Team WHERE team_long_name = 'Queens Park Rangers'"
+  },
+  {
+    "question": "Please list the names of the top four football players whose height exceeds 180 cm, sorted alphabetically.",
+    "evidence": "over 180 cm tall refers to height > 180; name of football player refers to player_name",
+    "ground-truth SQL": "SELECT player_name FROM Player WHERE height > 180 ORDER BY player_name LIMIT 4"
+  },
+  {
+    "question": "In what country did the Poland Ekstraklasa take place?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT name FROM Country WHERE id IN ( SELECT country_id FROM League WHERE name = 'Poland Ekstraklasa' )"
+  },
+  {
+    "question": "What was the average overall rating for Marko Arnautovic from 2007/2/22 to 2016/4/21?",
+    "evidence": "average overall rating refers to avg(overall_rating); Marko Arnautovic refers to player_name = 'Marko Arnautovic'; from 2007/2/22 to 2016/4/21 refers to the first 10 characters of date BETWEEN '2007-02-22' and '2016-04-21'",
+    "ground-truth SQL": "SELECT CAST(SUM(t2.overall_rating) AS REAL) / COUNT(t2.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE t1.player_name = 'Marko Arnautovic' AND SUBSTR(t2.`date`, 1, 10) BETWEEN '2007-02-22' AND '2016-04-21'"
+  },
+  {
+    "question": "Between 22 February 2007 and 21 April 2016, what was Marko Arnautovic's mean overall rating?",
+    "evidence": "average overall rating refers to avg(overall_rating); Marko Arnautovic refers to player_name = 'Marko Arnautovic'; from 2007/2/22 to 2016/4/21 refers to the first 10 characters of date BETWEEN '2007-02-22' and '2016-04-21'",
+    "ground-truth SQL": "SELECT CAST(SUM(t2.overall_rating) AS REAL) / COUNT(t2.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE t1.player_name = 'Marko Arnautovic' AND SUBSTR(t2.`date`, 1, 10) BETWEEN '2007-02-22' AND '2016-04-21'"
+  },
+  {
+    "question": "List down the long name for balanced speed class team.",
+    "evidence": "balanced speed class refers to buildUpPlaySpeedClass = 'Balanced'; long name refers to team_long_name",
+    "ground-truth SQL": "SELECT DISTINCT t1.team_long_name FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t2.buildUpPlaySpeedClass = 'Balanced'"
+  },
+  {
+    "question": "In what country did the Poland Ekstraklasa take place?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT name FROM Country WHERE id IN ( SELECT country_id FROM League WHERE name = 'Poland Ekstraklasa' )"
+  },
+  {
+    "question": "Among all the players whose weight is under 130, how many of them preferred foot in attacking is left?",
+    "evidence": "weight < 130; preferred foot in attacking refers to preferred_foot; preferred_foot = 'left';",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT t1.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.weight < 130 AND t2.preferred_foot = 'left'"
+  },
+  {
+    "question": "Who are the players that tend to be attacking when their mates were doing attack moves? List down their name.",
+    "evidence": "tend to be attacking when their mates were doing attack moves refers to attacking_work_rate = 'high';",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.attacking_work_rate = 'high'"
+  },
+  {
+    "question": "For the Belgium Jupiler League, how many matches took place in April 2009?",
+    "evidence": "Belgium Jupiler League refers to League.name = 'Belgium Jupiler League'; in April, 2009 refers to SUBSTR(`date`, 1, 7);",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Belgium Jupiler League' AND SUBSTR(t2.`date`, 1, 7) = '2009-04'"
+  },
+  {
+    "question": "How many players weighing less than 130 have right as their preferred attacking foot?",
+    "evidence": "weight < 130; preferred foot in attacking refers to preferred_foot; preferred_foot = 'right';",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT t1.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.weight < 130 AND t2.preferred_foot = 'right'"
+  },
+  {
+    "question": "In the 2008/2009 season, how many matches were played in Belgium?",
+    "evidence": "Belgium refers to Country.name = 'Belgium';",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM Country AS t1 INNER JOIN Match AS t2 ON t1.id = t2.country_id WHERE t1.name = 'Belgium' AND t2.season = '2008/2009'"
+  },
+  {
+    "question": "Please list the names of the players whose volley score is over 70 and dribbling score is below 70.",
+    "evidence": "volley score are over 70 refers to volleys > 70; dribbling score refers to dribbling below 70 refers to dribbling < 70;",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.volleys > 70 AND t2.dribbling < 70"
+  },
+  {
+    "question": "What was the highest score of the home team in the Italy Serie A league?",
+    "evidence": "highest score of the home team refers to MAX(home_team_goal)",
+    "ground-truth SQL": "SELECT MAX(t2.home_team_goal) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Italy Serie A'"
+  },
+  {
+    "question": "Which player API ID had the minimum overall rating in 2010?",
+    "evidence": "lowest above average overall ratings refers to MIN(overall_rating); in 2010 refers to substr(date,1,4) = '2010';",
+    "ground-truth SQL": "SELECT player_api_id FROM Player_Attributes WHERE SUBSTR(\"date\", 1, 4) = '2010' ORDER BY overall_rating ASC LIMIT 1"
+  },
+  {
+    "question": "List the players' api id who had the highest above average overall ratings in 2010.",
+    "evidence": "highest above average overall ratings refers to MAX(overall_rating); in 2010 refers to substr(date,1,4) = '2010';",
+    "ground-truth SQL": "SELECT player_api_id FROM Player_Attributes WHERE SUBSTR(`date`, 1, 4) = '2010' ORDER BY overall_rating DESC LIMIT 1"
+  },
+  {
+    "question": "From 22 February 2007 through 21 April 2016, what average overall rating did Marko Arnautovic have?",
+    "evidence": "average overall rating refers to avg(overall_rating); Marko Arnautovic refers to player_name = 'Marko Arnautovic'; from 2007/2/22 to 2016/4/21 refers to the first 10 characters of date BETWEEN '2007-02-22' and '2016-04-21'",
+    "ground-truth SQL": "SELECT CAST(SUM(t2.overall_rating) AS REAL) / COUNT(t2.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE t1.player_name = 'Marko Arnautovic' AND SUBSTR(t2.`date`, 1, 10) BETWEEN '2007-02-22' AND '2016-04-21'"
+  },
+  {
+    "question": "On 18 September 2014, what was Francois Affolter's heading accuracy?",
+    "evidence": "header's finishing rate refers to heading_accuracy; on 18/09/2014 refers to date = '2014-09-18 00:00:00';",
+    "ground-truth SQL": "SELECT t2.heading_accuracy FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name = 'Francois Affolter' AND SUBSTR(t2.`date`, 1, 10) = '2014-09-18'"
+  },
+  {
+    "question": "List the names of the players with the greatest height.",
+    "evidence": "tallest refers to rank based on the height in descending order; Most tallest players refers to rank = 1 ",
+    "ground-truth SQL": "SELECT player_name FROM (SELECT player_name, height, DENSE_RANK() OVER (ORDER BY height DESC) as rank FROM Player) WHERE rank = 1"
+  },
+  {
+    "question": "What was the potential for Aaron Hunt on 2010/8/30?",
+    "evidence": "Aaron Hunt refers to player_name = 'Aaron Hunt'; on 2010/8/30 refers to date = '2010-08-30 00:00:00'",
+    "ground-truth SQL": "SELECT t2.potential FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE SUBSTR(t2.\"date\", 1, 10) = '2010-08-30' AND t1.player_name = 'Aaron Hunt'"
+  },
+  {
+    "question": "What potential rating did Francesco Parravicini have on August 30, 2010?",
+    "evidence": "Francesco Parravicini refers to player_name = 'Francesco Parravicini'; on 2010/8/30 refers to date = '2010-08-30 00:00:00'",
+    "ground-truth SQL": "SELECT t2.potential FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE SUBSTR(t2.`date`, 1, 10) = '2010-08-30' AND t1.player_name = 'Francesco Parravicini'"
+  },
+  {
+    "question": "What was the highest score of the home team in the Spain LIGA BBVA league?",
+    "evidence": "highest score of the home team refers to MAX(home_team_goal)",
+    "ground-truth SQL": "SELECT MAX(t2.home_team_goal) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Spain LIGA BBVA'"
+  },
+  {
+    "question": "Among Alexis, Ariel Borysiuk, and Arouna Kone, which player has the highest crossing score?",
+    "evidence": "player who perform best in crossing actions refers to MAX(crossing);",
+    "ground-truth SQL": "SELECT t1.player_name, t2.crossing FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name IN ('Alexis', 'Ariel Borysiuk', 'Arouna Kone') ORDER BY t2.crossing DESC LIMIT 1"
+  },
+  {
+    "question": "List the names of players whose attacking work rate is high.",
+    "evidence": "tend to be attacking when their mates were doing attack moves refers to attacking_work_rate = 'high';",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.attacking_work_rate = 'high'"
+  },
+  {
+    "question": "What was the final score for the match on September 24, 2008, in the Belgian Jupiler League between the home team and the away team?",
+    "evidence": "September 24, 2008 refers to date like '2008-09-24%'; in the Belgian Jupiler League refers to League.name = 'Belgium Jupiler League'; final score for home team refers to home_team_goal; final score for away team refers to away_team_goal",
+    "ground-truth SQL": "SELECT t2.home_team_goal, t2.away_team_goal FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Belgium Jupiler League' AND t2.`date` LIKE '2008-09-24%'"
+  },
+  {
+    "question": "What is the passing class of CLB team?",
+    "evidence": "passing class refers to buildUpPlayPassingClass; CLB refers to team_short_name = 'CLB';",
+    "ground-truth SQL": "SELECT DISTINCT t2.buildUpPlayPassingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_short_name = 'CLB'"
+  },
+  {
+    "question": "How many matches took place in the Germany 1. Bundesliga league between August and October 2008?",
+    "evidence": "Germany 1. Bundesliga refers to League.name = 'Germany 1. Bundesliga'; from August to October 2008 refers to strftime('%Y-%m', date) BETWEEN '2008-08' AND '2008-10';",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Germany 1. Bundesliga' AND SUBSTR(t2.`date`, 1, 7) BETWEEN '2008-08' AND '2008-10'"
+  },
+  {
+    "question": "Please list the names of the players whose volley score and dribbling score are over 70.",
+    "evidence": "volley score are over 70 refers to volleys > 70; dribbling score refers to dribbling are over 70 refers to dribbling > 70;",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.volleys > 70 AND t2.dribbling > 70"
+  },
+  {
+    "question": "Please provide the names of players with a volley score above 70 and a dribbling score below 70.",
+    "evidence": "volley score are over 70 refers to volleys > 70; dribbling score refers to dribbling are below 70 refers to dribbling < 70;",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.volleys > 70 AND t2.dribbling < 70"
+  },
+  {
+    "question": "List the names of the players with the greatest height.",
+    "evidence": "tallest refers to rank based on the height in descending order; Most tallest players refers to rank = 1 ",
+    "ground-truth SQL": "SELECT player_name FROM (SELECT player_name, height, DENSE_RANK() OVER (ORDER BY height DESC) as rank FROM Player) WHERE rank = 1"
+  },
+  {
+    "question": "What is the abbreviated name of the football club Queens Park Rangers?",
+    "evidence": "short name of the football team refers to team_short_name; Queens Park Rangers refers to team_long_name = 'Queens Park Rangers';",
+    "ground-truth SQL": "SELECT team_short_name FROM Team WHERE team_long_name = 'Queens Park Rangers'"
+  },
+  {
+    "question": "Which players had an overall rating of over 80 from 2008 to 2010? Please list player names.",
+    "evidence": "overall_rating > 80; from 2008 to 2010 refers to strftime('%Y', date) BETWEEN '2008' AND '2010';",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.overall_rating > 80 AND SUBSTR(t2.`date`, 1, 4) BETWEEN '2008' AND '2010'"
+  },
+  {
+    "question": "Between 2010 and 2015, what was the mean overall rating for players taller than 170?",
+    "evidence": "from 2010 to 2015 refers to strftime('%Y', date) >= '2010' AND <= '2015'; average overall rating = SUM(t2.overall_rating)/ COUNT(t2.id); higher than 170 refers to Player.height > 170;",
+    "ground-truth SQL": "SELECT CAST(SUM(t2.overall_rating) AS REAL) / COUNT(t2.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.height > 170 AND STRFTIME('%Y',t2.`date`) >= '2010' AND STRFTIME('%Y',t2.`date`) <= '2015'"
+  },
+  {
+    "question": "What is the abbreviated name for the football team whose long name is 'AZ'?",
+    "evidence": "short name of the football team refers to team_short_name; AZ refers to team_long_name = 'AZ';",
+    "ground-truth SQL": "SELECT team_short_name FROM Team WHERE team_long_name = 'AZ'"
+  },
+  {
+    "question": "How many matches in the 2013/2014 season were held in Belgium?",
+    "evidence": "Belgium refers to Country.name = 'Belgium';",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM Country AS t1 INNER JOIN Match AS t2 ON t1.id = t2.country_id WHERE t1.name = 'Belgium' AND t2.season = '2013/2014'"
+  },
+  {
+    "question": "Which player API ID had the minimum overall rating among above-average ratings in 2010?",
+    "evidence": "lowest above average overall ratings refers to MIN(overall_rating); in 2010 refers to substr(date,1,4) = '2010';",
+    "ground-truth SQL": "SELECT player_api_id FROM Player_Attributes WHERE SUBSTR(\"date\", 1, 4) = '2010' ORDER BY overall_rating ASC LIMIT 1"
+  },
+  {
+    "question": "How many matches were held in the Belgium Jupiler League in April, 2009?",
+    "evidence": "Belgium Jupiler League refers to League.name = 'Belgium Jupiler League'; in April, 2009 refers to SUBSTR(`date`, 1, 7);",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Belgium Jupiler League' AND SUBSTR(t2.`date`, 1, 7) = '2009-04'"
+  },
+  {
+    "question": "What was the highest score of the home team in the France Ligue 1 league?",
+    "evidence": "highest score of the home team refers to MAX(home_team_goal)",
+    "ground-truth SQL": "SELECT MAX(t2.home_team_goal) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'France Ligue 1'"
+  },
+  {
+    "question": "Which team long names had build-up play passing above the average in 2012?",
+    "evidence": "long name of teams refers to team_long_name; build-up play passing refers to buildUpPlayPassing; above-average build-up play passing = buildUpPlayPassing > DIVIDE(SUM(buildUpPlayPassing), COUNT(team_long_name) WHERE buildUpPlayPassing IS NOT NULL); in 2012 refers to strftime('%Y', date) = '2012'; ",
+    "ground-truth SQL": "SELECT DISTINCT t4.team_long_name FROM Team_Attributes AS t3 INNER JOIN Team AS t4 ON t3.team_api_id = t4.team_api_id WHERE SUBSTR(t3.`date`, 1, 4) = '2012' AND t3.buildUpPlayPassing > ( SELECT CAST(SUM(t2.buildUpPlayPassing) AS REAL) / COUNT(t1.id) FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE STRFTIME('%Y',t2.`date`) = '2012')"
+  },
+  {
+    "question": "What is the maximum number of home team goals in the Netherlands Eredivisie league?",
+    "evidence": "highest score of the home team refers to MAX(home_team_goal)",
+    "ground-truth SQL": "SELECT MAX(t2.home_team_goal) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Netherlands Eredivisie'"
+  },
+  {
+    "question": "List down most tallest players' name.",
+    "evidence": "tallest refers to rank based on the height in descending order; Most tallest players refers to rank = 1 ",
+    "ground-truth SQL": "SELECT player_name FROM (SELECT player_name, height, DENSE_RANK() OVER (ORDER BY height DESC) as rank FROM Player) WHERE rank = 1"
+  },
+  {
+    "question": "Which players had an overall rating of over 80 from 2008 to 2010? Please list player names.",
+    "evidence": "overall_rating > 80; from 2008 to 2010 refers to strftime('%Y', date) BETWEEN '2008' AND '2010';",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.overall_rating > 80 AND SUBSTR(t2.`date`, 1, 4) BETWEEN '2008' AND '2010'"
+  },
+  {
+    "question": "Among the players whose height is over 180, how many of them have a volley score of over 70?",
+    "evidence": "height > 180; volley score refers to volleys; volleys > 70;",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT t1.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.height > 180 AND t2.volleys > 70"
+  },
+  {
+    "question": "Please list the names of the players whose volley score and dribbling score are over 70.",
+    "evidence": "volley score are over 70 refers to volleys > 70; dribbling score refers to dribbling are over 70 refers to dribbling > 70;",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.volleys > 70 AND t2.dribbling > 70"
+  },
+  {
+    "question": "What is the defensive work rate of the football player Aaron Lennon?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT DISTINCT t2.defensive_work_rate FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name = 'Aaron Lennon'"
+  },
+  {
+    "question": "What was the chance creation crossing class for \"Hull City\" on 2010/2/22?",
+    "evidence": "\"Hull City\" refers to team_long_name = 'Hull City'; on 2010/2/22 refers to date = '2010-02-22 00:00:00'",
+    "ground-truth SQL": "SELECT t2.chanceCreationCrossingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'Hull City' AND SUBSTR(t2.`date`, 1, 10) = '2010-02-22'"
+  },
+  {
+    "question": "What is the passing class of ANG team?",
+    "evidence": "passing class refers to buildUpPlayPassingClass; ANG refers to team_short_name = 'ANG';",
+    "ground-truth SQL": "SELECT DISTINCT t2.buildUpPlayPassingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_short_name = 'ANG'"
+  },
+  {
+    "question": "Which player API ID had the maximum overall rating among above-average ratings in 2010?",
+    "evidence": "highest above average overall ratings refers to MAX(overall_rating); in 2010 refers to substr(date,1,4) = '2010';",
+    "ground-truth SQL": "SELECT player_api_id FROM Player_Attributes WHERE SUBSTR(`date`, 1, 4) = '2010' ORDER BY overall_rating DESC LIMIT 1"
+  },
+  {
+    "question": "What is the count of players whose birth year is after 1990?",
+    "evidence": "born after 1990 refers to strftime('%Y', birthday) = '1990';",
+    "ground-truth SQL": "SELECT COUNT(id) FROM Player WHERE STRFTIME('%Y', birthday) > '1990'"
+  },
+  {
+    "question": "What was the potiential for Francesco Parravicini on 2010/8/30?",
+    "evidence": "Francesco Parravicini refers to player_name = 'Francesco Parravicini'; on 2010/8/30 refers to date = '2010-08-30 00:00:00'",
+    "ground-truth SQL": "SELECT t2.potential FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE SUBSTR(t2.`date`, 1, 10) = '2010-08-30' AND t1.player_name = 'Francesco Parravicini'"
+  },
+  {
+    "question": "List down most tallest players' name.",
+    "evidence": "tallest refers to rank based on the height in descending order; Most tallest players refers to rank = 1 ",
+    "ground-truth SQL": "SELECT player_name FROM (SELECT player_name, height, DENSE_RANK() OVER (ORDER BY height DESC) as rank FROM Player) WHERE rank = 1"
+  },
+  {
+    "question": "What was the chance creation crossing class for \"Hull City\" on 2010/2/22?",
+    "evidence": "\"Hull City\" refers to team_long_name = 'Hull City'; on 2010/2/22 refers to date = '2010-02-22 00:00:00'",
+    "ground-truth SQL": "SELECT t2.chanceCreationCrossingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'Hull City' AND SUBSTR(t2.`date`, 1, 10) = '2010-02-22'"
+  },
+  {
+    "question": "List the names of the tallest players.",
+    "evidence": "tallest refers to rank based on the height in descending order; Most tallest players refers to rank = 1 ",
+    "ground-truth SQL": "SELECT player_name FROM (SELECT player_name, height, DENSE_RANK() OVER (ORDER BY height DESC) as rank FROM Player) WHERE rank = 1"
+  },
+  {
+    "question": "How many matches in the 2008/2009 season were held in Belgium?",
+    "evidence": "Belgium refers to Country.name = 'Belgium';",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM Country AS t1 INNER JOIN Match AS t2 ON t1.id = t2.country_id WHERE t1.name = 'Belgium' AND t2.season = '2008/2009'"
+  },
+  {
+    "question": "What was the average overall rating for Marko Arnautovic from 2007/2/22 to 2016/4/21?",
+    "evidence": "average overall rating refers to avg(overall_rating); Marko Arnautovic refers to player_name = 'Marko Arnautovic'; from 2007/2/22 to 2016/4/21 refers to the first 10 characters of date BETWEEN '2007-02-22' and '2016-04-21'",
+    "ground-truth SQL": "SELECT CAST(SUM(t2.overall_rating) AS REAL) / COUNT(t2.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE t1.player_name = 'Marko Arnautovic' AND SUBSTR(t2.`date`, 1, 10) BETWEEN '2007-02-22' AND '2016-04-21'"
+  },
+  {
+    "question": "How many matches were held in the Belgium Jupiler League in April, 2009?",
+    "evidence": "Belgium Jupiler League refers to League.name = 'Belgium Jupiler League'; in April, 2009 refers to SUBSTR(`date`, 1, 7);",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Belgium Jupiler League' AND SUBSTR(t2.`date`, 1, 7) = '2009-04'"
+  },
+  {
+    "question": "Which players have an attacking work rate equal to 'stoc'? List their names.",
+    "evidence": "The required filter is attacking_work_rate = 'stoc'; its domain meaning is not specified.",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.attacking_work_rate = 'stoc'"
+  },
+  {
+    "question": "What is the passing class of CLB team?",
+    "evidence": "passing class refers to buildUpPlayPassingClass; CLB refers to team_short_name = 'CLB';",
+    "ground-truth SQL": "SELECT DISTINCT t2.buildUpPlayPassingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_short_name = 'CLB'"
+  },
+  {
+    "question": "Which league name had the greatest number of matches in the 2008/2009 season?",
+    "evidence": "league that had the most matches in the 2008/2009 season refers to MAX(league_name WHERE season = '2008/2009');",
+    "ground-truth SQL": "SELECT t1.name FROM League AS t1 JOIN Match AS t2 ON t1.id = t2.league_id WHERE t2.season = '2008/2009' GROUP BY t1.name HAVING COUNT(t2.id) = (SELECT MAX(match_count) FROM (SELECT COUNT(t2.id) AS match_count FROM Match AS t2 WHERE t2.season = '2008/2009' GROUP BY t2.league_id))"
+  },
+  {
+    "question": "What is the total number of matches played in the Germany 1. Bundesliga league between August and October 2008?",
+    "evidence": "Germany 1. Bundesliga refers to League.name = 'Germany 1. Bundesliga'; from August to October 2008 refers to strftime('%Y-%m', date) BETWEEN '2008-08' AND '2008-10';",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Germany 1. Bundesliga' AND SUBSTR(t2.`date`, 1, 7) BETWEEN '2008-08' AND '2008-10'"
+  },
+  {
+    "question": "Can you name a player whose overall rating is the highest?",
+    "evidence": "overall strength is the greatest refers to MAX(overall_rating)",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.overall_rating = ( SELECT MAX(overall_rating) FROM Player_Attributes)"
+  },
+  {
+    "question": "List the names of the first three football players taller than 180 cm in alphabetical order.",
+    "evidence": "over 180 cm tall refers to height > 180; name of football player refers to player_name",
+    "ground-truth SQL": "SELECT player_name FROM Player WHERE height > 180 ORDER BY player_name LIMIT 3"
+  },
+  {
+    "question": "Which player is the shortest?",
+    "evidence": "shortest player refers to MIN(height);",
+    "ground-truth SQL": "SELECT player_name FROM Player ORDER BY height ASC LIMIT 1"
+  },
+  {
+    "question": "How much higher in percentage is Ariel Borysiuk's overall rating than that of Paulin Puel?",
+    "evidence": "how much higher in percentage = MULTIPLY(DIVIDE(SUBTRACT(overall_rating WHERE player_name = 'Ariel Borysiuk', overall_rating WHERE player_name = 'Paulin Puel'), overall_rating WHERE player_name = 'Paulin Puel'), 100);",
+    "ground-truth SQL": "SELECT (SUM(CASE WHEN t1.player_name = 'Ariel Borysiuk' THEN t2.overall_rating ELSE 0 END) * 1.0 - SUM(CASE WHEN t1.player_name = 'Paulin Puel' THEN t2.overall_rating ELSE 0 END)) * 100 / SUM(CASE WHEN t1.player_name = 'Paulin Puel' THEN t2.overall_rating ELSE 0 END) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id"
+  },
+  {
+    "question": "What is the full team name for the team with the short name 'ARK'?",
+    "evidence": "long name for the team refers to team_long_name; team_short_name = 'ARK';",
+    "ground-truth SQL": "SELECT team_long_name FROM Team WHERE team_short_name = 'ARK'"
+  },
+  {
+    "question": "What is the count of players born after the year 1990?",
+    "evidence": "born after 1990 refers to strftime('%Y', birthday) = '1990';",
+    "ground-truth SQL": "SELECT COUNT(id) FROM Player WHERE STRFTIME('%Y', birthday) > '1990'"
+  },
+  {
+    "question": "How many matches took place in the Germany 1. Bundesliga league from August through October 2008?",
+    "evidence": "Germany 1. Bundesliga refers to League.name = 'Germany 1. Bundesliga'; from August to October 2008 refers to strftime('%Y-%m', date) BETWEEN '2008-08' AND '2008-10';",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Germany 1. Bundesliga' AND SUBSTR(t2.`date`, 1, 7) BETWEEN '2008-08' AND '2008-10'"
+  },
+  {
+    "question": "What are the short names of teams whose chance creation passing class is 'Normal'?",
+    "evidence": "chanceCreationPassingClass = 'Normal'; short name of team refers to team_short_name",
+    "ground-truth SQL": "SELECT DISTINCT t1.team_short_name FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t2.chanceCreationPassingClass = 'Normal'"
+  },
+  {
+    "question": "Give the name of the league had the most matches in the 2008/2009 season?",
+    "evidence": "league that had the most matches in the 2008/2009 season refers to MAX(league_name WHERE season = '2008/2009');",
+    "ground-truth SQL": "SELECT t1.name FROM League AS t1 JOIN Match AS t2 ON t1.id = t2.league_id WHERE t2.season = '2008/2009' GROUP BY t1.name HAVING COUNT(t2.id) = (SELECT MAX(match_count) FROM (SELECT COUNT(t2.id) AS match_count FROM Match AS t2 WHERE t2.season = '2008/2009' GROUP BY t2.league_id))"
+  },
+  {
+    "question": "Please provide the names of the top four football players over 180 cm tall, ordered alphabetically.",
+    "evidence": "over 180 cm tall refers to height > 180; name of football player refers to player_name",
+    "ground-truth SQL": "SELECT player_name FROM Player WHERE height > 180 ORDER BY player_name LIMIT 4"
+  },
+  {
+    "question": "What is the number of matches held in the Germany 1. Bundesliga league during August to October 2008?",
+    "evidence": "Germany 1. Bundesliga refers to League.name = 'Germany 1. Bundesliga'; from August to October 2008 refers to strftime('%Y-%m', date) BETWEEN '2008-08' AND '2008-10';",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Germany 1. Bundesliga' AND SUBSTR(t2.`date`, 1, 7) BETWEEN '2008-08' AND '2008-10'"
+  },
+  {
+    "question": "Show the names of players whose volleys and dribbling are both greater than 70.",
+    "evidence": "volley score are over 70 refers to volleys > 70; dribbling score refers to dribbling are over 70 refers to dribbling > 70;",
+    "ground-truth SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.volleys > 70 AND t2.dribbling > 70"
+  },
+  {
+    "question": "How was the build up play dribbling class for \"LEI\" on 2015/9/10?",
+    "evidence": "\"LEI\" refers to team_short_name = 'LEI'; on 2015/9/10 refers to  date = '2015-09-10 00:00:00'",
+    "ground-truth SQL": "SELECT t2.buildUpPlayDribblingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_short_name = 'LEI' AND SUBSTR(t2.`date`, 1, 10) = '2015-09-10'"
+  },
+  {
+    "question": "List the long name of teams with above-average build-up play passing in 2012.",
+    "evidence": "long name of teams refers to team_long_name; build-up play passing refers to buildUpPlayPassing; above-average build-up play passing = buildUpPlayPassing > DIVIDE(SUM(buildUpPlayPassing), COUNT(team_long_name) WHERE buildUpPlayPassing IS NOT NULL); in 2012 refers to strftime('%Y', date) = '2012'; ",
+    "ground-truth SQL": "SELECT DISTINCT t4.team_long_name FROM Team_Attributes AS t3 INNER JOIN Team AS t4 ON t3.team_api_id = t4.team_api_id WHERE SUBSTR(t3.`date`, 1, 4) = '2012' AND t3.buildUpPlayPassing > ( SELECT CAST(SUM(t2.buildUpPlayPassing) AS REAL) / COUNT(t1.id) FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE STRFTIME('%Y',t2.`date`) = '2012')"
+  },
+  {
+    "question": "For players born from 1990 through 1995, what is their average height?",
+    "evidence": "average height = DIVIDE(SUM(height), COUNT(id)); players born between 1990 and 1995 refers to birthday > = '1990-01-01 00:00:00' AND birthday < '1996-01-01 00:00:00';",
+    "ground-truth SQL": "SELECT SUM(height) / COUNT(id) FROM Player WHERE SUBSTR(birthday, 1, 4) BETWEEN '1990' AND '1995'"
+  },
+  {
+    "question": "What is the average overall rating of the football player Aaron Doran?",
+    "evidence": "average overall rating = AVG(overall_rating);",
+    "ground-truth SQL": "SELECT CAST(SUM(t2.overall_rating) AS REAL) / COUNT(t2.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name = 'Aaron Doran'"
+  },
+  {
+    "question": "List the long name of teams with above-average build-up play passing in 2012.",
+    "evidence": "long name of teams refers to team_long_name; build-up play passing refers to buildUpPlayPassing; above-average build-up play passing = buildUpPlayPassing > DIVIDE(SUM(buildUpPlayPassing), COUNT(team_long_name) WHERE buildUpPlayPassing IS NOT NULL); in 2012 refers to strftime('%Y', date) = '2012'; ",
+    "ground-truth SQL": "SELECT DISTINCT t4.team_long_name FROM Team_Attributes AS t3 INNER JOIN Team AS t4 ON t3.team_api_id = t4.team_api_id WHERE SUBSTR(t3.`date`, 1, 4) = '2012' AND t3.buildUpPlayPassing > ( SELECT CAST(SUM(t2.buildUpPlayPassing) AS REAL) / COUNT(t1.id) FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE STRFTIME('%Y',t2.`date`) = '2012')"
+  },
+  {
+    "question": "Which football team has build up play speed 31, build up play dribbling 53, and build up play passing 32? Return only its short name.",
+    "evidence": "build up play speed refers to buildUpPlaySpeed; buildUpPlaySpeed = 31; build up play dribbling refers to buildUpPlayDribbling; buildUpPlayDribbling = 53; build up play passing refers to buildUpPlayPassing; buildUpPlayPassing = 32; short name of the team refers to team_short_name;",
+    "ground-truth SQL": "SELECT DISTINCT t1.team_short_name FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t2.buildUpPlaySpeed = 31 AND t2.buildUpPlayDribbling = 53 AND t2.buildUpPlayPassing = 32"
+  },
+  {
+    "question": "Among all the players whose weight is under 130, how many of them preferred foot in attacking is left?",
+    "evidence": "weight < 130; preferred foot in attacking refers to preferred_foot; preferred_foot = 'left';",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT t1.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.weight < 130 AND t2.preferred_foot = 'left'"
+  },
+  {
+    "question": "Among the players whose height is over 180, how many of them have a volley score of over 70?",
+    "evidence": "height > 180; volley score refers to volleys; volleys > 70;",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT t1.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.height > 180 AND t2.volleys > 70"
+  },
+  {
+    "question": "Count the matches played in the Belgium Jupiler League during April 2009.",
+    "evidence": "Belgium Jupiler League refers to League.name = 'Belgium Jupiler League'; in April, 2009 refers to SUBSTR(`date`, 1, 7);",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Belgium Jupiler League' AND SUBSTR(t2.`date`, 1, 7) = '2009-04'"
+  },
+  {
+    "question": "How many Germany 1. Bundesliga matches took place between August and October 2008?",
+    "evidence": "Germany 1. Bundesliga refers to League.name = 'Germany 1. Bundesliga'; from August to October 2008 refers to strftime('%Y-%m', date) BETWEEN '2008-08' AND '2008-10';",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Germany 1. Bundesliga' AND SUBSTR(t2.`date`, 1, 7) BETWEEN '2008-08' AND '2008-10'"
+  },
+  {
+    "question": "List down the long name for balanced speed class team.",
+    "evidence": "balanced speed class refers to buildUpPlaySpeedClass = 'Balanced'; long name refers to team_long_name",
+    "ground-truth SQL": "SELECT DISTINCT t1.team_long_name FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t2.buildUpPlaySpeedClass = 'Balanced'"
+  },
+  {
+    "question": "Among the players whose height is over 180, how many of them have a volley score below 70?",
+    "evidence": "height > 180; volley score refers to volleys; volleys < 70;",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT t1.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.height > 180 AND t2.volleys < 70"
+  },
+  {
+    "question": "List the football players with a birthyear of 1970 and a birthmonth of October.",
+    "evidence": "players with a birthyear of 1970 and a birthmonth of October refers to substr(birthday,1,7) AS 'year-month',WHERE year = '1970' AND month = '10';",
+    "ground-truth SQL": "SELECT player_name FROM Player WHERE SUBSTR(birthday, 1, 7) = '1970-10'"
+  },
+  {
+    "question": "For the football team whose long name is 'Académica de Coimbra', what is its short name?",
+    "evidence": "short name of the football team refers to team_short_name; the required filter is team_long_name = 'Académica de Coimbra'.",
+    "ground-truth SQL": "SELECT team_short_name FROM Team WHERE team_long_name = 'Académica de Coimbra'"
+  },
+  {
+    "question": "Which preferred foot does the player with the greatest potential use when attacking?",
+    "evidence": "preferred foot when attacking refers to preferred_foot; highest potential refers to MAX(potential);",
+    "ground-truth SQL": "SELECT preferred_foot FROM Player_Attributes WHERE NOT potential IS NULL ORDER BY potential DESC LIMIT 1"
+  },
+  {
+    "question": "What is the chance creation passing class for 'PEC Zwolle' on September 20, 2013?",
+    "evidence": "\"PEC Zwolle\" refers to team_long_name = 'PEC Zwolle'; on 2013/9/20 refers to date = '2013-09-20 00:00:00'",
+    "ground-truth SQL": "SELECT t2.chanceCreationPassingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'PEC Zwolle' AND SUBSTR(t2.`date`, 1, 10) = '2013-09-20'"
+  },
+  {
+    "question": "List the football players with a birthyear of 1970 and a birthmonth of October.",
+    "evidence": "players with a birthyear of 1970 and a birthmonth of October refers to substr(birthday,1,7) AS 'year-month',WHERE year = '1970' AND month = '10';",
+    "ground-truth SQL": "SELECT player_name FROM Player WHERE SUBSTR(birthday, 1, 7) = '1970-10'"
+  },
+  {
+    "question": "List the player IDs of the 5 players with the highest crossing scores.",
+    "evidence": "perform better in crossing actions refers to MAX(crossing)",
+    "ground-truth SQL": "SELECT id FROM Player_Attributes ORDER BY crossing DESC LIMIT 5"
+  },
+  {
+    "question": "Which country is the league Italy Serie A from?",
+    "evidence": "Italy Serie A from refers to League.name = 'Italy Serie A';",
+    "ground-truth SQL": "SELECT t1.name FROM Country AS t1 INNER JOIN League AS t2 ON t1.id = t2.country_id WHERE t2.name = 'Italy Serie A'"
+  },
+  {
+    "question": "What is the defensive work rate of the football player David Wilson\n?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT DISTINCT t2.defensive_work_rate FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name = 'David Wilson'"
+  },
+  {
+    "question": "How many matches were held in the Belgium Jupiler League in April, 2009?",
+    "evidence": "Belgium Jupiler League refers to League.name = 'Belgium Jupiler League'; in April, 2009 refers to SUBSTR(`date`, 1, 7);",
+    "ground-truth SQL": "SELECT COUNT(t2.id) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Belgium Jupiler League' AND SUBSTR(t2.`date`, 1, 7) = '2009-04'"
+  },
+  {
+    "question": "How much higher in percentage is Ariel Borysiuk's overall rating than that of Paulin Puel?",
+    "evidence": "how much higher in percentage = MULTIPLY(DIVIDE(SUBTRACT(overall_rating WHERE player_name = 'Ariel Borysiuk', overall_rating WHERE player_name = 'Paulin Puel'), overall_rating WHERE player_name = 'Paulin Puel'), 100);",
+    "ground-truth SQL": "SELECT (SUM(CASE WHEN t1.player_name = 'Ariel Borysiuk' THEN t2.overall_rating ELSE 0 END) * 1.0 - SUM(CASE WHEN t1.player_name = 'Paulin Puel' THEN t2.overall_rating ELSE 0 END)) * 100 / SUM(CASE WHEN t1.player_name = 'Paulin Puel' THEN t2.overall_rating ELSE 0 END) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id"
+  },
+  {
+    "question": "By what percentage is Ariel Borysiuk's overall rating greater than Paulin Puel's overall rating?",
+    "evidence": "how much higher in percentage = MULTIPLY(DIVIDE(SUBTRACT(overall_rating WHERE player_name = 'Ariel Borysiuk', overall_rating WHERE player_name = 'Paulin Puel'), overall_rating WHERE player_name = 'Paulin Puel'), 100);",
+    "ground-truth SQL": "SELECT (SUM(CASE WHEN t1.player_name = 'Ariel Borysiuk' THEN t2.overall_rating ELSE 0 END) * 1.0 - SUM(CASE WHEN t1.player_name = 'Paulin Puel' THEN t2.overall_rating ELSE 0 END)) * 100 / SUM(CASE WHEN t1.player_name = 'Paulin Puel' THEN t2.overall_rating ELSE 0 END) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id"
+  },
+  {
+    "question": "What is the short name of the team whose long name is '1. FSV Mainz 05'?",
+    "evidence": "short name of the football team refers to team_short_name; the required team is team_long_name = '1. FSV Mainz 05';",
+    "ground-truth SQL": "SELECT team_short_name FROM Team WHERE team_long_name = '1. FSV Mainz 05'"
+  },
+  {
+    "question": "How many players weigh less than 130 and prefer to attack with their left foot?",
+    "evidence": "weight < 130; preferred foot in attacking refers to preferred_foot; preferred_foot = 'left';",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT t1.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.weight < 130 AND t2.preferred_foot = 'left'"
+  },
+  {
+    "question": "List the top 6 leagues in ascending order of the number of goals made in all seasons combined.",
+    "evidence": "number of goals made in all seasons combine = SUM(home_team_goal, away_team_goal);",
+    "ground-truth SQL": "SELECT t1.name, SUM(t2.home_team_goal) + SUM(t2.away_team_goal) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id GROUP BY t1.name ORDER BY SUM(t2.home_team_goal) + SUM(t2.away_team_goal) ASC LIMIT 6"
+  }
+]

@@ -1,0 +1,1002 @@
+[
+  {
+    "question": "Which superheroes have both black eyes and black hair?",
+    "evidence": "heroes' names refers to superhero_name; eyes and hair colours are both black refers to eye_colour_id AND hair_colour_id WHERE colour.colour = 'Black';",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id AND T1.hair_colour_id = T2.id WHERE T2.colour = 'Black'"
+  },
+  {
+    "question": "What race does Copycat belong to?",
+    "evidence": "Copycat is the superhero_name;",
+    "ground-truth SQL": "SELECT T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.superhero_name = 'Copycat'"
+  },
+  {
+    "question": "List the power of superheroes with height greater than 80% of the average height of all superheroes.",
+    "evidence": "power of superheroes refers to power_name; height greater than 80% of the average height of all superheroes = height_cm > MULTIPLY(AVG(height_cm), 0.8);",
+    "ground-truth SQL": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.height_cm * 100 > ( SELECT AVG(height_cm) FROM superhero ) * 80"
+  },
+  {
+    "question": "Please list all the superpowers of 3-D Man.",
+    "evidence": "3-D Man refers to superhero_name = '3-D Man'; superpowers refers to power_name",
+    "ground-truth SQL": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = '3-D Man'"
+  },
+  {
+    "question": "Which publisher is associated with superhero ID 38?",
+    "evidence": "superhero ID 38 refers to superhero.id = 38;",
+    "ground-truth SQL": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T1.id = 38"
+  },
+  {
+    "question": "Provide the weight and race of the superhero with superhero ID 7.",
+    "evidence": "weight refers to weight_kg; superhero ID 7 refers to superhero.id = 7;",
+    "ground-truth SQL": "SELECT T1.weight_kg, T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.id = 7"
+  },
+  {
+    "question": "Count the superheroes who possess the \"Animal Attributes\" superpower.",
+    "evidence": "super power of \"Animal Attributes\" refers to power_name = 'Animal Attributes'",
+    "ground-truth SQL": "SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Animal Attributes'"
+  },
+  {
+    "question": "Among the superheroes with height from 170 to 190, list the names of the superheroes with no eye color.",
+    "evidence": "height from 170 to 190 refers to height_cm BETWEEN 170 AND 190; no eye color refers to colour = 'No Colour'",
+    "ground-truth SQL": "SELECT DISTINCT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.height_cm BETWEEN 170 AND 190 AND T2.colour = 'No Colour'"
+  },
+  {
+    "question": "Provide the weight and race of the superhero with superhero ID 14.",
+    "evidence": "weight refers to weight_kg; superhero ID 14 refers to superhero.id = 14;",
+    "ground-truth SQL": "SELECT T1.weight_kg, T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.id = 14"
+  },
+  {
+    "question": "What is the eye color of the superhero whose full name is Karen Beecher-Duncan?",
+    "evidence": "eye colour refers to colour.colour where eye_colour_id = colour.id; Karen Beecher-Duncan is the full name of superhero;",
+    "ground-truth SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.full_name = 'Karen Beecher-Duncan'"
+  },
+  {
+    "question": "List the name of superheroes with flight power.",
+    "evidence": "name of superheroes refers to superhero_name; flight power refers to power_name = 'Flight';",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Flight'"
+  },
+  {
+    "question": "What is the publisher name of the superhero ID 15?",
+    "evidence": "superhero ID 15 refers to superhero.id = 15;",
+    "ground-truth SQL": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T1.id = 15"
+  },
+  {
+    "question": "State all of 3-D Man's attributes along with their values.",
+    "evidence": "3-D Man is the superhero_name. attributes refers to attribute_name; values refers to attribute_value;",
+    "ground-truth SQL": "SELECT T3.attribute_name, T2.attribute_value FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T1.superhero_name = '3-D Man'"
+  },
+  {
+    "question": "Which superpower does hero ID 8 have?",
+    "evidence": "superpower refers to hero_power",
+    "ground-truth SQL": "SELECT T2.power_name FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T1.hero_id = 8"
+  },
+  {
+    "question": "Which superhero has the most durability published by Dark Horse Comics?",
+    "evidence": "which superhero refers to superhero_name; most durability refers to MAX(attribute_value) WHERE attribute_name = 'durability'; published by Dark Horse Comics refers to publisher_name = 'Dark Horse Comics';",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T3.id = T2.attribute_id INNER JOIN publisher AS T4 ON T4.id = T1.publisher_id WHERE T4.publisher_name = 'Dark Horse Comics' AND T3.attribute_name = 'Durability' ORDER BY T2.attribute_value DESC LIMIT 1"
+  },
+  {
+    "question": "Give the race of the blue-haired male superhero.",
+    "evidence": "blue-haired refers to colour.colour = 'blue' WHERE hair_colour_id = colour.id; male refers to gender = 'male';",
+    "ground-truth SQL": "SELECT T3.race FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.hair_colour_id = T2.id INNER JOIN race AS T3 ON T1.race_id = T3.id INNER JOIN gender AS T4 ON T1.gender_id = T4.id WHERE T2.colour = 'Blue' AND T4.gender = 'Male'"
+  },
+  {
+    "question": "Provide superheroes' names who have the banish power.",
+    "evidence": "banish power refers to power_name = 'Banish';",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Banish'"
+  },
+  {
+    "question": "List the names of superheroes with the Accelerated Healing power.",
+    "evidence": "accelerated healing power refers to power_name = 'Accelerated Healing';",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Accelerated Healing'"
+  },
+  {
+    "question": "List the superheroes from Marvel Comics who have the super power of 'Super Strength'.",
+    "evidence": "the superheroes from Marvel Comics refers to publisher_name = 'Marvel Comics'; super power of \"Super Strength\" refers to power_name = 'Super Strength';",
+    "ground-truth SQL": "SELECT superhero_name FROM superhero AS T1 WHERE EXISTS (SELECT 1 FROM hero_power AS T2 INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength' AND T1.id = T2.hero_id)AND EXISTS (SELECT 1 FROM publisher AS T4 WHERE T4.publisher_name = 'Marvel Comics' AND T1.publisher_id = T4.id)"
+  },
+  {
+    "question": "How many blue-eyed superheroes have the \"Agility\" superpower?",
+    "evidence": "blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id INNER JOIN colour AS T4 ON T1.eye_colour_id = T4.id WHERE T3.power_name = 'Agility' AND T4.colour = 'Blue'"
+  },
+  {
+    "question": "Which Dark Horse Comics superhero has the greatest durability?",
+    "evidence": "which superhero refers to superhero_name; most durability refers to MAX(attribute_value) WHERE attribute_name = 'durability'; published by Dark Horse Comics refers to publisher_name = 'Dark Horse Comics';",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T3.id = T2.attribute_id INNER JOIN publisher AS T4 ON T4.id = T1.publisher_id WHERE T4.publisher_name = 'Dark Horse Comics' AND T3.attribute_name = 'Durability' ORDER BY T2.attribute_value DESC LIMIT 1"
+  },
+  {
+    "question": "What is the mean height of non-human superheroes from Dark Horse Comics?",
+    "evidence": "average = AVG(height_cm); non-human superhero refers to race <> 'Human'; Dark Horse Comics refers to publisher_name = 'Dark Horse Comics';",
+    "ground-truth SQL": "SELECT AVG(T1.height_cm) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN race AS T3 ON T1.race_id = T3.id WHERE T2.publisher_name = 'Dark Horse Comics' AND T3.race != 'Human'"
+  },
+  {
+    "question": "List the superhero name and race for Adrian Toomes.",
+    "evidence": "hero name refers to superhero_name; Adrian Toomes is the full name of superhero;",
+    "ground-truth SQL": "SELECT T1.superhero_name, T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.full_name = 'Adrian Toomes'"
+  },
+  {
+    "question": "List the hero ID of superheroes have intellegence as their power.",
+    "evidence": "hero ID refers to superhero.id; have intelligence as their power refers to power_name = 'Intelligence';",
+    "ground-truth SQL": "SELECT T1.hero_id FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Intelligence'"
+  },
+  {
+    "question": "What is the superpower of hero ID 2?",
+    "evidence": "superpower refers to hero_power",
+    "ground-truth SQL": "SELECT T2.power_name FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T1.hero_id = 2"
+  },
+  {
+    "question": "Among the superheroes with blue eyes, how many of them have the super power of \"Agility\"?",
+    "evidence": "blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id INNER JOIN colour AS T4 ON T1.eye_colour_id = T4.id WHERE T3.power_name = 'Agility' AND T4.colour = 'Blue'"
+  },
+  {
+    "question": "What are all the superpowers possessed by 3-D Man?",
+    "evidence": "3-D Man refers to superhero_name = '3-D Man'; superpowers refers to power_name",
+    "ground-truth SQL": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = '3-D Man'"
+  },
+  {
+    "question": "Which Marvel Comics superheroes have the power 'Super Strength'?",
+    "evidence": "the superheroes from Marvel Comics refers to publisher_name = 'Marvel Comics'; super power of \"Super Strength\" refers to power_name = 'Super Strength';",
+    "ground-truth SQL": "SELECT superhero_name FROM superhero AS T1 WHERE EXISTS (SELECT 1 FROM hero_power AS T2 INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength' AND T1.id = T2.hero_id)AND EXISTS (SELECT 1 FROM publisher AS T4 WHERE T4.publisher_name = 'Marvel Comics' AND T1.publisher_id = T4.id)"
+  },
+  {
+    "question": "What superpower does the hero with ID 3 have?",
+    "evidence": "superpower refers to hero_power",
+    "ground-truth SQL": "SELECT T2.power_name FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T1.hero_id = 3"
+  },
+  {
+    "question": "List the powers of Hunter Zolomon.",
+    "evidence": "Hunter Zolomon is the full name of superhero; list the powers refers to power_name;",
+    "ground-truth SQL": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.full_name = 'Hunter Zolomon'"
+  },
+  {
+    "question": "What are the eye colors of heroes with gold skin?",
+    "evidence": "skin colours are gold refers to colour.colour = 'Gold' WHERE skin_colour_id = colour.id;",
+    "ground-truth SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id INNER JOIN colour AS T3 ON T1.skin_colour_id = T3.id WHERE T3.colour = 'Gold'"
+  },
+  {
+    "question": "Among the superheroes with height from 170 to 190, list the names of the superheroes with no eye color.",
+    "evidence": "height from 170 to 190 refers to height_cm BETWEEN 170 AND 190; no eye color refers to colour = 'No Colour'",
+    "ground-truth SQL": "SELECT DISTINCT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.height_cm BETWEEN 170 AND 190 AND T2.colour = 'No Colour'"
+  },
+  {
+    "question": "For superheroes whose weight is missing, what is the difference between the count of those with blue eyes and those with no eye color?",
+    "evidence": "missing weight data refers to weight_kg = 0 OR T1.weight_kg = NULL; difference = SUBTRACT(SUM(colour.id = 7), SUM(colour.id = 1)); blue eyes refers to eye_colour_id WHERE colour.id = 7; no eye color refers to eye_colour_id WHERE colour.id = 1;",
+    "ground-truth SQL": "SELECT SUM(CASE WHEN T2.id = 7 THEN 1 ELSE 0 END) - SUM(CASE WHEN T2.id = 1 THEN 1 ELSE 0 END) FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.weight_kg = 0 OR T1.weight_kg is NULL"
+  },
+  {
+    "question": "What is the Hulk's durability rating?",
+    "evidence": "how durable refers to attribute_value WHERE attribute_name = 'Durability'; the Hulk refers to superhero_name = 'Hulk';",
+    "ground-truth SQL": "SELECT T2.attribute_value FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T1.superhero_name = 'Hulk' AND T3.attribute_name = 'Durability'"
+  },
+  {
+    "question": "What is the mean attribute value across all superheroes?",
+    "evidence": "average attribute value of all superheroes refers to AVG(attribute_value)",
+    "ground-truth SQL": "SELECT AVG(attribute_value) FROM hero_attribute"
+  },
+  {
+    "question": "Which superpower does hero ID 11 possess?",
+    "evidence": "superpower refers to hero_power",
+    "ground-truth SQL": "SELECT T2.power_name FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T1.hero_id = 11"
+  },
+  {
+    "question": "Please list all the superpowers of 3-D Man.",
+    "evidence": "3-D Man refers to superhero_name = '3-D Man'; superpowers refers to power_name",
+    "ground-truth SQL": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = '3-D Man'"
+  },
+  {
+    "question": "Please list the superhero names of all the superheroes that have blue eyes and blond hair.",
+    "evidence": "blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; blond hair refers to colour = 'Blond' and hair_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id INNER JOIN colour AS T3 ON T1.hair_colour_id = T3.id WHERE T2.colour = 'Blue' AND T3.colour = 'Blond'"
+  },
+  {
+    "question": "Among the superheroes with blue eyes, how many of them have the super power of \"Agility\"?",
+    "evidence": "blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id INNER JOIN colour AS T4 ON T1.eye_colour_id = T4.id WHERE T3.power_name = 'Agility' AND T4.colour = 'Blue'"
+  },
+  {
+    "question": "List the weight and race for superhero ID 40.",
+    "evidence": "weight refers to weight_kg; superhero ID 40 refers to superhero.id = 40;",
+    "ground-truth SQL": "SELECT T1.weight_kg, T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.id = 40"
+  },
+  {
+    "question": "List the attribute value of the superhero named A-Bomb.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T2.attribute_value FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id WHERE T1.superhero_name = 'A-Bomb'"
+  },
+  {
+    "question": "Which DC Comics superhero has the lowest weight?",
+    "evidence": "lightest refers to MIN(weight_kg); DC Comics refers to publisher_name = 'DC Comics'; superhero refers to superhero_name;",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'DC Comics' ORDER BY T1.weight_kg ASC LIMIT 1"
+  },
+  {
+    "question": "How many heroes have astral travel power?",
+    "evidence": "astral travel power refers to power_name = 'astral travel';",
+    "ground-truth SQL": "SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Astral Travel'"
+  },
+  {
+    "question": "Which publisher is associated with Abomination?",
+    "evidence": "the publisher refers to publisher_name; Abomination refers to superhero_name = 'Abomination'",
+    "ground-truth SQL": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T1.superhero_name = 'Abomination'"
+  },
+  {
+    "question": "Among the superheroes with black eyes, how many of them have the super power of \"Agility\"?",
+    "evidence": "black eyes refers to colour = 'Black' and eye_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id INNER JOIN colour AS T4 ON T1.eye_colour_id = T4.id WHERE T3.power_name = 'Agility' AND T4.colour = 'Black'"
+  },
+  {
+    "question": "Of the blue-eyed superheroes, how many have the \"Agility\" superpower?",
+    "evidence": "blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id INNER JOIN colour AS T4 ON T1.eye_colour_id = T4.id WHERE T3.power_name = 'Agility' AND T4.colour = 'Blue'"
+  },
+  {
+    "question": "State all of 3-D Man's attributes along with their values.",
+    "evidence": "3-D Man is the superhero_name. attributes refers to attribute_name; values refers to attribute_value;",
+    "ground-truth SQL": "SELECT T3.attribute_name, T2.attribute_value FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T1.superhero_name = '3-D Man'"
+  },
+  {
+    "question": "What is the count of superheroes from IDW Publishing?",
+    "evidence": "published by IDW Publishing refers to publisher_name = 'IDW Publishing';",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'IDW Publishing'"
+  },
+  {
+    "question": "How many superheroes with blond eyes possess the superpower \"Agility\"?",
+    "evidence": "blond eyes refers to colour = 'Blond' and eye_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id INNER JOIN colour AS T4 ON T1.eye_colour_id = T4.id WHERE T3.power_name = 'Agility' AND T4.colour = 'Blond'"
+  },
+  {
+    "question": "What is the race of the superhero whose weight is 169 kg?",
+    "evidence": "weighed 169 kg refers to weight_kg = 169",
+    "ground-truth SQL": "SELECT T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.weight_kg = 169"
+  },
+  {
+    "question": "How many superheroes with blonde hair are there?",
+    "evidence": "superheroes with blonde hair refers to colour = 'Blond' where hair_colour_id = colour.id",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.hair_colour_id = T2.id WHERE T2.colour = 'Blond'"
+  },
+  {
+    "question": "What is the mean weight of Amazon heroes?",
+    "evidence": "average = AVG(weight_kg); Amazons refers to race = 'Amazon';",
+    "ground-truth SQL": "SELECT CAST(SUM(T1.weight_kg) AS REAL) / COUNT(T1.id) FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T2.race = 'Amazon'"
+  },
+  {
+    "question": "List the power of superheroes with height greater than 80% of the average height of all superheroes.",
+    "evidence": "power of superheroes refers to power_name; height greater than 80% of the average height of all superheroes = height_cm > MULTIPLY(AVG(height_cm), 0.8);",
+    "ground-truth SQL": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.height_cm * 100 > ( SELECT AVG(height_cm) FROM superhero ) * 80"
+  },
+  {
+    "question": "Which gender is the hero named Agent 13?",
+    "evidence": "Agent 13 hero refers to superhero_name = 'Agent 13';",
+    "ground-truth SQL": "SELECT T2.gender FROM superhero AS T1 INNER JOIN gender AS T2 ON T1.gender_id = T2.id WHERE T1.superhero_name = 'Agent 13'"
+  },
+  {
+    "question": "For non-human superheroes published by Dark Horse Comics, what is their average height?",
+    "evidence": "average = AVG(height_cm); non-human superhero refers to race <> 'Human'; Dark Horse Comics refers to publisher_name = 'Dark Horse Comics';",
+    "ground-truth SQL": "SELECT AVG(T1.height_cm) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN race AS T3 ON T1.race_id = T3.id WHERE T2.publisher_name = 'Dark Horse Comics' AND T3.race != 'Human'"
+  },
+  {
+    "question": "Among the superheroes with height from 170 to 190, list the names of the superheroes with green eye color.",
+    "evidence": "height from 170 to 190 refers to height_cm BETWEEN 170 AND 190; green eye color refers to colour = 'Green'",
+    "ground-truth SQL": "SELECT DISTINCT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.height_cm BETWEEN 170 AND 190 AND T2.colour = 'Green'"
+  },
+  {
+    "question": "List the hero ID of superheroes who have adaptation as their power.",
+    "evidence": "hero ID refers to superhero.id; have adaptation as their power refers to power_name = 'Adaptation';",
+    "ground-truth SQL": "SELECT T1.hero_id FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Adaptation'"
+  },
+  {
+    "question": "To which race does the superhero Agent 13 belong?",
+    "evidence": "group refers to race; Agent 13 refers to superhero_name = 'Agent 13';",
+    "ground-truth SQL": "SELECT T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.superhero_name = 'Agent 13'"
+  },
+  {
+    "question": "List the superpowers of the hero with ID 16.",
+    "evidence": "superpowers refers to power_name; heroes with ID 16 refers to hero_id = 16;",
+    "ground-truth SQL": "SELECT DISTINCT T2.power_name FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T1.hero_id = 16"
+  },
+  {
+    "question": "Give the hero ID of superhero with the lowest attribute value.",
+    "evidence": "lowest attribute value refers to MIN(attribute_value);",
+    "ground-truth SQL": "SELECT hero_id FROM hero_attribute WHERE attribute_value = ( SELECT MIN(attribute_value) FROM hero_attribute )"
+  },
+  {
+    "question": "Calculate the average attribute value of all superheroes.",
+    "evidence": "average attribute value of all superheroes refers to AVG(attribute_value)",
+    "ground-truth SQL": "SELECT AVG(attribute_value) FROM hero_attribute"
+  },
+  {
+    "question": "What are the weight and race of the superhero whose ID is 40?",
+    "evidence": "weight refers to weight_kg; superhero ID 40 refers to superhero.id = 40;",
+    "ground-truth SQL": "SELECT T1.weight_kg, T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.id = 40"
+  },
+  {
+    "question": "Which publisher released the superhero with the lowest speed?",
+    "evidence": "the slowest superhero refers to attribute_name = 'Speed' where MIN(attribute_value); publisher refers to publisher_name",
+    "ground-truth SQL": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN hero_attribute AS T3 ON T1.id = T3.hero_id INNER JOIN attribute AS T4 ON T3.attribute_id = T4.id WHERE T4.attribute_name = 'Speed' ORDER BY T3.attribute_value LIMIT 1"
+  },
+  {
+    "question": "Which publisher published the slowest superhero?",
+    "evidence": "the slowest superhero refers to attribute_name = 'Speed' where MIN(attribute_value); publisher refers to publisher_name",
+    "ground-truth SQL": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN hero_attribute AS T3 ON T1.id = T3.hero_id INNER JOIN attribute AS T4 ON T3.attribute_id = T4.id WHERE T4.attribute_name = 'Speed' ORDER BY T3.attribute_value LIMIT 1"
+  },
+  {
+    "question": "Which publisher published the fastest superhero?",
+    "evidence": "the fastest superhero refers to attribute_name = 'Speed' where MAX(attribute_value); publisher refers to publisher_name",
+    "ground-truth SQL": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN hero_attribute AS T3 ON T1.id = T3.hero_id INNER JOIN attribute AS T4 ON T3.attribute_id = T4.id WHERE T4.attribute_name = 'Speed' ORDER BY T3.attribute_value DESC LIMIT 1"
+  },
+  {
+    "question": "How many superheroes have the super power of \"Super Strength\"?",
+    "evidence": "super power of \"Super Strength\" refers to power_name = 'Super Strength'",
+    "ground-truth SQL": "SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Super Strength'"
+  },
+  {
+    "question": "What is the eye colour of superhero with superhero ID 75?",
+    "evidence": "eye colour refers to colour where eye_colour_id = colour.id;",
+    "ground-truth SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.id = 75"
+  },
+  {
+    "question": "What are the names of superheroes with a bad alignment?",
+    "evidence": "names of superheroes refers to superhero_name; bad alignment refers to alignment = 'Bad';",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id WHERE T2.alignment = 'Bad'"
+  },
+  {
+    "question": "What is the eye color of the superhero whose full name is Karen Beecher-Duncan?",
+    "evidence": "eye colour refers to colour.colour where eye_colour_id = colour.id; Karen Beecher-Duncan is the full name of superhero;",
+    "ground-truth SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.full_name = 'Karen Beecher-Duncan'"
+  },
+  {
+    "question": "What is the average height of non-human superheroes published by Dark Horse Comics?",
+    "evidence": "average = AVG(height_cm); non-human superhero refers to race <> 'Human'; Dark Horse Comics refers to publisher_name = 'Dark Horse Comics';",
+    "ground-truth SQL": "SELECT AVG(T1.height_cm) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN race AS T3 ON T1.race_id = T3.id WHERE T2.publisher_name = 'Dark Horse Comics' AND T3.race != 'Human'"
+  },
+  {
+    "question": "Provide the eye colour of the superhero who has Alex Woolsly as their full name.",
+    "evidence": "eye colour refers to colour.colour where eye_colour_id = colour.id; Alex Woolsly is the full name of superhero;",
+    "ground-truth SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.full_name = 'Alex Woolsly'"
+  },
+  {
+    "question": "Provide the weight and race of the superhero with superhero ID 1.",
+    "evidence": "weight refers to weight_kg; superhero ID 1 refers to superhero.id = 1;",
+    "ground-truth SQL": "SELECT T1.weight_kg, T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.id = 1"
+  },
+  {
+    "question": "What powers does Aleksei Mikhailovich Sytsevich have?",
+    "evidence": "Aleksei Mikhailovich Sytsevich is the full name of superhero; list the powers refers to power_name;",
+    "ground-truth SQL": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.full_name = 'Aleksei Mikhailovich Sytsevich'"
+  },
+  {
+    "question": "Which superhero has the least durability published by Dark Horse Comics?",
+    "evidence": "which superhero refers to superhero_name; least durability refers to MIN(attribute_value) WHERE attribute_name = 'durability'; published by Dark Horse Comics refers to publisher_name = 'Dark Horse Comics';",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T3.id = T2.attribute_id INNER JOIN publisher AS T4 ON T4.id = T1.publisher_id WHERE T4.publisher_name = 'Dark Horse Comics' AND T3.attribute_name = 'Durability' ORDER BY T2.attribute_value ASC LIMIT 1"
+  },
+  {
+    "question": "Please list the superhero names of all the superheroes that have blue eyes and black/blue hair.",
+    "evidence": "blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; black/blue hair refers to colour = 'Black/Blue' and hair_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id INNER JOIN colour AS T3 ON T1.hair_colour_id = T3.id WHERE T2.colour = 'Blue' AND T3.colour = 'Black/Blue'"
+  },
+  {
+    "question": "Rank heroes published by Icon Comics by their height in descending order.",
+    "evidence": "name refers to superhero_name; the tallest hero refers to MAX(height_cm); published by Icon Comics refers to publisher_name = 'Icon Comics'",
+    "ground-truth SQL": "SELECT superhero_name, height_cm, RANK() OVER (ORDER BY height_cm DESC) AS HeightRank FROM superhero INNER JOIN publisher ON superhero.publisher_id = publisher.id WHERE publisher.publisher_name = 'Icon Comics'"
+  },
+  {
+    "question": "Provide the eye colours of the heroes whose skin colours are blue/white.",
+    "evidence": "skin colours are blue/white refers to colour.colour = 'Blue/White' WHERE skin_colour_id = colour.id;",
+    "ground-truth SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id INNER JOIN colour AS T3 ON T1.skin_colour_id = T3.id WHERE T3.colour = 'Blue/White'"
+  },
+  {
+    "question": "Which Marvel Comics superheroes possess the power 'Super Strength'?",
+    "evidence": "the superheroes from Marvel Comics refers to publisher_name = 'Marvel Comics'; super power of \"Super Strength\" refers to power_name = 'Super Strength';",
+    "ground-truth SQL": "SELECT superhero_name FROM superhero AS T1 WHERE EXISTS (SELECT 1 FROM hero_power AS T2 INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength' AND T1.id = T2.hero_id)AND EXISTS (SELECT 1 FROM publisher AS T4 WHERE T4.publisher_name = 'Marvel Comics' AND T1.publisher_id = T4.id)"
+  },
+  {
+    "question": "What are the hero name and race of Adrian Alexander Veidt?",
+    "evidence": "hero name refers to superhero_name; Adrian Alexander Veidt is the full name of superhero;",
+    "ground-truth SQL": "SELECT T1.superhero_name, T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.full_name = 'Adrian Alexander Veidt'"
+  },
+  {
+    "question": "Give the race of the blue-haired male superhero.",
+    "evidence": "blue-haired refers to colour.colour = 'blue' WHERE hair_colour_id = colour.id; male refers to gender = 'male';",
+    "ground-truth SQL": "SELECT T3.race FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.hair_colour_id = T2.id INNER JOIN race AS T3 ON T1.race_id = T3.id INNER JOIN gender AS T4 ON T1.gender_id = T4.id WHERE T2.colour = 'Blue' AND T4.gender = 'Male'"
+  },
+  {
+    "question": "What is the superpower of hero ID 56?",
+    "evidence": "superpower refers to hero_power",
+    "ground-truth SQL": "SELECT T2.power_name FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T1.hero_id = 56"
+  },
+  {
+    "question": "Among the superheroes with height from 170 to 190, list the names of the superheroes with no eye color.",
+    "evidence": "height from 170 to 190 refers to height_cm BETWEEN 170 AND 190; no eye color refers to colour = 'No Colour'",
+    "ground-truth SQL": "SELECT DISTINCT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.height_cm BETWEEN 170 AND 190 AND T2.colour = 'No Colour'"
+  },
+  {
+    "question": "Among the superheroes with the super power of \"Super Strength\", how many of them have a height of over 200cm?",
+    "evidence": "super power of \"Super Strength\" refers to power_name = 'Super Strength'; a height of over 200cm refers to height_cm > 200",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength' AND T1.height_cm > 200"
+  },
+  {
+    "question": "Which heroes have both gold eyes and gold hair?",
+    "evidence": "heroes' names refers to superhero_name; eyes and hair colours are both gold refers to eye_colour_id AND hair_colour_id WHERE colour.colour = 'Gold';",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id AND T1.hair_colour_id = T2.id WHERE T2.colour = 'Gold'"
+  },
+  {
+    "question": "What is the eye color of the superhero whose full name is '-'?",
+    "evidence": "eye colour refers to colour.colour where eye_colour_id = colour.id; '-' is the full name of superhero;",
+    "ground-truth SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.full_name = '-'"
+  },
+  {
+    "question": "Which publisher published the fastest superhero?",
+    "evidence": "the fastest superhero refers to attribute_name = 'Speed' where MAX(attribute_value); publisher refers to publisher_name",
+    "ground-truth SQL": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN hero_attribute AS T3 ON T1.id = T3.hero_id INNER JOIN attribute AS T4 ON T3.attribute_id = T4.id WHERE T4.attribute_name = 'Speed' ORDER BY T3.attribute_value DESC LIMIT 1"
+  },
+  {
+    "question": "Please list the superhero names of all the superheroes that have blue eyes and brown hair.",
+    "evidence": "blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; brown hair refers to colour = 'Brown' and hair_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id INNER JOIN colour AS T3 ON T1.hair_colour_id = T3.id WHERE T2.colour = 'Blue' AND T3.colour = 'Brown'"
+  },
+  {
+    "question": "How many superheroes with blue eyes possess the superpower \"Agility\"?",
+    "evidence": "blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id INNER JOIN colour AS T4 ON T1.eye_colour_id = T4.id WHERE T3.power_name = 'Agility' AND T4.colour = 'Blue'"
+  },
+  {
+    "question": "Among the superheroes with height from 170 to 190, list the names of the superheroes with amber eye color.",
+    "evidence": "height from 170 to 190 refers to height_cm BETWEEN 170 AND 190; amber eye color refers to colour = 'Amber'",
+    "ground-truth SQL": "SELECT DISTINCT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.height_cm BETWEEN 170 AND 190 AND T2.colour = 'Amber'"
+  },
+  {
+    "question": "Provide the eye colours of the heroes whose skin colours are green.",
+    "evidence": "skin colours are green refers to colour.colour = 'Green' WHERE skin_colour_id = colour.id;",
+    "ground-truth SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id INNER JOIN colour AS T3 ON T1.skin_colour_id = T3.id WHERE T3.colour = 'Green'"
+  },
+  {
+    "question": "What are all the superpowers of Hunter Zolomon?",
+    "evidence": "Hunter Zolomon is the full name of superhero; list the powers refers to power_name;",
+    "ground-truth SQL": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.full_name = 'Hunter Zolomon'"
+  },
+  {
+    "question": "Which superheroes have a durability attribute value of less than 50?",
+    "evidence": "durability of less than 50 refers to attribute_name = 'Durability' AND attribute_value < 50",
+    "ground-truth SQL": "SELECT superhero_name FROM superhero AS T1 WHERE EXISTS (SELECT 1 FROM hero_attribute AS T2 INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T3.attribute_name = 'Durability' AND T2.attribute_value < 50 AND T1.id = T2.hero_id)"
+  },
+  {
+    "question": "Can you list every superpower that Ajax has?",
+    "evidence": "Ajax refers to superhero_name = 'Ajax'; superpowers refers to power_name",
+    "ground-truth SQL": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = 'Ajax'"
+  },
+  {
+    "question": "Please list all the superpowers of Adam Strange.",
+    "evidence": "Adam Strange refers to superhero_name = 'Adam Strange'; superpowers refers to power_name",
+    "ground-truth SQL": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = 'Adam Strange'"
+  },
+  {
+    "question": "What is the eye color of the superhero with the full name Abraxas?",
+    "evidence": "eye colour refers to colour.colour where eye_colour_id = colour.id; Abraxas is the full name of superhero;",
+    "ground-truth SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.full_name = 'Abraxas'"
+  },
+  {
+    "question": "What race does Agent Zero belong to?",
+    "evidence": "Agent Zero is the superhero_name;",
+    "ground-truth SQL": "SELECT T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.superhero_name = 'Agent Zero'"
+  },
+  {
+    "question": "How many heroes have adaptation power?",
+    "evidence": "adaptation power refers to power_name = 'adaptation';",
+    "ground-truth SQL": "SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Adaptation'"
+  },
+  {
+    "question": "Among the superheroes with the super power of \"Super Strength\", how many of them have a height of over 200cm?",
+    "evidence": "super power of \"Super Strength\" refers to power_name = 'Super Strength'; a height of over 200cm refers to height_cm > 200",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength' AND T1.height_cm > 200"
+  },
+  {
+    "question": "What is the mean height of non-human superheroes published by Dark Horse Comics?",
+    "evidence": "average = AVG(height_cm); non-human superhero refers to race <> 'Human'; Dark Horse Comics refers to publisher_name = 'Dark Horse Comics';",
+    "ground-truth SQL": "SELECT AVG(T1.height_cm) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN race AS T3 ON T1.race_id = T3.id WHERE T2.publisher_name = 'Dark Horse Comics' AND T3.race != 'Human'"
+  },
+  {
+    "question": "Which publisher published the fastest superhero?",
+    "evidence": "the fastest superhero refers to attribute_name = 'Speed' where MAX(attribute_value); publisher refers to publisher_name",
+    "ground-truth SQL": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN hero_attribute AS T3 ON T1.id = T3.hero_id INNER JOIN attribute AS T4 ON T3.attribute_id = T4.id WHERE T4.attribute_name = 'Speed' ORDER BY T3.attribute_value DESC LIMIT 1"
+  },
+  {
+    "question": "Which publisher is responsible for the superhero with the highest speed?",
+    "evidence": "the fastest superhero refers to attribute_name = 'Speed' where MAX(attribute_value); publisher refers to publisher_name",
+    "ground-truth SQL": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN hero_attribute AS T3 ON T1.id = T3.hero_id INNER JOIN attribute AS T4 ON T3.attribute_id = T4.id WHERE T4.attribute_name = 'Speed' ORDER BY T3.attribute_value DESC LIMIT 1"
+  },
+  {
+    "question": "Among the superheroes with auburn eyes, how many of them have the super power of \"Agility\"?",
+    "evidence": "auburn eyes refers to colour = 'Auburn' and eye_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id INNER JOIN colour AS T4 ON T1.eye_colour_id = T4.id WHERE T3.power_name = 'Agility' AND T4.colour = 'Auburn'"
+  },
+  {
+    "question": "Provide the hero name and race of Charles Chandler.",
+    "evidence": "hero name refers to superhero_name; Charles Chandler is the full name of superhero;",
+    "ground-truth SQL": "SELECT T1.superhero_name, T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.full_name = 'Charles Chandler'"
+  },
+  {
+    "question": "How many heroes have audio control power?",
+    "evidence": "audio control power refers to power_name = 'audio control';",
+    "ground-truth SQL": "SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Audio Control'"
+  },
+  {
+    "question": "What skin colour does Apocalypse have?",
+    "evidence": "Apocalypse refers to superhero_name = 'Apocalypse'; colour of skin refers to colour where skin_colour_id = colour.id",
+    "ground-truth SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.skin_colour_id = T2.id WHERE T1.superhero_name = 'Apocalypse'"
+  },
+  {
+    "question": "How many female superheroes are in Marvel Comics?",
+    "evidence": "female refers to gender = 'Female'; Marvel Comics refers to publisher_name = 'Marvel Comics';",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN gender AS T3 ON T1.gender_id = T3.id WHERE T2.publisher_name = 'Marvel Comics' AND T3.gender = 'Female'"
+  },
+  {
+    "question": "What is the average height of a non-human superhero in Dark Horse Comics?",
+    "evidence": "average = AVG(height_cm); non-human superhero refers to race <> 'Human'; Dark Horse Comics refers to publisher_name = 'Dark Horse Comics';",
+    "ground-truth SQL": "SELECT AVG(T1.height_cm) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN race AS T3 ON T1.race_id = T3.id WHERE T2.publisher_name = 'Dark Horse Comics' AND T3.race != 'Human'"
+  },
+  {
+    "question": "Please list the superhero names of all the superheroes that have blue eyes and black/blue hair.",
+    "evidence": "blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; black/blue hair refers to colour = 'Black/Blue' and hair_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id INNER JOIN colour AS T3 ON T1.hair_colour_id = T3.id WHERE T2.colour = 'Blue' AND T3.colour = 'Black/Blue'"
+  },
+  {
+    "question": "How many superheroes with blonde hair are there?",
+    "evidence": "superheroes with blonde hair refers to colour = 'Blond' where hair_colour_id = colour.id",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.hair_colour_id = T2.id WHERE T2.colour = 'Blond'"
+  },
+  {
+    "question": "Show the superhero names of all heroes with blue eyes and blond hair.",
+    "evidence": "blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; blond hair refers to colour = 'Blond' and hair_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id INNER JOIN colour AS T3 ON T1.hair_colour_id = T3.id WHERE T2.colour = 'Blue' AND T3.colour = 'Blond'"
+  },
+  {
+    "question": "Which superhero published by Dark Horse Comics has the lowest durability?",
+    "evidence": "which superhero refers to superhero_name; least durability refers to MIN(attribute_value) WHERE attribute_name = 'durability'; published by Dark Horse Comics refers to publisher_name = 'Dark Horse Comics';",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T3.id = T2.attribute_id INNER JOIN publisher AS T4 ON T4.id = T1.publisher_id WHERE T4.publisher_name = 'Dark Horse Comics' AND T3.attribute_name = 'Durability' ORDER BY T2.attribute_value ASC LIMIT 1"
+  },
+  {
+    "question": "Find the average weight of the heroes who are aliens.",
+    "evidence": "average = AVG(weight_kg); aliens refers to race = 'Alien';",
+    "ground-truth SQL": "SELECT CAST(SUM(T1.weight_kg) AS REAL) / COUNT(T1.id) FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T2.race = 'Alien'"
+  },
+  {
+    "question": "What is the hero's full name with the lowest attribute in strength?",
+    "evidence": "lowest attribute in strength refers to MIN(attribute_value) WHERE attribute_name = 'strength';",
+    "ground-truth SQL": "SELECT T1.full_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T3.attribute_name = 'Strength' ORDER BY T2.attribute_value ASC LIMIT 1"
+  },
+  {
+    "question": "What is the publisher name for Sauron?",
+    "evidence": "the publisher refers to publisher_name; Sauron refers to superhero_name = 'Sauron'",
+    "ground-truth SQL": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T1.superhero_name = 'Sauron'"
+  },
+  {
+    "question": "How many male superheroes are in Marvel Comics?",
+    "evidence": "male refers to gender = 'Male'; Marvel Comics refers to publisher_name = 'Marvel Comics';",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN gender AS T3 ON T1.gender_id = T3.id WHERE T2.publisher_name = 'Marvel Comics' AND T3.gender = 'Male'"
+  },
+  {
+    "question": "How strong is the Hulk?",
+    "evidence": "how strong refers to attribute_value WHERE attribute_name = 'Strength'; the Hulk refers to superhero_name = 'Hulk';",
+    "ground-truth SQL": "SELECT T2.attribute_value FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T1.superhero_name = 'Hulk' AND T3.attribute_name = 'Strength'"
+  },
+  {
+    "question": "What is the average attribute value across all superheroes?",
+    "evidence": "average attribute value of all superheroes refers to AVG(attribute_value)",
+    "ground-truth SQL": "SELECT AVG(attribute_value) FROM hero_attribute"
+  },
+  {
+    "question": "What is the average weight of android heroes?",
+    "evidence": "average = AVG(weight_kg); androids refers to race = 'Android';",
+    "ground-truth SQL": "SELECT CAST(SUM(T1.weight_kg) AS REAL) / COUNT(T1.id) FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T2.race = 'Android'"
+  },
+  {
+    "question": "What powers does Al Simmons have?",
+    "evidence": "Al Simmons is the full name of superhero; list the powers refers to power_name;",
+    "ground-truth SQL": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.full_name = 'Al Simmons'"
+  },
+  {
+    "question": "How many heroes possess the accelerated healing power?",
+    "evidence": "accelerated healing power refers to power_name = 'Accelerated Healing';",
+    "ground-truth SQL": "SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Accelerated Healing'"
+  },
+  {
+    "question": "Among the superheroes with blue/white eyes, how many of them have the super power of \"Agility\"?",
+    "evidence": "blue/white eyes refers to colour = 'Blue/White' and eye_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id INNER JOIN colour AS T4 ON T1.eye_colour_id = T4.id WHERE T3.power_name = 'Agility' AND T4.colour = 'Blue/White'"
+  },
+  {
+    "question": "List every power that Abin Sur possesses.",
+    "evidence": "Abin Sur refers to superhero_name = 'Abin Sur'; superpowers refers to power_name",
+    "ground-truth SQL": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = 'Abin Sur'"
+  },
+  {
+    "question": "Which race does Copycat belong to?",
+    "evidence": "Copycat is the superhero_name;",
+    "ground-truth SQL": "SELECT T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.superhero_name = 'Copycat'"
+  },
+  {
+    "question": "Identify the race of the superhero who weighed 39 kg.",
+    "evidence": "weighed 39 kg refers to weight_kg = 39",
+    "ground-truth SQL": "SELECT T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.weight_kg = 39"
+  },
+  {
+    "question": "How many brown-eyed superheroes have the power \"Agility\"?",
+    "evidence": "brown eyes refers to colour = 'Brown' and eye_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id INNER JOIN colour AS T4 ON T1.eye_colour_id = T4.id WHERE T3.power_name = 'Agility' AND T4.colour = 'Brown'"
+  },
+  {
+    "question": "What is the mean weight of Asgardian heroes?",
+    "evidence": "average = AVG(weight_kg); Asgardians refers to race = 'Asgardian';",
+    "ground-truth SQL": "SELECT CAST(SUM(T1.weight_kg) AS REAL) / COUNT(T1.id) FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T2.race = 'Asgardian'"
+  },
+  {
+    "question": "What is the eye color of the superhero whose ID is 9?",
+    "evidence": "eye colour refers to colour where eye_colour_id = colour.id;",
+    "ground-truth SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.id = 9"
+  },
+  {
+    "question": "What race is Agent Zero?",
+    "evidence": "Agent Zero is the superhero_name;",
+    "ground-truth SQL": "SELECT T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.superhero_name = 'Agent Zero'"
+  },
+  {
+    "question": "What powers does Albert Pratt have?",
+    "evidence": "Albert Pratt is the full name of superhero; list the powers refers to power_name;",
+    "ground-truth SQL": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.full_name = 'Albert Pratt'"
+  },
+  {
+    "question": "Which publisher is associated with the fastest superhero?",
+    "evidence": "the fastest superhero refers to attribute_name = 'Speed' where MAX(attribute_value); publisher refers to publisher_name",
+    "ground-truth SQL": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN hero_attribute AS T3 ON T1.id = T3.hero_id INNER JOIN attribute AS T4 ON T3.attribute_id = T4.id WHERE T4.attribute_name = 'Speed' ORDER BY T3.attribute_value DESC LIMIT 1"
+  },
+  {
+    "question": "Calculate the average height of all neutral superheroes.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT AVG(T1.height_cm) FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id WHERE T2.alignment = 'Neutral'"
+  },
+  {
+    "question": "What is the number of superheroes who possess the super power \"Animal Oriented Powers\"?",
+    "evidence": "super power of \"Animal Oriented Powers\" refers to power_name = 'Animal Oriented Powers'",
+    "ground-truth SQL": "SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Animal Oriented Powers'"
+  },
+  {
+    "question": "How many female superheroes are in Marvel Comics?",
+    "evidence": "female refers to gender = 'Female'; Marvel Comics refers to publisher_name = 'Marvel Comics';",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN gender AS T3 ON T1.gender_id = T3.id WHERE T2.publisher_name = 'Marvel Comics' AND T3.gender = 'Female'"
+  },
+  {
+    "question": "For superheroes whose height is between 170 and 190, list the names of those with blue eyes.",
+    "evidence": "height from 170 to 190 refers to height_cm BETWEEN 170 AND 190; blue eye color refers to colour = 'Blue'",
+    "ground-truth SQL": "SELECT DISTINCT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.height_cm BETWEEN 170 AND 190 AND T2.colour = 'Blue'"
+  },
+  {
+    "question": "How many superheroes with brown hair are there?",
+    "evidence": "superheroes with brown hair refers to colour = 'Brown' where hair_colour_id = colour.id",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.hair_colour_id = T2.id WHERE T2.colour = 'Brown'"
+  },
+  {
+    "question": "Which superhero has the least durability published by Dark Horse Comics?",
+    "evidence": "which superhero refers to superhero_name; least durability refers to MIN(attribute_value) WHERE attribute_name = 'durability'; published by Dark Horse Comics refers to publisher_name = 'Dark Horse Comics';",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T3.id = T2.attribute_id INNER JOIN publisher AS T4 ON T4.id = T1.publisher_id WHERE T4.publisher_name = 'Dark Horse Comics' AND T3.attribute_name = 'Durability' ORDER BY T2.attribute_value ASC LIMIT 1"
+  },
+  {
+    "question": "What is the mean weight of all superheroes who are female?",
+    "evidence": "female refers to gender = 'Female'; average weight refers to AVG(weight_kg)",
+    "ground-truth SQL": "SELECT AVG(T1.weight_kg) FROM superhero AS T1 INNER JOIN gender AS T2 ON T1.gender_id = T2.id WHERE T2.gender = 'Female'"
+  },
+  {
+    "question": "Identify the lightest superhero in DC Comics.",
+    "evidence": "lightest refers to MIN(weight_kg); DC Comics refers to publisher_name = 'DC Comics'; superhero refers to superhero_name;",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'DC Comics' ORDER BY T1.weight_kg ASC LIMIT 1"
+  },
+  {
+    "question": "How many heroes have the Stealth power?",
+    "evidence": "stealth power refers to power_name = 'stealth';",
+    "ground-truth SQL": "SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Stealth'"
+  },
+  {
+    "question": "Please list the superhero names of all the superheroes that have blue eyes and blond hair.",
+    "evidence": "blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; blond hair refers to colour = 'Blond' and hair_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id INNER JOIN colour AS T3 ON T1.hair_colour_id = T3.id WHERE T2.colour = 'Blue' AND T3.colour = 'Blond'"
+  },
+  {
+    "question": "What is the average weight among female superheroes?",
+    "evidence": "female refers to gender = 'Female'; average weight refers to AVG(weight_kg)",
+    "ground-truth SQL": "SELECT AVG(T1.weight_kg) FROM superhero AS T1 INNER JOIN gender AS T2 ON T1.gender_id = T2.id WHERE T2.gender = 'Female'"
+  },
+  {
+    "question": "Compute the average attribute value across all superheroes.",
+    "evidence": "average attribute value of all superheroes refers to AVG(attribute_value)",
+    "ground-truth SQL": "SELECT AVG(attribute_value) FROM hero_attribute"
+  },
+  {
+    "question": "What is the race of the male superhero with blue hair?",
+    "evidence": "blue-haired refers to colour.colour = 'blue' WHERE hair_colour_id = colour.id; male refers to gender = 'male';",
+    "ground-truth SQL": "SELECT T3.race FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.hair_colour_id = T2.id INNER JOIN race AS T3 ON T1.race_id = T3.id INNER JOIN gender AS T4 ON T1.gender_id = T4.id WHERE T2.colour = 'Blue' AND T4.gender = 'Male'"
+  },
+  {
+    "question": "Give the weight and race of the superhero whose ID is 6.",
+    "evidence": "weight refers to weight_kg; superhero ID 6 refers to superhero.id = 6;",
+    "ground-truth SQL": "SELECT T1.weight_kg, T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.id = 6"
+  },
+  {
+    "question": "Who is the publisher of Abomination?",
+    "evidence": "the publisher refers to publisher_name; Abomination refers to superhero_name = 'Abomination'",
+    "ground-truth SQL": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T1.superhero_name = 'Abomination'"
+  },
+  {
+    "question": "What is the mean weight of alien heroes?",
+    "evidence": "average = AVG(weight_kg); aliens refers to race = 'Alien';",
+    "ground-truth SQL": "SELECT CAST(SUM(T1.weight_kg) AS REAL) / COUNT(T1.id) FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T2.race = 'Alien'"
+  },
+  {
+    "question": "Show the attribute value for the superhero called Aquababy.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T2.attribute_value FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id WHERE T1.superhero_name = 'Aquababy'"
+  },
+  {
+    "question": "What is the average height of a non-human superhero in Dark Horse Comics?",
+    "evidence": "average = AVG(height_cm); non-human superhero refers to race <> 'Human'; Dark Horse Comics refers to publisher_name = 'Dark Horse Comics';",
+    "ground-truth SQL": "SELECT AVG(T1.height_cm) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN race AS T3 ON T1.race_id = T3.id WHERE T2.publisher_name = 'Dark Horse Comics' AND T3.race != 'Human'"
+  },
+  {
+    "question": "How many female superheroes are in Marvel Comics?",
+    "evidence": "female refers to gender = 'Female'; Marvel Comics refers to publisher_name = 'Marvel Comics';",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN gender AS T3 ON T1.gender_id = T3.id WHERE T2.publisher_name = 'Marvel Comics' AND T3.gender = 'Female'"
+  },
+  {
+    "question": "List the superheroes from Marvel Comics who have the super power of 'Super Strength'.",
+    "evidence": "the superheroes from Marvel Comics refers to publisher_name = 'Marvel Comics'; super power of \"Super Strength\" refers to power_name = 'Super Strength';",
+    "ground-truth SQL": "SELECT superhero_name FROM superhero AS T1 WHERE EXISTS (SELECT 1 FROM hero_power AS T2 INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength' AND T1.id = T2.hero_id)AND EXISTS (SELECT 1 FROM publisher AS T4 WHERE T4.publisher_name = 'Marvel Comics' AND T1.publisher_id = T4.id)"
+  },
+  {
+    "question": "Which publisher published the fastest superhero?",
+    "evidence": "the fastest superhero refers to attribute_name = 'Speed' where MAX(attribute_value); publisher refers to publisher_name",
+    "ground-truth SQL": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN hero_attribute AS T3 ON T1.id = T3.hero_id INNER JOIN attribute AS T4 ON T3.attribute_id = T4.id WHERE T4.attribute_name = 'Speed' ORDER BY T3.attribute_value DESC LIMIT 1"
+  },
+  {
+    "question": "Count the female superheroes published by Marvel Comics.",
+    "evidence": "female refers to gender = 'Female'; Marvel Comics refers to publisher_name = 'Marvel Comics';",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN gender AS T3 ON T1.gender_id = T3.id WHERE T2.publisher_name = 'Marvel Comics' AND T3.gender = 'Female'"
+  },
+  {
+    "question": "What is the mean height of non-human superheroes from Dark Horse Comics?",
+    "evidence": "average = AVG(height_cm); non-human superhero refers to race <> 'Human'; Dark Horse Comics refers to publisher_name = 'Dark Horse Comics';",
+    "ground-truth SQL": "SELECT AVG(T1.height_cm) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN race AS T3 ON T1.race_id = T3.id WHERE T2.publisher_name = 'Dark Horse Comics' AND T3.race != 'Human'"
+  },
+  {
+    "question": "Please list all the superpowers of Abe Sapien.",
+    "evidence": "Abe Sapien refers to superhero_name = 'Abe Sapien'; superpowers refers to power_name",
+    "ground-truth SQL": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = 'Abe Sapien'"
+  },
+  {
+    "question": "What is the eye colour of the superhero whose full name is Karen Beecher-Duncan?",
+    "evidence": "eye colour refers to colour.colour where eye_colour_id = colour.id; Karen Beecher-Duncan is the full name of superhero;",
+    "ground-truth SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.full_name = 'Karen Beecher-Duncan'"
+  },
+  {
+    "question": "Who is the publisher of 3-D Man?",
+    "evidence": "the publisher refers to publisher_name; 3-D Man refers to superhero_name = '3-D Man'",
+    "ground-truth SQL": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T1.superhero_name = '3-D Man'"
+  },
+  {
+    "question": "Compute the average height of all villains.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT AVG(T1.height_cm) FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id WHERE T2.alignment = 'Bad'"
+  },
+  {
+    "question": "How many heroes possess the Agility power?",
+    "evidence": "agility power refers to power_name = 'agility';",
+    "ground-truth SQL": "SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Agility'"
+  },
+  {
+    "question": "Which superhero in DC Comics has the lowest weight?",
+    "evidence": "lightest refers to MIN(weight_kg); DC Comics refers to publisher_name = 'DC Comics'; superhero refers to superhero_name;",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'DC Comics' ORDER BY T1.weight_kg ASC LIMIT 1"
+  },
+  {
+    "question": "What is the average height of a non-human superhero in Dark Horse Comics?",
+    "evidence": "average = AVG(height_cm); non-human superhero refers to race <> 'Human'; Dark Horse Comics refers to publisher_name = 'Dark Horse Comics';",
+    "ground-truth SQL": "SELECT AVG(T1.height_cm) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN race AS T3 ON T1.race_id = T3.id WHERE T2.publisher_name = 'Dark Horse Comics' AND T3.race != 'Human'"
+  },
+  {
+    "question": "Which hero was the slowest?",
+    "evidence": "which hero refers to superhero_name; slowest refers to MIN(attribute_value) WHERE attribute_name = 'Speed';",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T3.attribute_name = 'Speed' ORDER BY T2.attribute_value ASC LIMIT 1"
+  },
+  {
+    "question": "What is the race of the superhero whose weight is 169 kg?",
+    "evidence": "weighed 169 kg refers to weight_kg = 169",
+    "ground-truth SQL": "SELECT T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.weight_kg = 169"
+  },
+  {
+    "question": "Identify the heaviest superhero in DC Comics.",
+    "evidence": "heaviest refers to MAX(weight_kg); DC Comics refers to publisher_name = 'DC Comics'; superhero refers to superhero_name;",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'DC Comics' ORDER BY T1.weight_kg DESC LIMIT 1"
+  },
+  {
+    "question": "List the names of superheroes whose attribute value falls between 75 and 80.",
+    "evidence": "names of superheroes refers to superhero_name; attribute value between 75 to 80 refers to attribute_value BETWEEN 75 AND 80;",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id WHERE T2.attribute_value BETWEEN 75 AND 80"
+  },
+  {
+    "question": "What is the mean height of superheroes with a Good alignment?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT AVG(T1.height_cm) FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id WHERE T2.alignment = 'Good'"
+  },
+  {
+    "question": "Calculate the average attribute value of all superheroes.",
+    "evidence": "average attribute value of all superheroes refers to AVG(attribute_value)",
+    "ground-truth SQL": "SELECT AVG(attribute_value) FROM hero_attribute"
+  },
+  {
+    "question": "Among the superheroes with height from 170 to 190, list the names of the superheroes with no eye color.",
+    "evidence": "height from 170 to 190 refers to height_cm BETWEEN 170 AND 190; no eye color refers to colour = 'No Colour'",
+    "ground-truth SQL": "SELECT DISTINCT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.height_cm BETWEEN 170 AND 190 AND T2.colour = 'No Colour'"
+  },
+  {
+    "question": "Which superheroes have blue eyes with brown hair?",
+    "evidence": "which superheroes refers to superhero_name; blue eyes refers to color = 'Blue' and color.id = eye_colour_id; brown hair refers to color = 'Brown' and color.id = hair_colour_id;",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id INNER JOIN colour AS T3 ON T1.hair_colour_id = T3.id WHERE T2.colour = 'Blue' AND T3.colour = 'Brown'"
+  },
+  {
+    "question": "Which superpower does hero ID 14 have?",
+    "evidence": "superpower refers to hero_power",
+    "ground-truth SQL": "SELECT T2.power_name FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T1.hero_id = 14"
+  },
+  {
+    "question": "How many heroes have stealth power?",
+    "evidence": "stealth power refers to power_name = 'stealth';",
+    "ground-truth SQL": "SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Stealth'"
+  },
+  {
+    "question": "List the attribute value of the superhero named Agent Bob.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T2.attribute_value FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id WHERE T1.superhero_name = 'Agent Bob'"
+  },
+  {
+    "question": "Show the superhero names of all superheroes with blue eyes and brown/white hair.",
+    "evidence": "blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; brown/white hair refers to colour = 'Brown/White' and hair_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id INNER JOIN colour AS T3 ON T1.hair_colour_id = T3.id WHERE T2.colour = 'Blue' AND T3.colour = 'Brown/White'"
+  },
+  {
+    "question": "What is A-Bomb's race?",
+    "evidence": "A-Bomb is the superhero_name;",
+    "ground-truth SQL": "SELECT T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.superhero_name = 'A-Bomb'"
+  },
+  {
+    "question": "Find the heaviest superhero published by DC Comics.",
+    "evidence": "heaviest refers to MAX(weight_kg); DC Comics refers to publisher_name = 'DC Comics'; superhero refers to superhero_name;",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'DC Comics' ORDER BY T1.weight_kg DESC LIMIT 1"
+  },
+  {
+    "question": "What is the colour of Abe Sapien's skin?",
+    "evidence": "Abe Sapien refers to superhero_name = 'Abe Sapien'; colour of skin refers to colour where skin_colour_id = colour.id",
+    "ground-truth SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.skin_colour_id = T2.id WHERE T1.superhero_name = 'Abe Sapien'"
+  },
+  {
+    "question": "What is the eye colour of superhero with superhero ID 75?",
+    "evidence": "eye colour refers to colour where eye_colour_id = colour.id;",
+    "ground-truth SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.id = 75"
+  },
+  {
+    "question": "What is the average attribute value across all superheroes?",
+    "evidence": "average attribute value of all superheroes refers to AVG(attribute_value)",
+    "ground-truth SQL": "SELECT AVG(attribute_value) FROM hero_attribute"
+  },
+  {
+    "question": "Identify the heaviest superhero in DC Comics.",
+    "evidence": "heaviest refers to MAX(weight_kg); DC Comics refers to publisher_name = 'DC Comics'; superhero refers to superhero_name;",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'DC Comics' ORDER BY T1.weight_kg DESC LIMIT 1"
+  },
+  {
+    "question": "Which superheroes from Marvel Comics possess the super power 'Super Strength'?",
+    "evidence": "the superheroes from Marvel Comics refers to publisher_name = 'Marvel Comics'; super power of \"Super Strength\" refers to power_name = 'Super Strength';",
+    "ground-truth SQL": "SELECT superhero_name FROM superhero AS T1 WHERE EXISTS (SELECT 1 FROM hero_power AS T2 INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength' AND T1.id = T2.hero_id)AND EXISTS (SELECT 1 FROM publisher AS T4 WHERE T4.publisher_name = 'Marvel Comics' AND T1.publisher_id = T4.id)"
+  },
+  {
+    "question": "Which DC Comics superhero has the greatest weight?",
+    "evidence": "heaviest refers to MAX(weight_kg); DC Comics refers to publisher_name = 'DC Comics'; superhero refers to superhero_name;",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'DC Comics' ORDER BY T1.weight_kg DESC LIMIT 1"
+  },
+  {
+    "question": "What is the eye color of the superhero whose full name is Karen Beecher-Duncan?",
+    "evidence": "eye colour refers to colour.colour where eye_colour_id = colour.id; Karen Beecher-Duncan is the full name of superhero;",
+    "ground-truth SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.full_name = 'Karen Beecher-Duncan'"
+  },
+  {
+    "question": "Provide the hero name and race of Albert Pratt.",
+    "evidence": "hero name refers to superhero_name; Albert Pratt is the full name of superhero;",
+    "ground-truth SQL": "SELECT T1.superhero_name, T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.full_name = 'Albert Pratt'"
+  },
+  {
+    "question": "Identify the lightest superhero in DC Comics.",
+    "evidence": "lightest refers to MIN(weight_kg); DC Comics refers to publisher_name = 'DC Comics'; superhero refers to superhero_name;",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'DC Comics' ORDER BY T1.weight_kg ASC LIMIT 1"
+  },
+  {
+    "question": "What race is the male superhero with blue hair?",
+    "evidence": "blue-haired refers to colour.colour = 'blue' WHERE hair_colour_id = colour.id; male refers to gender = 'male';",
+    "ground-truth SQL": "SELECT T3.race FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.hair_colour_id = T2.id INNER JOIN race AS T3 ON T1.race_id = T3.id INNER JOIN gender AS T4 ON T1.gender_id = T4.id WHERE T2.colour = 'Blue' AND T4.gender = 'Male'"
+  },
+  {
+    "question": "What is the mean weight of alien superheroes?",
+    "evidence": "average = AVG(weight_kg); aliens refers to race = 'Alien';",
+    "ground-truth SQL": "SELECT CAST(SUM(T1.weight_kg) AS REAL) / COUNT(T1.id) FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T2.race = 'Alien'"
+  },
+  {
+    "question": "What superpower does the hero with ID 4 have?",
+    "evidence": "superpower refers to hero_power",
+    "ground-truth SQL": "SELECT T2.power_name FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T1.hero_id = 4"
+  },
+  {
+    "question": "What attribute value belongs to the superhero called Adam Strange?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T2.attribute_value FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id WHERE T1.superhero_name = 'Adam Strange'"
+  },
+  {
+    "question": "What is the average weight of clone superheroes?",
+    "evidence": "average = AVG(weight_kg); clones refers to race = 'Clone';",
+    "ground-truth SQL": "SELECT CAST(SUM(T1.weight_kg) AS REAL) / COUNT(T1.id) FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T2.race = 'Clone'"
+  },
+  {
+    "question": "List the powers of Alex Woolsly.",
+    "evidence": "Alex Woolsly is the full name of superhero; list the powers refers to power_name;",
+    "ground-truth SQL": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.full_name = 'Alex Woolsly'"
+  },
+  {
+    "question": "Provide the eye colour of the superhero who has Adam Strange as their full name.",
+    "evidence": "eye colour refers to colour.colour where eye_colour_id = colour.id; Adam Strange is the full name of superhero;",
+    "ground-truth SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.full_name = 'Adam Strange'"
+  },
+  {
+    "question": "How many superheroes have the super power of \"Adaptation\"?",
+    "evidence": "super power of \"Adaptation\" refers to power_name = 'Adaptation'",
+    "ground-truth SQL": "SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Adaptation'"
+  },
+  {
+    "question": "Provide the weight and race of the superhero with superhero ID 40.",
+    "evidence": "weight refers to weight_kg; superhero ID 40 refers to superhero.id = 40;",
+    "ground-truth SQL": "SELECT T1.weight_kg, T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.id = 40"
+  },
+  {
+    "question": "Describe the names of neutral alignment superheroes.",
+    "evidence": "names of superheroes refers to superhero_name; neutral alignment refers to alignment = 'Neutral';",
+    "ground-truth SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id WHERE T2.alignment = 'Neutral'"
+  },
+  {
+    "question": "Give the hero ID of superhero with the lowest attribute value.",
+    "evidence": "lowest attribute value refers to MIN(attribute_value);",
+    "ground-truth SQL": "SELECT hero_id FROM hero_attribute WHERE attribute_value = ( SELECT MIN(attribute_value) FROM hero_attribute )"
+  },
+  {
+    "question": "What is the average height of the superheroes from Marvel Comics?",
+    "evidence": "superheroes from Marvel Comics refers to publisher_name = 'Marvel Comics'; average height of the superheroes refers to AVG(height_cm)",
+    "ground-truth SQL": "SELECT AVG(T1.height_cm) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'Marvel Comics'"
+  },
+  {
+    "question": "Count the superheroes who possess the \"Super Strength\" power.",
+    "evidence": "super power of \"Super Strength\" refers to power_name = 'Super Strength'",
+    "ground-truth SQL": "SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Super Strength'"
+  },
+  {
+    "question": "What is the total number of powers possessed by the superhero named Agent Zero?",
+    "evidence": "Agent Zero hero refers to superhero_name = 'Agent Zero';",
+    "ground-truth SQL": "SELECT COUNT(T1.power_id) FROM hero_power AS T1 INNER JOIN superhero AS T2 ON T1.hero_id = T2.id WHERE T2.superhero_name = 'Agent Zero'"
+  },
+  {
+    "question": "Among the superheroes with the super power of \"Super Strength\", how many of them have a height of under 200cm?",
+    "evidence": "super power of \"Super Strength\" refers to power_name = 'Super Strength'; a height of under 200cm refers to height_cm < 200",
+    "ground-truth SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength' AND T1.height_cm < 200"
+  },
+  {
+    "question": "List the powers of Hunter Zolomon.",
+    "evidence": "Hunter Zolomon is the full name of superhero; list the powers refers to power_name;",
+    "ground-truth SQL": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.full_name = 'Hunter Zolomon'"
+  },
+  {
+    "question": "Provide the weight and race of the superhero with superhero ID 7.",
+    "evidence": "weight refers to weight_kg; superhero ID 7 refers to superhero.id = 7;",
+    "ground-truth SQL": "SELECT T1.weight_kg, T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.id = 7"
+  }
+]

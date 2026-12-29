@@ -1,0 +1,1002 @@
+[
+  {
+    "question": "What are the client IDs for clients who are Disponents and have an issuance after transaction statement frequency?",
+    "evidence": "'POPLATEK PO OBRATU' stands for issuance after transaction",
+    "ground-truth SQL": "SELECT T2.client_id FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T1.frequency = 'POPLATEK PO OBRATU' AND T2.type = 'DISPONENT'"
+  },
+  {
+    "question": "Which district did the female client born on 1976-01-29 open her account in?",
+    "evidence": "Female refers to gender = 'F'; A2 refers to district names",
+    "ground-truth SQL": "SELECT T1.A2 FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id WHERE T2.birth_date = '1976-01-29' AND T2.gender = 'F'"
+  },
+  {
+    "question": "How many high-level credit cards have \"OWNER\" type of disposition?",
+    "evidence": "High-level credit cards refers to the cards with the gold type.",
+    "ground-truth SQL": "SELECT COUNT(T1.card_id) FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'gold' AND T2.type = 'OWNER'"
+  },
+  {
+    "question": "List out the accounts who have the earliest trading date in 1995 ?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT account_id FROM trans WHERE STRFTIME('%Y', date) = '1995' ORDER BY date ASC LIMIT 1"
+  },
+  {
+    "question": "Count the number of owners who have weekly issuance statement frequency.",
+    "evidence": "'POPLATEK TYDNE' stands for weekly issuance",
+    "ground-truth SQL": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T2.type = 'OWNER' AND T1.frequency = 'POPLATEK TYDNE'"
+  },
+  {
+    "question": "How many high-level credit cards have \"DISPONENT\" type of disposition?",
+    "evidence": "High-level credit cards refers to the cards with the gold type.",
+    "ground-truth SQL": "SELECT COUNT(T1.card_id) FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'gold' AND T2.type = 'DISPONENT'"
+  },
+  {
+    "question": "List the distinct account IDs with an opening date before 1997 and a transaction amount under 3000 USD.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT DISTINCT T2.account_id FROM trans AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T2.date) < '1997' AND T1.amount < 3000"
+  },
+  {
+    "question": "What is the gender of the oldest client who opened his/her account in the highest average salary branch?",
+    "evidence": "Earlier birthdate refers to older age; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T2.gender FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id ORDER BY T1.A11 DESC, T2.birth_date ASC LIMIT 1"
+  },
+  {
+    "question": "What are the accounts that have classic credit cards?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T2.account_id FROM disp AS T2 INNER JOIN card AS T1 ON T1.disp_id = T2.disp_id WHERE T1.type = 'classic'"
+  },
+  {
+    "question": "For loans with a 60-month duration, list the loan ID, district, and average salary.",
+    "evidence": "A3 refers to regions; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T3.loan_id, T2.A2, T2.A11 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.duration = 60"
+  },
+  {
+    "question": "Among the accounts who have approved loan date in 1997, list out the accounts that have the lowest approved amount and choose weekly issuance statement.",
+    "evidence": "'POPLATEK TYDNE' stands for weekly issuance",
+    "ground-truth SQL": "SELECT T2.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T1.date) = '1997' AND T2.frequency = 'POPLATEK TYDNE' ORDER BY T1.amount LIMIT 1"
+  },
+  {
+    "question": "State the district and region for loan ID '5027'.",
+    "evidence": "A2, A3 contains the information about district and region respectively.",
+    "ground-truth SQL": "SELECT T2.A2, T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.loan_id = 5027"
+  },
+  {
+    "question": "For the female client who was born in 1976/1/29, which district did she opened her account?",
+    "evidence": "Female refers to gender = 'F'; A2 refers to district names",
+    "ground-truth SQL": "SELECT T1.A2 FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id WHERE T2.birth_date = '1976-01-29' AND T2.gender = 'F'"
+  },
+  {
+    "question": "What is the birth date of the client who took out a 98832 USD loan on 1996-01-03?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T4.birth_date FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN disp AS T3 ON T2.account_id = T3.account_id INNER JOIN client AS T4 ON T3.client_id = T4.client_id WHERE T1.date = '1996-01-03' AND T1.amount = 98832"
+  },
+  {
+    "question": "How many accounts who choose issuance after transaction are staying in East Bohemia region?",
+    "evidence": "A3 contains the data of region; 'POPLATEK PO OBRATU' represents for 'issuance after transaction'.",
+    "ground-truth SQL": "SELECT COUNT(T2.account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE T1.A3 = 'east Bohemia' AND T2.frequency = 'POPLATEK PO OBRATU'"
+  },
+  {
+    "question": "What year was account owner number 130 born?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT STRFTIME('%Y', T1.birth_date) FROM client AS T1 INNER JOIN disp AS T3 ON T1.client_id = T3.client_id INNER JOIN account AS T2 ON T3.account_id = T2.account_id WHERE T2.account_id = 130"
+  },
+  {
+    "question": "Among the accounts who have approved loan date in 1997, list out the accounts that have the highest approved amount and choose weekly issuance statement.",
+    "evidence": "'POPLATEK TYDNE' stands for weekly issuance",
+    "ground-truth SQL": "SELECT T2.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T1.date) = '1997' AND T2.frequency = 'POPLATEK TYDNE' ORDER BY T1.amount DESC LIMIT 1"
+  },
+  {
+    "question": "What is the minimum transaction amount made by the client whose card was issued on 1996-10-21?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T4.amount FROM card AS T1 JOIN disp AS T2 ON T1.disp_id = T2.disp_id JOIN account AS T3 ON T2.account_id = T3.account_id JOIN trans AS T4 ON T3.account_id = T4.account_id WHERE T1.issued = '1996-10-21' ORDER BY T4.amount ASC LIMIT 1"
+  },
+  {
+    "question": "In 1996, which districts have the highest unemployment rate? List their branch location and district name.",
+    "evidence": "A2 refers to district names; A13 refers to unemploymant rate in 1996",
+    "ground-truth SQL": "SELECT district_id, A2 FROM district ORDER BY A13 DESC LIMIT 1"
+  },
+  {
+    "question": "Return the IDs of the top 3 female clients with the highest loan amounts.",
+    "evidence": "Female refers to gender = 'F'",
+    "ground-truth SQL": "SELECT T1.client_id FROM client AS T1 INNER JOIN disp AS T4 on T1.client_id= T4.client_id INNER JOIN account AS T2 ON T4.account_id = T2.account_id  INNER JOIN loan AS T3 ON T2.account_id = T3.account_id and T4.account_id = T3.account_id WHERE T1.gender = 'F' ORDER BY T3.amount DESC LIMIT 3"
+  },
+  {
+    "question": "For accounts from 1993 where the statement was issued after the transaction, show the account ID along with the district name and district region.",
+    "evidence": "Records about district names could be found in A2; A3 contains the information about regions. 'POPLATEK PO OBRATU' stands for issuance after transaction",
+    "ground-truth SQL": "SELECT T1.account_id, T2.A2, T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.frequency = 'POPLATEK PO OBRATU' AND STRFTIME('%Y', T1.date)= '1993'"
+  },
+  {
+    "question": "What are the district and region associated with loan ID '4968'?",
+    "evidence": "A2, A3 contains the information about district and region respectively.",
+    "ground-truth SQL": "SELECT T2.A2, T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.loan_id = 4968"
+  },
+  {
+    "question": "Which district did the male client born on 1976/1/29 open his account in?",
+    "evidence": "Male refers to gender = 'M'; A2 refers to district names",
+    "ground-truth SQL": "SELECT T1.A2 FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id WHERE T2.birth_date = '1976-01-29' AND T2.gender = 'M'"
+  },
+  {
+    "question": "Among the account opened, how many female customers who were born before 1950 and stayed in Sokolov?",
+    "evidence": "Customers refer to clients; Female refers to gender = 'F'; Names of districts appear in column A2",
+    "ground-truth SQL": "SELECT COUNT(T2.client_id) FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id WHERE T2.gender = 'F' AND STRFTIME('%Y', T2.birth_date) < '1950' AND T1.A2 = 'Sokolov'"
+  },
+  {
+    "question": "Which district has lowest active loan?",
+    "evidence": "A3 refers to district names; Active loan refers to running contracts; Status = 'C' stands for running contract, OK so far; Status = 'D' stands for running contract, client in debt",
+    "ground-truth SQL": "SELECT T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.status IN ('C', 'D') GROUP BY T2.A3 ORDER BY SUM(T3.amount) ASC LIMIT 1"
+  },
+  {
+    "question": "What is the gender of the oldest client who opened his/her account in the highest average salary branch?",
+    "evidence": "Earlier birthdate refers to older age; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T2.gender FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id ORDER BY T1.A11 DESC, T2.birth_date ASC LIMIT 1"
+  },
+  {
+    "question": "What is the largest transaction amount made by the client whose card was issued on 1996/10/21?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T4.amount FROM card AS T1 JOIN disp AS T2 ON T1.disp_id = T2.disp_id JOIN account AS T3 on T2.account_id = T3.account_id JOIN trans AS T4 on T3.account_id = T4.account_id WHERE T1.issued = '1996-10-21' ORDER BY T4.amount DESC LIMIT 1"
+  },
+  {
+    "question": "For loans with an amount greater than USD100,000, what percentage of accounts are still running without any issues?",
+    "evidence": "Status = 'C' stands for running contract, ok so far; Percentage of accounts by condition = [(total(amount) & condition) / (total amount)] * 100.",
+    "ground-truth SQL": "SELECT CAST(SUM(status = 'C') AS REAL) * 100 / COUNT(account_id) FROM loan WHERE amount > 100000"
+  },
+  {
+    "question": "How many gold credit cards have a \"DISPONENT\" disposition type?",
+    "evidence": "High-level credit cards refers to the cards with the gold type.",
+    "ground-truth SQL": "SELECT COUNT(T1.card_id) FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'gold' AND T2.type = 'DISPONENT'"
+  },
+  {
+    "question": "State the district and region for loan ID '4990'.",
+    "evidence": "A2, A3 contains the information about district and region respectively.",
+    "ground-truth SQL": "SELECT T2.A2, T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.loan_id = 4990"
+  },
+  {
+    "question": "Which districts had the highest unemployment rate in 1996? List their branch location and district name.",
+    "evidence": "A2 refers to district names; A13 refers to unemploymant rate in 1996",
+    "ground-truth SQL": "SELECT district_id, A2 FROM district ORDER BY A13 DESC LIMIT 1"
+  },
+  {
+    "question": "For accounts in 1993 with statement issued after transaction, list the account ID, district name and district region.",
+    "evidence": "Records about district names could be found in A2; A3 contains the information about regions. 'POPLATEK PO OBRATU' stands for issuance after transaction",
+    "ground-truth SQL": "SELECT T1.account_id, T2.A2, T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.frequency = 'POPLATEK PO OBRATU' AND STRFTIME('%Y', T1.date)= '1993'"
+  },
+  {
+    "question": "What are the IDs of the 3 female clients with the largest loan amounts?",
+    "evidence": "Female refers to gender = 'F'",
+    "ground-truth SQL": "SELECT T1.client_id FROM client AS T1 INNER JOIN disp AS T4 on T1.client_id= T4.client_id INNER JOIN account AS T2 ON T4.account_id = T2.account_id  INNER JOIN loan AS T3 ON T2.account_id = T3.account_id and T4.account_id = T3.account_id WHERE T1.gender = 'F' ORDER BY T3.amount DESC LIMIT 3"
+  },
+  {
+    "question": "Show the loan ID, district, and average salary for loans with a 24-month duration.",
+    "evidence": "A3 refers to regions; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T3.loan_id, T2.A2, T2.A11 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.duration = 24"
+  },
+  {
+    "question": "What is the gender of the oldest client who has an account in the branch with the highest average salary?",
+    "evidence": "Earlier birthdate refers to older age; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T2.gender FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id ORDER BY T1.A11 DESC, T2.birth_date ASC LIMIT 1"
+  },
+  {
+    "question": "For loans with an amount over USD100,000, what percentage of accounts are still running without any issues?",
+    "evidence": "Status = 'C' stands for running contract, ok so far; Percentage of accounts by condition = [(total(amount) & condition) / (total amount)] * 100.",
+    "ground-truth SQL": "SELECT CAST(SUM(status = 'C') AS REAL) * 100 / COUNT(account_id) FROM loan WHERE amount > 100000"
+  },
+  {
+    "question": "How many female customers have a junior credit card?",
+    "evidence": "Female refers to gender = 'F'",
+    "ground-truth SQL": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN card AS T3 ON T2.disp_id = T3.disp_id WHERE T1.gender = 'F' AND T3.type = 'junior'"
+  },
+  {
+    "question": "Which kind of credit card does client number 9 possess?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T3.type FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN card AS T3 ON T2.disp_id = T3.disp_id WHERE T1.client_id = 9"
+  },
+  {
+    "question": "How many high-level credit cards have \"OWNER\" type of disposition?",
+    "evidence": "High-level credit cards refers to the cards with the gold type.",
+    "ground-truth SQL": "SELECT COUNT(T1.card_id) FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'gold' AND T2.type = 'OWNER'"
+  },
+  {
+    "question": "List the account numbers of the oldest female clients with the lowest average salary, and calculate the difference between this lowest average salary and the highest average salary.",
+    "evidence": "Female means gender = 'F'; A11 refers to average salary; Gap = highest average salary - lowest average salary; If the person A's birthdate > B's birthdate, it means that person B is order than person A.",
+    "ground-truth SQL": "SELECT T1.account_id , ( SELECT MAX(A11) - MIN(A11) FROM district ) FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN disp AS T3 ON T1.account_id = T3.account_id INNER JOIN client AS T4 ON T3.client_id = T4.client_id WHERE T2.district_id = ( SELECT district_id FROM client WHERE gender = 'F' ORDER BY birth_date ASC LIMIT 1 ) ORDER BY T2.A11 DESC LIMIT 1"
+  },
+  {
+    "question": "In the branch where the smallest number of crimes were committed in 1996, how many accounts were opened?",
+    "evidence": "A16 stands for no. of committed crimes 1996",
+    "ground-truth SQL": "SELECT COUNT(T2.account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id GROUP BY T1.A16 ORDER BY T1.A16 ASC LIMIT 1"
+  },
+  {
+    "question": "List all client IDs whose junior credit cards were issued after 1996.",
+    "evidence": "After 1996 means date > = '1997-01-01",
+    "ground-truth SQL": "SELECT T2.client_id FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'junior' AND T1.issued >= '1997-01-01'"
+  },
+  {
+    "question": "Please list the account types that are not eligible for loans, and the average income of residents in the district where the account is located exceeds $8000 but is no more than $9000.",
+    "evidence": "A11 represents the average salary; Salary and income share the similar meanings; when the account type = 'OWNER', it's eligible for loans",
+    "ground-truth SQL": "SELECT T3.type FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN disp AS T3 ON T2.account_id = T3.account_id WHERE T3.type != 'OWNER' AND T1.A11 BETWEEN 8000 AND 9000"
+  },
+  {
+    "question": "How many crimes were committed in 1995 in the district of the account with ID 5?",
+    "evidence": "A15 contains information about number of committed crimes in 1995",
+    "ground-truth SQL": "SELECT T1.A15 FROM district AS T1 INNER JOIN \"account\" AS T2 ON T1.district_id = T2.district_id WHERE T2.account_id = 5"
+  },
+  {
+    "question": "What is the average amount of loan which are still on running contract with monthly issuance?",
+    "evidence": "status = 'C' stands for running contract, OK so far; status = 'D' stands for running contract, client in debt. 'POPLATEK MESICNE' stands for monthly issuance",
+    "ground-truth SQL": "SELECT AVG(T2.amount) FROM account AS T1 INNER JOIN loan AS T2 ON T1.account_id = T2.account_id WHERE T2.status IN ('C', 'D') AND T1.frequency = 'POPLATEK MESICNE'"
+  },
+  {
+    "question": "What is the average number of crimes committed in 1995 in regions where the count exceeds 4000 and the region has accounts opened from the year 1997 onward?",
+    "evidence": "A3 refers to region names; A15 stands for the average number of crimes commited in 1995.",
+    "ground-truth SQL": "SELECT AVG(T1.A15) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T2.date) >= '1997' AND T1.A15 > 4000"
+  },
+  {
+    "question": "State the district and region for loan ID '4990'.",
+    "evidence": "A2, A3 contains the information about district and region respectively.",
+    "ground-truth SQL": "SELECT T2.A2, T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.loan_id = 4990"
+  },
+  {
+    "question": "A transaction of 840 USD occurred on 1998/10/14. When was this account opened?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T1.date FROM account AS T1 INNER JOIN trans AS T2 ON T1.account_id = T2.account_id WHERE T2.amount = 840 AND T2.date = '1998-10-14'"
+  },
+  {
+    "question": "What are the client IDs for owners whose account frequency is issuance after transaction?",
+    "evidence": "'POPLATEK PO OBRATU' stands for issuance after transaction",
+    "ground-truth SQL": "SELECT T2.client_id FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T1.frequency = 'POPLATEK PO OBRATU' AND T2.type = 'OWNER'"
+  },
+  {
+    "question": "For accounts opened in 1993, what percentage come from the Decin district?",
+    "evidence": "A2 contains the information about district.",
+    "ground-truth SQL": "SELECT CAST(SUM(T1.A2 = 'Decin') AS REAL) * 100 / COUNT(account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T2.date) = '1993'"
+  },
+  {
+    "question": "State the district and region for loan ID '4990'.",
+    "evidence": "A2, A3 contains the information about district and region respectively.",
+    "ground-truth SQL": "SELECT T2.A2, T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.loan_id = 4990"
+  },
+  {
+    "question": "Show all transaction IDs for accounts belonging to district 3.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T3.trans_id FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T1.district_id = 3"
+  },
+  {
+    "question": "For the client whose loan was approved first in 1993/8/3, what is the increase rate of his/her account balance from 1993/3/22 to 1998/12/27?",
+    "evidence": "Increase rate of his/her account balance = [(balance of date A - balance of date B) / balance of Date B] * 100%",
+    "ground-truth SQL": "SELECT CAST((SUM(IIF(T3.date = '1998-12-27', T3.balance, 0)) - SUM(IIF(T3.date = '1993-03-22', T3.balance, 0))) AS REAL) * 100 / SUM(IIF(T3.date = '1993-03-22', T3.balance, 0)) FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN trans AS T3 ON T3.account_id = T2.account_id WHERE T1.date = '1993-08-03'"
+  },
+  {
+    "question": "Which accounts are associated with gold credit cards?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T2.account_id FROM disp AS T2  INNER JOIN card AS T1 ON T1.disp_id = T2.disp_id  WHERE T1.type = 'gold'"
+  },
+  {
+    "question": "Find the accounts that have gold credit cards.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T2.account_id FROM disp AS T2  INNER JOIN card AS T1 ON T1.disp_id = T2.disp_id  WHERE T1.type = 'gold'"
+  },
+  {
+    "question": "Which client issued his/her card in 1994/8/19, give his/her client id.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T2.client_id FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN card AS T3 ON T2.disp_id = T3.disp_id WHERE T3.issued = '1994-08-19'"
+  },
+  {
+    "question": "How many accounts in Blansko were opened after 1996?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT COUNT(account_id) FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T1.date) > '1996' AND T2.A2 = 'Blansko'"
+  },
+  {
+    "question": "Which accounts have junior credit cards?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T2.account_id FROM disp AS T2 INNER JOIN card AS T1 ON T1.disp_id = T2.disp_id WHERE T1.type = 'junior'"
+  },
+  {
+    "question": "What is the number of deposit transactions after 1995?",
+    "evidence": "Operation = 'VKLAD' means deposit transactions",
+    "ground-truth SQL": "SELECT COUNT(account_id) FROM trans WHERE STRFTIME('%Y', date) > '1995' AND operation = 'VKLAD'"
+  },
+  {
+    "question": "Which district has the lowest active loan?",
+    "evidence": "A3 refers to district names; Active loan refers to running contracts; Status = 'C' stands for running contract, OK so far; Status = 'D' stands for running contract, client in debt",
+    "ground-truth SQL": "SELECT T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.status IN ('C', 'D') GROUP BY T2.A3 ORDER BY SUM(T3.amount) ASC LIMIT 1"
+  },
+  {
+    "question": "List out the accounts who have the earliest trading date in 1995 ?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT account_id FROM trans WHERE STRFTIME('%Y', date) = '1995' ORDER BY date ASC LIMIT 1"
+  },
+  {
+    "question": "Count the credit card withdrawals that occurred after 1995.",
+    "evidence": "Operation = 'VYBER KARTOU' means credit card withdrawals",
+    "ground-truth SQL": "SELECT COUNT(account_id) FROM trans WHERE STRFTIME('%Y', date) > '1995' AND operation = 'VYBER KARTOU'"
+  },
+  {
+    "question": "What is the birth date of the client who took out a loan of 98832 USD on January 3, 1996?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T4.birth_date FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN disp AS T3 ON T2.account_id = T3.account_id INNER JOIN client AS T4 ON T3.client_id = T4.client_id WHERE T1.date = '1996-01-03' AND T1.amount = 98832"
+  },
+  {
+    "question": "List out the accounts who have the earliest trading date in 1995 ?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT account_id FROM trans WHERE STRFTIME('%Y', date) = '1995' ORDER BY date ASC LIMIT 1"
+  },
+  {
+    "question": "List the loan ID, district and average salary for loan with duration of 12 months.",
+    "evidence": "A3 refers to regions; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T3.loan_id, T2.A2, T2.A11 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.duration = 12"
+  },
+  {
+    "question": "List the account IDs with monthly issuance of statements.",
+    "evidence": "'POPLATEK MESICNE' stands for monthly issuance",
+    "ground-truth SQL": "SELECT account_id FROM account WHERE Frequency = 'POPLATEK MESICNE'"
+  },
+  {
+    "question": "What is the number of committed crimes in 1995 in the district of the account with the id 532?",
+    "evidence": "A15 contains information about number of committed crimes in 1995",
+    "ground-truth SQL": "SELECT T1.A15 FROM district AS T1 INNER JOIN `account` AS T2 ON T1.district_id = T2.district_id WHERE T2.account_id = 532"
+  },
+  {
+    "question": "Show the names of districts where accounts have made credit transactions.",
+    "evidence": "A2 refers to district name; type = 'PRIJEM' stands for credit transactions",
+    "ground-truth SQL": "SELECT DISTINCT T1.A2 FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T3.type = 'PRIJEM'"
+  },
+  {
+    "question": "Find the account numbers of the oldest female clients with the lowest average salary, and compute the difference between this lowest average salary and the highest average salary.",
+    "evidence": "Female means gender = 'F'; A11 refers to average salary; Gap = highest average salary - lowest average salary; If the person A's birthdate > B's birthdate, it means that person B is order than person A.",
+    "ground-truth SQL": "SELECT T1.account_id , ( SELECT MAX(A11) - MIN(A11) FROM district ) FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN disp AS T3 ON T1.account_id = T3.account_id INNER JOIN client AS T4 ON T3.client_id = T4.client_id WHERE T2.district_id = ( SELECT district_id FROM client WHERE gender = 'F' ORDER BY birth_date ASC LIMIT 1 ) ORDER BY T2.A11 DESC LIMIT 1"
+  },
+  {
+    "question": "What is the average loan amount for running contracts with statement issuance after each transaction?",
+    "evidence": "status = 'C' stands for running contract, OK so far; status = 'D' stands for running contract, client in debt. 'POPLATEK PO OBRATU' stands for issuance after transaction",
+    "ground-truth SQL": "SELECT AVG(T2.amount) FROM account AS T1 INNER JOIN loan AS T2 ON T1.account_id = T2.account_id WHERE T2.status IN ('C', 'D') AND T1.frequency = 'POPLATEK PO OBRATU'"
+  },
+  {
+    "question": "Which client issued his/her card in 1994/9/15, give his/her client id.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T2.client_id FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN card AS T3 ON T2.disp_id = T3.disp_id WHERE T3.issued = '1994-09-15'"
+  },
+  {
+    "question": "How many customers who choose statement of issuance after transaction are Owner?",
+    "evidence": "'POPLATEK PO OBRATU' stands for issuance after transaction",
+    "ground-truth SQL": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T2.type = 'OWNER' AND T1.frequency = 'POPLATEK PO OBRATU'"
+  },
+  {
+    "question": "How many owners have chosen monthly statement issuance?",
+    "evidence": "'POPLATEK MESICNE' stands for monthly issuance",
+    "ground-truth SQL": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T2.type = 'OWNER' AND T1.frequency = 'POPLATEK MESICNE'"
+  },
+  {
+    "question": "Please list all the transactions made by accounts from district 4.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T3.trans_id FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T1.district_id = 4"
+  },
+  {
+    "question": "Among the accounts who have approved loan date in 1997, list out the accounts that have the highest approved amount and choose weekly issuance statement.",
+    "evidence": "'POPLATEK TYDNE' stands for weekly issuance",
+    "ground-truth SQL": "SELECT T2.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T1.date) = '1997' AND T2.frequency = 'POPLATEK TYDNE' ORDER BY T1.amount DESC LIMIT 1"
+  },
+  {
+    "question": "Calculate the percentage of account from 'Decin' district for all accounts are opened in 1993.",
+    "evidence": "A2 contains the information about district.",
+    "ground-truth SQL": "SELECT CAST(SUM(T1.A2 = 'Decin') AS REAL) * 100 / COUNT(account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T2.date) = '1993'"
+  },
+  {
+    "question": "List all the clients' IDs whose junior credit cards were issued after 1996.",
+    "evidence": "After 1996 means date > = '1997-01-01",
+    "ground-truth SQL": "SELECT T2.client_id FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'junior' AND T1.issued >= '1997-01-01'"
+  },
+  {
+    "question": "Which district has the smallest total amount of active loans?",
+    "evidence": "A3 refers to district names; Active loan refers to running contracts; Status = 'C' stands for running contract, OK so far; Status = 'D' stands for running contract, client in debt",
+    "ground-truth SQL": "SELECT T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.status IN ('C', 'D') GROUP BY T2.A3 ORDER BY SUM(T3.amount) ASC LIMIT 1"
+  },
+  {
+    "question": "Which accounts had the most recent trading date in 1995?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT account_id FROM trans WHERE STRFTIME('%Y', date) = '1995' ORDER BY date DESC LIMIT 1"
+  },
+  {
+    "question": "What is the average amount of loan which are still on running contract with monthly statement issuance after each transaction?",
+    "evidence": "status = 'C' stands for running contract, OK so far; status = 'D' stands for running contract, client in debt. 'POPLATEK MESICNE' stands for monthly issuance",
+    "ground-truth SQL": "SELECT AVG(T2.amount) FROM account AS T1 INNER JOIN loan AS T2 ON T1.account_id = T2.account_id WHERE T2.status IN ('C', 'D') AND T1.frequency = 'POPLATEK MESICNE'"
+  },
+  {
+    "question": "What proportion of customers who have accounts at the Prague branch are female?",
+    "evidence": "Female refers to gender = 'F'; Percentage of female clients in Prague branch = count[female clients with accounts in Prague branch / count(clients with accounts in Prague branch)] * 100%; A3 may contain information about Prague",
+    "ground-truth SQL": "SELECT CAST(SUM(T2.gender = 'F') AS REAL) / COUNT(T2.client_id) * 100 FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id WHERE T1.A3 = 'Prague'"
+  },
+  {
+    "question": "For loan amount less than USD100,000, what is the percentage of accounts that is still running with no issue.",
+    "evidence": "Status = 'C' stands for running contract, ok so far; Percentage of accounts by condition = [(total(amount) & condition) / (total amount)] * 100.",
+    "ground-truth SQL": "SELECT CAST(SUM(status = 'C') AS REAL) * 100 / COUNT(account_id) FROM loan WHERE amount < 100000"
+  },
+  {
+    "question": "List the loan ID, district and average salary for loan with duration of 60 months.",
+    "evidence": "A3 refers to regions; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T3.loan_id, T2.A2, T2.A11 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.duration = 60"
+  },
+  {
+    "question": "Which accounts had the most recent trading date in 1995?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT account_id FROM trans WHERE STRFTIME('%Y', date) = '1995' ORDER BY date DESC LIMIT 1"
+  },
+  {
+    "question": "What percentage of customers with accounts at the north Bohemia branch are female?",
+    "evidence": "Female refers to gender = 'F'; Percentage of female clients in north Bohemia branch = count[female clients with accounts in north Bohemia branch / count(clients with accounts in north Bohemia branch)] * 100%; A3 may contain information about north Bohemia",
+    "ground-truth SQL": "SELECT CAST(SUM(T2.gender = 'F') AS REAL) / COUNT(T2.client_id) * 100 FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id WHERE T1.A3 = 'north Bohemia'"
+  },
+  {
+    "question": "Please provide the IDs of the 6 female clients with the largest loans.",
+    "evidence": "Female refers to gender = 'F'",
+    "ground-truth SQL": "SELECT T1.client_id FROM client AS T1 INNER JOIN disp AS T4 ON T1.client_id = T4.client_id INNER JOIN account AS T2 ON T4.account_id = T2.account_id INNER JOIN loan AS T3 ON T2.account_id = T3.account_id AND T4.account_id = T3.account_id WHERE T1.gender = 'F' ORDER BY T3.amount DESC LIMIT 6"
+  },
+  {
+    "question": "What was the growth rate of the total amount of loans across all accounts for a male client who is a disponent between 1996 and 1997?",
+    "evidence": "Growth rate = (sum of amount_1997 - sum of amount_1996) / (sum of amount_1996) * 100%; Male refers to gender = 'M'; Disponent refers to type = 'DISPONENT'",
+    "ground-truth SQL": "SELECT CAST((SUM(CASE WHEN STRFTIME('%Y', T1.date) = '1997' THEN T1.amount ELSE 0 END) - SUM(CASE WHEN STRFTIME('%Y', T1.date) = '1996' THEN T1.amount ELSE 0 END)) AS REAL) * 100 / SUM(CASE WHEN STRFTIME('%Y', T1.date) = '1996' THEN T1.amount ELSE 0 END) FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN disp AS T3 ON T3.account_id = T2.account_id INNER JOIN client AS T4 ON T4.client_id = T3.client_id WHERE T4.gender = 'M' AND T3.type = 'DISPONENT'"
+  },
+  {
+    "question": "For all accounts opened in 1993, what percentage are from the 'Decin' district?",
+    "evidence": "A2 contains the information about district.",
+    "ground-truth SQL": "SELECT CAST(SUM(T1.A2 = 'Decin') AS REAL) * 100 / COUNT(account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T2.date) = '1993'"
+  },
+  {
+    "question": "Which district has lowest active loan?",
+    "evidence": "A3 refers to district names; Active loan refers to running contracts; Status = 'C' stands for running contract, OK so far; Status = 'D' stands for running contract, client in debt",
+    "ground-truth SQL": "SELECT T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.status IN ('C', 'D') GROUP BY T2.A3 ORDER BY SUM(T3.amount) ASC LIMIT 1"
+  },
+  {
+    "question": "The transaction of 840 USD happened in 1998/10/14, when was this account opened?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T1.date FROM account AS T1 INNER JOIN trans AS T2 ON T1.account_id = T2.account_id WHERE T2.amount = 840 AND T2.date = '1998-10-14'"
+  },
+  {
+    "question": "For 1993 accounts with statement issuance after transaction, show the account ID, district name, and district region.",
+    "evidence": "Records about district names could be found in A2; A3 contains the information about regions. 'POPLATEK PO OBRATU' stands for issuance after transaction",
+    "ground-truth SQL": "SELECT T1.account_id, T2.A2, T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.frequency = 'POPLATEK PO OBRATU' AND STRFTIME('%Y', T1.date)= '1993'"
+  },
+  {
+    "question": "List all the clients' IDs whose junior credit cards were issued after 1996.",
+    "evidence": "After 1996 means date > = '1997-01-01",
+    "ground-truth SQL": "SELECT T2.client_id FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'junior' AND T1.issued >= '1997-01-01'"
+  },
+  {
+    "question": "List the IDs of clients born between 1983 and 1987 whose account branch is in East Bohemia.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T1.client_id, T3.account_id FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN disp AS T4 ON T1.client_id = T4.client_id INNER JOIN account AS T3 ON T2.district_id = T3.district_id and T4.account_id = T3.account_id WHERE T2.A3 = 'east Bohemia' AND STRFTIME('%Y', T1.birth_date) BETWEEN '1983' AND '1987'"
+  },
+  {
+    "question": "In 1996, which districts have the lowest unemployment rate? List their branch location and district name.",
+    "evidence": "A2 refers to district names; A13 refers to unemploymant rate in 1996",
+    "ground-truth SQL": "SELECT district_id, A2 FROM district ORDER BY A13 ASC LIMIT 1"
+  },
+  {
+    "question": "What is the average loan amount for running contracts with weekly issuance?",
+    "evidence": "status = 'C' stands for running contract, OK so far; status = 'D' stands for running contract, client in debt. 'POPLATEK TYDNE' stands for weekly issuance",
+    "ground-truth SQL": "SELECT AVG(T2.amount) FROM account AS T1 INNER JOIN loan AS T2 ON T1.account_id = T2.account_id WHERE T2.status IN ('C', 'D') AND T1.frequency = 'POPLATEK TYDNE'"
+  },
+  {
+    "question": "List the client IDs of owners who chose statement issuance after transaction.",
+    "evidence": "'POPLATEK PO OBRATU' stands for issuance after transaction",
+    "ground-truth SQL": "SELECT T2.client_id FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T1.frequency = 'POPLATEK PO OBRATU' AND T2.type = 'OWNER'"
+  },
+  {
+    "question": "Please list the name of the districts with accounts that made credit transactions.",
+    "evidence": "A2 refers to district name; type = 'VYBER' stands for credit transactions",
+    "ground-truth SQL": "SELECT DISTINCT T1.A2 FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T3.type = 'VYBER'"
+  },
+  {
+    "question": "List the loan ID, district and average salary for loan with duration of 60 months.",
+    "evidence": "A3 refers to regions; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T3.loan_id, T2.A2, T2.A11 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.duration = 60"
+  },
+  {
+    "question": "How many deposit transactions were recorded after 1995?",
+    "evidence": "Operation = 'VKLAD' means deposits",
+    "ground-truth SQL": "SELECT COUNT(account_id) FROM trans WHERE STRFTIME('%Y', date) > '1995' AND operation = 'VKLAD'"
+  },
+  {
+    "question": "Among the weekly issuance accounts, how many have a loan of over 200000?",
+    "evidence": "frequency = 'POPLATEK TYDNE' stands for weekly issuance",
+    "ground-truth SQL": "SELECT COUNT(T1.account_id) FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE T2.frequency = 'POPLATEK TYDNE' AND T1.amount > 200000"
+  },
+  {
+    "question": "What percentage of accounts opened in 1993 are from the 'Decin' district?",
+    "evidence": "A2 contains the information about district.",
+    "ground-truth SQL": "SELECT CAST(SUM(T1.A2 = 'Decin') AS REAL) * 100 / COUNT(account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T2.date) = '1993'"
+  },
+  {
+    "question": "Please list the name of the districts with accounts that made credit transactions.",
+    "evidence": "A2 refers to district name; type = 'VYBER' stands for credit transactions",
+    "ground-truth SQL": "SELECT DISTINCT T1.A2 FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T3.type = 'VYBER'"
+  },
+  {
+    "question": "How many customers who choose statement of weekly issuance are Owner?",
+    "evidence": "'POPLATEK TYDNE' stands for weekly issuance",
+    "ground-truth SQL": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T2.type = 'OWNER' AND T1.frequency = 'POPLATEK TYDNE'"
+  },
+  {
+    "question": "List all the clients' IDs whose junior credit cards were issued after 1996.",
+    "evidence": "After 1996 means date > = '1997-01-01",
+    "ground-truth SQL": "SELECT T2.client_id FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'junior' AND T1.issued >= '1997-01-01'"
+  },
+  {
+    "question": "What is the largest transaction amount made by the client whose card was issued on 1996/10/21?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T4.amount FROM card AS T1 JOIN disp AS T2 ON T1.disp_id = T2.disp_id JOIN account AS T3 on T2.account_id = T3.account_id JOIN trans AS T4 on T3.account_id = T4.account_id WHERE T1.issued = '1996-10-21' ORDER BY T4.amount DESC LIMIT 1"
+  },
+  {
+    "question": "State the district and region for loan ID '4990'.",
+    "evidence": "A2, A3 contains the information about district and region respectively.",
+    "ground-truth SQL": "SELECT T2.A2, T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.loan_id = 4990"
+  },
+  {
+    "question": "Who are the female account holders who own credit cards and also have loans?",
+    "evidence": "Female refers to gender = 'F'",
+    "ground-truth SQL": "SELECT T1.client_id FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN account AS T5 ON T2.account_id = T5.account_id INNER JOIN loan AS T3 ON T5.account_id = T3.account_id INNER JOIN card AS T4 ON T2.disp_id = T4.disp_id WHERE T1.gender = 'F'"
+  },
+  {
+    "question": "List out the id number of client who choose statement of issuance after transaction are Owner?",
+    "evidence": "'POPLATEK PO OBRATU' stands for issuance after transaction",
+    "ground-truth SQL": "SELECT T2.client_id FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T1.frequency = 'POPLATEK PO OBRATU' AND T2.type = 'OWNER'"
+  },
+  {
+    "question": "The transaction of 840 USD happened in 1998/10/14, when was this account opened?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T1.date FROM account AS T1 INNER JOIN trans AS T2 ON T1.account_id = T2.account_id WHERE T2.amount = 840 AND T2.date = '1998-10-14'"
+  },
+  {
+    "question": "Show the loan ID, district, and average salary for loans with a duration of 60 months.",
+    "evidence": "A3 refers to regions; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T3.loan_id, T2.A2, T2.A11 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.duration = 60"
+  },
+  {
+    "question": "Please list the names of districts that have accounts with credit transactions.",
+    "evidence": "A2 refers to district name; type = 'VYBER' stands for credit transactions",
+    "ground-truth SQL": "SELECT DISTINCT T1.A2 FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T3.type = 'VYBER'"
+  },
+  {
+    "question": "List out the no. of districts that have female average salary is more than 6000 but less than 10000?",
+    "evidence": "A11 refers to average salary; Female mapps to gender = 'F'",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T2.district_id)  FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.gender = 'F' AND T2.A11 BETWEEN 6000 AND 10000"
+  },
+  {
+    "question": "What is the gender of the youngest client who opened his/her account in the highest average salary branch?",
+    "evidence": "Later birthdate refers to younger age; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T2.gender FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id ORDER BY T1.A11 DESC, T2.birth_date DESC LIMIT 1"
+  },
+  {
+    "question": "Please provide the IDs of the top 3 female clients with the largest loans.",
+    "evidence": "Female refers to gender = 'F'",
+    "ground-truth SQL": "SELECT T1.client_id FROM client AS T1 INNER JOIN disp AS T4 on T1.client_id= T4.client_id INNER JOIN account AS T2 ON T4.account_id = T2.account_id  INNER JOIN loan AS T3 ON T2.account_id = T3.account_id and T4.account_id = T3.account_id WHERE T1.gender = 'F' ORDER BY T3.amount DESC LIMIT 3"
+  },
+  {
+    "question": "How many customers who choose statement of monthly issuance are Owner?",
+    "evidence": "'POPLATEK MESICNE' stands for monthly issuance",
+    "ground-truth SQL": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T2.type = 'OWNER' AND T1.frequency = 'POPLATEK MESICNE'"
+  },
+  {
+    "question": "State the district and region for loan ID '4990'.",
+    "evidence": "A2, A3 contains the information about district and region respectively.",
+    "ground-truth SQL": "SELECT T2.A2, T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.loan_id = 4990"
+  },
+  {
+    "question": "For accounts opened in 1993 with statement issued after transaction, list the account ID, district name, and district region.",
+    "evidence": "Records about district names could be found in A2; A3 contains the information about regions. 'POPLATEK PO OBRATU' stands for issuance after transaction",
+    "ground-truth SQL": "SELECT T1.account_id, T2.A2, T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.frequency = 'POPLATEK PO OBRATU' AND STRFTIME('%Y', T1.date)= '1993'"
+  },
+  {
+    "question": "How many owners have accounts with statement of issuance after transaction?",
+    "evidence": "'POPLATEK PO OBRATU' stands for issuance after transaction",
+    "ground-truth SQL": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T2.type = 'OWNER' AND T1.frequency = 'POPLATEK PO OBRATU'"
+  },
+  {
+    "question": "How many clients born in 1920 reside in south Moravia?",
+    "evidence": "South Moravia appears in the column A3, which refers to the region.",
+    "ground-truth SQL": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T1.birth_date) = '1920' AND T2.A3 = 'south Moravia'"
+  },
+  {
+    "question": "Please list all transactions made by accounts from district 1.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T3.trans_id FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T1.district_id = 1"
+  },
+  {
+    "question": "How many cash deposits were recorded after 1995?",
+    "evidence": "Operation = 'VKLAD' means cash deposits",
+    "ground-truth SQL": "SELECT COUNT(account_id) FROM trans WHERE STRFTIME('%Y', date) > '1995' AND operation = 'VKLAD'"
+  },
+  {
+    "question": "What percentage of accounts opened in 1993 belong to the 'Decin' district?",
+    "evidence": "A2 contains the information about district.",
+    "ground-truth SQL": "SELECT CAST(SUM(T1.A2 = 'Decin') AS REAL) * 100 / COUNT(account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T2.date) = '1993'"
+  },
+  {
+    "question": "Find the client IDs for junior credit cards issued on or after January 1, 1997.",
+    "evidence": "After 1996 means date > = '1997-01-01",
+    "ground-truth SQL": "SELECT T2.client_id FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'junior' AND T1.issued >= '1997-01-01'"
+  },
+  {
+    "question": "How many customers who choose statement of monthly issuance are Owner?",
+    "evidence": "'POPLATEK MESICNE' stands for monthly issuance",
+    "ground-truth SQL": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T2.type = 'OWNER' AND T1.frequency = 'POPLATEK MESICNE'"
+  },
+  {
+    "question": "For accounts with loans approved in 1997 and weekly issuance statements, return the account with the largest approved loan amount.",
+    "evidence": "'POPLATEK TYDNE' stands for weekly issuance",
+    "ground-truth SQL": "SELECT T2.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T1.date) = '1997' AND T2.frequency = 'POPLATEK TYDNE' ORDER BY T1.amount DESC LIMIT 1"
+  },
+  {
+    "question": "What is the percentage growth in total loan amounts from 1996 to 1997 for male clients with disponent status?",
+    "evidence": "Growth rate = (sum of amount_1997 - sum of amount_1996) / (sum of amount_1996) * 100%; Male refers to gender = 'M'; Disponent refers to type = 'DISPONENT'",
+    "ground-truth SQL": "SELECT CAST((SUM(CASE WHEN STRFTIME('%Y', T1.date) = '1997' THEN T1.amount ELSE 0 END) - SUM(CASE WHEN STRFTIME('%Y', T1.date) = '1996' THEN T1.amount ELSE 0 END)) AS REAL) * 100 / SUM(CASE WHEN STRFTIME('%Y', T1.date) = '1996' THEN T1.amount ELSE 0 END) FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN disp AS T3 ON T3.account_id = T2.account_id INNER JOIN client AS T4 ON T4.client_id = T3.client_id WHERE T4.gender = 'M' AND T3.type = 'DISPONENT'"
+  },
+  {
+    "question": "Count the gold credit cards that have a disposition type of \"DISPONENT\".",
+    "evidence": "High-level credit cards refers to the cards with the gold type.",
+    "ground-truth SQL": "SELECT COUNT(T1.card_id) FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'gold' AND T2.type = 'DISPONENT'"
+  },
+  {
+    "question": "Return the client IDs associated with junior credit cards issued in 1997 or later.",
+    "evidence": "After 1996 means date > = '1997-01-01",
+    "ground-truth SQL": "SELECT T2.client_id FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'junior' AND T1.issued >= '1997-01-01'"
+  },
+  {
+    "question": "For loans with a 48-month duration, list the loan ID, district name, and average salary.",
+    "evidence": "A3 refers to regions; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T3.loan_id, T2.A2, T2.A11 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.duration = 48"
+  },
+  {
+    "question": "Which client IDs have junior credit cards with an issue date after 1996?",
+    "evidence": "After 1996 means date > = '1997-01-01",
+    "ground-truth SQL": "SELECT T2.client_id FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'junior' AND T1.issued >= '1997-01-01'"
+  },
+  {
+    "question": "How many credit card withdrawals were recorded after 1995?",
+    "evidence": "Operation = 'VYBER KARTOU' means credit card withdrawals",
+    "ground-truth SQL": "SELECT COUNT(account_id) FROM trans WHERE STRFTIME('%Y', date) > '1995' AND operation = 'VYBER KARTOU'"
+  },
+  {
+    "question": "What is the gender of the youngest client whose account was opened in the branch with the highest average salary?",
+    "evidence": "Later birthdate refers to younger age; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T2.gender FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id ORDER BY T1.A11 DESC, T2.birth_date DESC LIMIT 1"
+  },
+  {
+    "question": "What is the biggest amount of transaction that the client whose card was opened in 1996/10/21 made?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T4.amount FROM card AS T1 JOIN disp AS T2 ON T1.disp_id = T2.disp_id JOIN account AS T3 on T2.account_id = T3.account_id JOIN trans AS T4 on T3.account_id = T4.account_id WHERE T1.issued = '1996-10-21' ORDER BY T4.amount DESC LIMIT 1"
+  },
+  {
+    "question": "How many owners have accounts with monthly statement issuance?",
+    "evidence": "'POPLATEK MESICNE' stands for monthly issuance",
+    "ground-truth SQL": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T2.type = 'OWNER' AND T1.frequency = 'POPLATEK MESICNE'"
+  },
+  {
+    "question": "List the account numbers of female clients who are oldest and has highest average salary, calculate the gap between this highest average salary with the lowest average salary?",
+    "evidence": "Female means gender = 'F'; A11 refers to average salary; Gap = highest average salary - lowest average salary; If the person A's birthdate > B's birthdate, it means that person B is order than person A.",
+    "ground-truth SQL": "SELECT T1.account_id, (SELECT MAX(A11) - MIN(A11) FROM district) FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN disp AS T3 ON T1.account_id = T3.account_id INNER JOIN client AS T4 ON T3.client_id = T4.client_id WHERE T2.district_id = (SELECT district_id FROM client WHERE gender = 'F' ORDER BY birth_date ASC LIMIT 1) ORDER BY T2.A11 ASC LIMIT 1"
+  },
+  {
+    "question": "For accounts in 1993 with statement issued after transaction, list the account ID, district name and district region.",
+    "evidence": "Records about district names could be found in A2; A3 contains the information about regions. 'POPLATEK PO OBRATU' stands for issuance after transaction",
+    "ground-truth SQL": "SELECT T1.account_id, T2.A2, T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.frequency = 'POPLATEK PO OBRATU' AND STRFTIME('%Y', T1.date)= '1993'"
+  },
+  {
+    "question": "For accounts with loan validity over 24 months, list the account with the lowest approved amount that was opened before 1997.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T1.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE T1.duration > 24 AND STRFTIME('%Y', T2.date) < '1997' ORDER BY T1.amount ASC LIMIT 1"
+  },
+  {
+    "question": "How many accounts in Breclav were opened after 1996?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT COUNT(account_id) FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T1.date) > '1996' AND T2.A2 = 'Breclav'"
+  },
+  {
+    "question": "When was the account opened that had a transaction of 840 USD on 1998/10/14?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T1.date FROM account AS T1 INNER JOIN trans AS T2 ON T1.account_id = T2.account_id WHERE T2.amount = 840 AND T2.date = '1998-10-14'"
+  },
+  {
+    "question": "Which district has highest active loan?",
+    "evidence": "A3 refers to district names; Active loan refers to running contracts; Status = 'C' stands for running contract, OK so far; Status = 'D' stands for running contract, client in debt",
+    "ground-truth SQL": "SELECT T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.status IN ('C', 'D') GROUP BY T2.A3 ORDER BY SUM(T3.amount) DESC LIMIT 1"
+  },
+  {
+    "question": "Among accounts with approved loan dates in 1997, list the account with the lowest approved amount that uses weekly statement issuance.",
+    "evidence": "'POPLATEK TYDNE' stands for weekly issuance",
+    "ground-truth SQL": "SELECT T2.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T1.date) = '1997' AND T2.frequency = 'POPLATEK TYDNE' ORDER BY T1.amount LIMIT 1"
+  },
+  {
+    "question": "List all client IDs whose junior credit cards were issued in 1997 or later.",
+    "evidence": "After 1996 means date > = '1997-01-01",
+    "ground-truth SQL": "SELECT T2.client_id FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'junior' AND T1.issued >= '1997-01-01'"
+  },
+  {
+    "question": "Please provide the IDs of the 5 female clients with the highest loan amounts.",
+    "evidence": "Female refers to gender = 'F'",
+    "ground-truth SQL": "SELECT T1.client_id FROM client AS T1 INNER JOIN disp AS T4 ON T1.client_id = T4.client_id INNER JOIN account AS T2 ON T4.account_id = T2.account_id INNER JOIN loan AS T3 ON T2.account_id = T3.account_id AND T4.account_id = T3.account_id WHERE T1.gender = 'F' ORDER BY T3.amount DESC LIMIT 5"
+  },
+  {
+    "question": "What is the average loan amount for running contracts with monthly statement issuance after each transaction?",
+    "evidence": "status = 'C' stands for running contract, OK so far; status = 'D' stands for running contract, client in debt. 'POPLATEK MESICNE' stands for monthly issuance",
+    "ground-truth SQL": "SELECT AVG(T2.amount) FROM account AS T1 INNER JOIN loan AS T2 ON T1.account_id = T2.account_id WHERE T2.status IN ('C', 'D') AND T1.frequency = 'POPLATEK MESICNE'"
+  },
+  {
+    "question": "What is the sum that client number 4's account has following transaction 851? Who owns this account, a man or a woman?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T4.balance, T1.gender FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN account AS T3 ON T2.account_id =T3.account_id INNER JOIN trans AS T4 ON T3.account_id = T4.account_id WHERE T1.client_id = 4 AND T4.trans_id = 851"
+  },
+  {
+    "question": "Which districts had the greatest unemployment rate in 1996? Give their district name and branch location.",
+    "evidence": "A2 refers to district names; A13 refers to unemploymant rate in 1996",
+    "ground-truth SQL": "SELECT district_id, A2 FROM district ORDER BY A13 DESC LIMIT 1"
+  },
+  {
+    "question": "For male clients, what was the percentage growth in total loan amounts across all accounts from 1996 to 1997?",
+    "evidence": "Growth rate = (sum of amount_1997 - sum of amount_1996) / (sum of amount_1996) * 100%; Male refers to gender = 'M'",
+    "ground-truth SQL": "SELECT CAST((SUM(CASE WHEN STRFTIME('%Y', T1.date) = '1997' THEN T1.amount ELSE 0 END) - SUM(CASE WHEN STRFTIME('%Y', T1.date) = '1996' THEN T1.amount ELSE 0 END)) AS REAL) * 100 / SUM(CASE WHEN STRFTIME('%Y', T1.date) = '1996' THEN T1.amount ELSE 0 END) FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN disp AS T3 ON T3.account_id = T2.account_id INNER JOIN client AS T4 ON T4.client_id = T3.client_id WHERE T4.gender = 'M' AND T3.type = 'OWNER'"
+  },
+  {
+    "question": "How many clients who were born in 1920 stay in south Bohemia?",
+    "evidence": "South Bohemia appears in the column A3, which refers to the region.",
+    "ground-truth SQL": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T1.birth_date) = '1920' AND T2.A3 = 'south Bohemia'"
+  },
+  {
+    "question": "How many customers who choose statement of weekly issuance are Owner?",
+    "evidence": "'POPLATEK TYDNE' stands for weekly issuance",
+    "ground-truth SQL": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T2.type = 'OWNER' AND T1.frequency = 'POPLATEK TYDNE'"
+  },
+  {
+    "question": "Which client issued his/her card in 1994/3/3, give his/her client id.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T2.client_id FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN card AS T3 ON T2.disp_id = T3.disp_id WHERE T3.issued = '1994-03-03'"
+  },
+  {
+    "question": "What is the sum that client number 4's account has following transaction 851? Who owns this account, a man or a woman?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T4.balance, T1.gender FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN account AS T3 ON T2.account_id =T3.account_id INNER JOIN trans AS T4 ON T3.account_id = T4.account_id WHERE T1.client_id = 4 AND T4.trans_id = 851"
+  },
+  {
+    "question": "In 1996, which district had the top unemployment rate? Provide its branch location and district name.",
+    "evidence": "A2 refers to district names; A13 refers to unemploymant rate in 1996",
+    "ground-truth SQL": "SELECT district_id, A2 FROM district ORDER BY A13 DESC LIMIT 1"
+  },
+  {
+    "question": "Return the IDs of the three female clients who have the biggest loans.",
+    "evidence": "Female refers to gender = 'F'",
+    "ground-truth SQL": "SELECT T1.client_id FROM client AS T1 INNER JOIN disp AS T4 on T1.client_id= T4.client_id INNER JOIN account AS T2 ON T4.account_id = T2.account_id  INNER JOIN loan AS T3 ON T2.account_id = T3.account_id and T4.account_id = T3.account_id WHERE T1.gender = 'F' ORDER BY T3.amount DESC LIMIT 3"
+  },
+  {
+    "question": "How many transfers to account were recorded after 1995?",
+    "evidence": "Operation = 'PREVOD NA UCET' means transfers to account",
+    "ground-truth SQL": "SELECT COUNT(account_id) FROM trans WHERE STRFTIME('%Y', date) > '1995' AND operation = 'PREVOD NA UCET'"
+  },
+  {
+    "question": "Which district did the female client born on 1976/1/29 open her account in?",
+    "evidence": "Female refers to gender = 'F'; A2 refers to district names",
+    "ground-truth SQL": "SELECT T1.A2 FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id WHERE T2.birth_date = '1976-01-29' AND T2.gender = 'F'"
+  },
+  {
+    "question": "How many clients who were born in 1920 stay in south Bohemia?",
+    "evidence": "South Bohemia appears in the column A3, which refers to the region.",
+    "ground-truth SQL": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T1.birth_date) = '1920' AND T2.A3 = 'south Bohemia'"
+  },
+  {
+    "question": "What is the number of owners among customers who selected monthly statement issuance?",
+    "evidence": "'POPLATEK MESICNE' stands for monthly issuance",
+    "ground-truth SQL": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T2.type = 'OWNER' AND T1.frequency = 'POPLATEK MESICNE'"
+  },
+  {
+    "question": "Which accounts are associated with junior credit cards?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T2.account_id FROM disp AS T2 INNER JOIN card AS T1 ON T1.disp_id = T2.disp_id WHERE T1.type = 'junior'"
+  },
+  {
+    "question": "Which accounts have the most recent trading date in 1995?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT account_id FROM trans WHERE STRFTIME('%Y', date) = '1995' ORDER BY date DESC LIMIT 1"
+  },
+  {
+    "question": "The transaction of 840 USD happened in 1998/10/14, when was this account opened?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T1.date FROM account AS T1 INNER JOIN trans AS T2 ON T1.account_id = T2.account_id WHERE T2.amount = 840 AND T2.date = '1998-10-14'"
+  },
+  {
+    "question": "List the loan ID, district and average salary for loan with duration of 48 months.",
+    "evidence": "A3 refers to regions; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T3.loan_id, T2.A2, T2.A11 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.duration = 48"
+  },
+  {
+    "question": "List the distinct accounts that were opened before 1997 and have a transaction amount over 3000 USD.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT DISTINCT T2.account_id FROM trans AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T2.date) < '1997' AND T1.amount > 3000"
+  },
+  {
+    "question": "How many high-level credit cards have \"OWNER\" type of disposition?",
+    "evidence": "High-level credit cards refers to the cards with the gold type.",
+    "ground-truth SQL": "SELECT COUNT(T1.card_id) FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'gold' AND T2.type = 'OWNER'"
+  },
+  {
+    "question": "What is the total number of accounts located in the Pisek district?",
+    "evidence": "A2 refers to district name",
+    "ground-truth SQL": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A2 = 'Pisek'"
+  },
+  {
+    "question": "For client number 3, what is the loan amount and what is the current payment status?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T4.amount, T4.status FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN account AS T3 ON T2.account_id = T3.account_id INNER JOIN loan AS T4 ON T3.account_id = T4.account_id WHERE T1.client_id = 3"
+  },
+  {
+    "question": "What is the gender of the youngest client who opened his/her account in the highest average salary branch?",
+    "evidence": "Later birthdate refers to younger age; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T2.gender FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id ORDER BY T1.A11 DESC, T2.birth_date DESC LIMIT 1"
+  },
+  {
+    "question": "How many clients who were born in 1920 stay in east Bohemia?",
+    "evidence": "East Bohemia appears in the column A3, which refers to the region.",
+    "ground-truth SQL": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T1.birth_date) = '1920' AND T2.A3 = 'east Bohemia'"
+  },
+  {
+    "question": "List out the no. of districts that have female average salary is more than 6000 but less than 10000?",
+    "evidence": "A11 refers to average salary; Female mapps to gender = 'F'",
+    "ground-truth SQL": "SELECT COUNT(DISTINCT T2.district_id)  FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.gender = 'F' AND T2.A11 BETWEEN 6000 AND 10000"
+  },
+  {
+    "question": "For loans with a duration of 24 months, show the loan ID, district, and average salary.",
+    "evidence": "A3 refers to regions; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T3.loan_id, T2.A2, T2.A11 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.duration = 24"
+  },
+  {
+    "question": "Please list the name of the districts with accounts that made withdrawal transactions.",
+    "evidence": "A2 refers to district name; type = 'VYDAJ' stands for withdrawal transactions",
+    "ground-truth SQL": "SELECT DISTINCT T1.A2 FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T3.type = 'VYDAJ'"
+  },
+  {
+    "question": "List account ID and account opening date for accounts from 'Cheb'.",
+    "evidence": "A2 refers to the names of districts.",
+    "ground-truth SQL": "SELECT T1.account_id, T1.date FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A2 = 'Cheb'"
+  },
+  {
+    "question": "How many gold credit cards have a disposition type of DISPONENT?",
+    "evidence": "High-level credit cards refers to the cards with the gold type.",
+    "ground-truth SQL": "SELECT COUNT(T1.card_id) FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'gold' AND T2.type = 'DISPONENT'"
+  },
+  {
+    "question": "Which district has the lowest active loan?",
+    "evidence": "A3 refers to district names; Active loan refers to running contracts; Status = 'C' stands for running contract, OK so far; Status = 'D' stands for running contract, client in debt",
+    "ground-truth SQL": "SELECT T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.status IN ('C', 'D') GROUP BY T2.A3 ORDER BY SUM(T3.amount) ASC LIMIT 1"
+  },
+  {
+    "question": "Find the account IDs that have a monthly statement issuance frequency.",
+    "evidence": "'POPLATEK MESICNE' stands for monthly issuance",
+    "ground-truth SQL": "SELECT account_id FROM account WHERE Frequency = 'POPLATEK MESICNE'"
+  },
+  {
+    "question": "Among the accounts who have approved loan date in 1997, list out the accounts that have the highest approved amount and choose weekly issuance statement.",
+    "evidence": "'POPLATEK TYDNE' stands for weekly issuance",
+    "ground-truth SQL": "SELECT T2.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T1.date) = '1997' AND T2.frequency = 'POPLATEK TYDNE' ORDER BY T1.amount DESC LIMIT 1"
+  },
+  {
+    "question": "Among the accounts who have approved loan date in 1997, list out the accounts that have the lowest approved amount and choose weekly issuance statement.",
+    "evidence": "'POPLATEK TYDNE' stands for weekly issuance",
+    "ground-truth SQL": "SELECT T2.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T1.date) = '1997' AND T2.frequency = 'POPLATEK TYDNE' ORDER BY T1.amount LIMIT 1"
+  },
+  {
+    "question": "For loans with a duration of 60 months, list the loan ID, district, and average salary.",
+    "evidence": "A3 refers to regions; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T3.loan_id, T2.A2, T2.A11 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.duration = 60"
+  },
+  {
+    "question": "Calculate the percentage of account from 'Decin' district for all accounts are opened in 1993.",
+    "evidence": "A2 contains the information about district.",
+    "ground-truth SQL": "SELECT CAST(SUM(T1.A2 = 'Decin') AS REAL) * 100 / COUNT(account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T2.date) = '1993'"
+  },
+  {
+    "question": "Show the loan ID, district, and average salary for loans that have a duration of 60 months.",
+    "evidence": "A3 refers to regions; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T3.loan_id, T2.A2, T2.A11 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.duration = 60"
+  },
+  {
+    "question": "For accounts with a loan approved in 1997, identify the account with the smallest approved amount that also has weekly statement issuance.",
+    "evidence": "'POPLATEK TYDNE' stands for weekly issuance",
+    "ground-truth SQL": "SELECT T2.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T1.date) = '1997' AND T2.frequency = 'POPLATEK TYDNE' ORDER BY T1.amount LIMIT 1"
+  },
+  {
+    "question": "What is the gender of the oldest client whose account was opened in the branch with the highest average salary?",
+    "evidence": "Earlier birthdate refers to older age; A11 refers to average salary",
+    "ground-truth SQL": "SELECT T2.gender FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id ORDER BY T1.A11 DESC, T2.birth_date ASC LIMIT 1"
+  },
+  {
+    "question": "From Year 1995 to 2000, who are the accounts holders from 'east Bohemia'. State the account ID the frequency of statement issuance.",
+    "evidence": "Accounts holder refers to the person who own this account.",
+    "ground-truth SQL": "SELECT T1.account_id, T1.frequency FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A3 = 'east Bohemia' AND STRFTIME('%Y', T1.date) BETWEEN '1995' AND '2000'"
+  },
+  {
+    "question": "How many account-to-account transfers were recorded after 1995?",
+    "evidence": "Operation = 'PREVOD Z UCTU' means account-to-account transfers",
+    "ground-truth SQL": "SELECT COUNT(account_id) FROM trans WHERE STRFTIME('%Y', date) > '1995' AND operation = 'PREVOD Z UCTU'"
+  },
+  {
+    "question": "What is the balance of client number 4's account after transaction 851, and what is the gender of the account owner?",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T4.balance, T1.gender FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN account AS T3 ON T2.account_id =T3.account_id INNER JOIN trans AS T4 ON T3.account_id = T4.account_id WHERE T1.client_id = 4 AND T4.trans_id = 851"
+  },
+  {
+    "question": "What is the number of credit card withdrawal transactions that occurred after 1995?",
+    "evidence": "Operation = 'VYBER KARTOU' means credit card withdrawals",
+    "ground-truth SQL": "SELECT COUNT(account_id) FROM trans WHERE STRFTIME('%Y', date) > '1995' AND operation = 'VYBER KARTOU'"
+  },
+  {
+    "question": "How many owners have accounts with monthly statement issuance?",
+    "evidence": "'POPLATEK MESICNE' stands for monthly issuance",
+    "ground-truth SQL": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T2.type = 'OWNER' AND T1.frequency = 'POPLATEK MESICNE'"
+  },
+  {
+    "question": "List all transactions made by accounts belonging to district 10.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T3.trans_id FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T1.district_id = 10"
+  },
+  {
+    "question": "For account holders from 'east Bohemia' between 1995 and 2000, provide the account ID and statement issuance frequency.",
+    "evidence": "Accounts holder refers to the person who own this account.",
+    "ground-truth SQL": "SELECT T1.account_id, T1.frequency FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A3 = 'east Bohemia' AND STRFTIME('%Y', T1.date) BETWEEN '1995' AND '2000'"
+  },
+  {
+    "question": "How many customers who choose statement of monthly issuance are Owner?",
+    "evidence": "'POPLATEK MESICNE' stands for monthly issuance",
+    "ground-truth SQL": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T2.type = 'OWNER' AND T1.frequency = 'POPLATEK MESICNE'"
+  },
+  {
+    "question": "List all the clients' IDs whose junior credit cards were issued after 1996.",
+    "evidence": "After 1996 means date > = '1997-01-01",
+    "ground-truth SQL": "SELECT T2.client_id FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'junior' AND T1.issued >= '1997-01-01'"
+  },
+  {
+    "question": "How many female customers have a gold credit card?",
+    "evidence": "Female refers to gender = 'F'",
+    "ground-truth SQL": "SELECT COUNT(T1.client_id) FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN card AS T3 ON T2.disp_id = T3.disp_id WHERE T1.gender = 'F' AND T3.type = 'gold'"
+  },
+  {
+    "question": "Please list the name of the districts with accounts that made withdrawal transactions.",
+    "evidence": "A2 refers to district name; type = 'VYDAJ' stands for withdrawal transactions",
+    "ground-truth SQL": "SELECT DISTINCT T1.A2 FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T3.type = 'VYDAJ'"
+  },
+  {
+    "question": "Among the accounts who have approved loan date in 1997, list out the accounts that have the lowest approved amount and choose weekly issuance statement.",
+    "evidence": "'POPLATEK TYDNE' stands for weekly issuance",
+    "ground-truth SQL": "SELECT T2.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T1.date) = '1997' AND T2.frequency = 'POPLATEK TYDNE' ORDER BY T1.amount LIMIT 1"
+  },
+  {
+    "question": "Calculate the percentage of account from 'Decin' district for all accounts are opened in 1993.",
+    "evidence": "A2 contains the information about district.",
+    "ground-truth SQL": "SELECT CAST(SUM(T1.A2 = 'Decin') AS REAL) * 100 / COUNT(account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T2.date) = '1993'"
+  },
+  {
+    "question": "List out the id number of client who choose statement of issuance after transaction are Disponent?",
+    "evidence": "'POPLATEK PO OBRATU' stands for issuance after transaction",
+    "ground-truth SQL": "SELECT T2.client_id FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T1.frequency = 'POPLATEK PO OBRATU' AND T2.type = 'DISPONENT'"
+  },
+  {
+    "question": "Which client had a card issued on March 3, 1994? Return the client ID.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T2.client_id FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN card AS T3 ON T2.disp_id = T3.disp_id WHERE T3.issued = '1994-03-03'"
+  },
+  {
+    "question": "Show all transactions associated with accounts belonging to district 9.",
+    "evidence": "",
+    "ground-truth SQL": "SELECT T3.trans_id FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T1.district_id = 9"
+  },
+  {
+    "question": "Which district has the lowest active loan?",
+    "evidence": "A3 refers to district names; Active loan refers to running contracts; Status = 'C' stands for running contract, OK so far; Status = 'D' stands for running contract, client in debt",
+    "ground-truth SQL": "SELECT T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.status IN ('C', 'D') GROUP BY T2.A3 ORDER BY SUM(T3.amount) ASC LIMIT 1"
+  },
+  {
+    "question": "Please list the name of the districts with accounts that made withdrawal transactions.",
+    "evidence": "A2 refers to district name; type = 'VYDAJ' stands for withdrawal transactions",
+    "ground-truth SQL": "SELECT DISTINCT T1.A2 FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T3.type = 'VYDAJ'"
+  },
+  {
+    "question": "What is the number of committed crimes in 1995 in the district of the account with the id 7?",
+    "evidence": "A15 contains information about number of committed crimes in 1995",
+    "ground-truth SQL": "SELECT T1.A15 FROM district AS T1 INNER JOIN \"account\" AS T2 ON T1.district_id = T2.district_id WHERE T2.account_id = 7"
+  }
+]
